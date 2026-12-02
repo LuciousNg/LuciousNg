@@ -84,15 +84,15 @@ class AI研究者:
 
 > Direction: **DevOps + AI** — DevOps is the main track, AI is the foundation that leads toward MLOps.
 
-| | Area | Status |
-|:-|:-----|:-------|
-| 🐧 | **🐧 Linux & Shell** — Bash, networking, system administration | 🔥 Primary |
-| 🐳 | **🐳 Containers** — Docker, Docker Compose | 🔥 Primary |
-| 🔄 | **🔄 CI/CD** — GitHub Actions, automated build & deploy pipelines | 🔥 Primary |
-| ☸️ | **☸️ Orchestration & IaC** — Kubernetes, Terraform | 🌱 Next up |
-| 🚀 | **🚀 MLOps** — Experiment tracking, model serving, ML pipelines | 🔗 DevOps × AI |
-| 👁️ | **👁️ Computer Vision & Edge AI** — Model optimization, on-device inference | 🧠 AI foundation |
-| 📐 | **📐 Mathematics** — Calculus, Linear Algebra, Stats | 📚 Ongoing |
+| Area | Status |
+|:-----|:-------|
+| **🐧 Linux & Shell** — Bash, networking, system administration | 🔥 Primary |
+| **🐳 Containers** — Docker, Docker Compose | 🔥 Primary |
+| **🔄 CI/CD** — GitHub Actions, automated build & deploy pipelines | 🔥 Primary |
+| **☸️ Orchestration & IaC** — Kubernetes, Terraform | 🌱 Next up |
+| **🚀 MLOps** — Experiment tracking, model serving, ML pipelines | 🔗 DevOps × AI |
+| **👁️ Computer Vision & Edge AI** — Model optimization, on-device inference | 🧠 AI foundation |
+| **📐 Mathematics** — Calculus, Linear Algebra, Stats | 📚 Ongoing |
 
 ---
 ## 🏮 研究成果 — Research & Projects
