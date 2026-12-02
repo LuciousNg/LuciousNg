@@ -82,13 +82,17 @@ class AI研究者:
 
 ## 🎯 現在の修行 — Active Focus
 
-| | Area | Progress |
-|:-|:-----|:---------|
-| 🔭 | **👁️ Computer Vision** — Architecture & deployment | ████████▐▐ 80% |
-| ⚡ | **⚡ Model Optimization** — Quantization, pruning | ██████▐▐▐▐ 60% |
-| 📱 | **📱 Edge AI** — On-device inference, TinyML | ████▐▐▐▐▐▐ 40% |
-| 🐳 | **🐳 MLOps** — Docker, CI/CD, experiment tracking | ███▐▐▐▐▐▐▐ 30% |
-| 📐 | **📐 Mathematics** — Calculus, Linear Algebra, Stats | ███████▐▐▐ 70% |
+> Direction: **DevOps + AI** — DevOps is the main track, AI is the foundation that leads toward MLOps.
+
+| | Area | Status |
+|:-|:-----|:-------|
+| 🐧 | **🐧 Linux & Shell** — Bash, networking, system administration | 🔥 Primary |
+| 🐳 | **🐳 Containers** — Docker, Docker Compose | 🔥 Primary |
+| 🔄 | **🔄 CI/CD** — GitHub Actions, automated build & deploy pipelines | 🔥 Primary |
+| ☸️ | **☸️ Orchestration & IaC** — Kubernetes, Terraform | 🌱 Next up |
+| 🚀 | **🚀 MLOps** — Experiment tracking, model serving, ML pipelines | 🔗 DevOps × AI |
+| 👁️ | **👁️ Computer Vision & Edge AI** — Model optimization, on-device inference | 🧠 AI foundation |
+| 📐 | **📐 Mathematics** — Calculus, Linear Algebra, Stats | 📚 Ongoing |
 
 ---
 ## 🏮 研究成果 — Research & Projects
@@ -121,7 +125,7 @@ class AI研究者:
 [![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=2D1B2E)](mailto:binhnguyenlcs@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=2D1B2E)](https://github.com/LuciousNg)
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white&labelColor=2D1B2E)](https://www.facebook.com/ngw.phbinhh/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=2D1B2E)]([#](https://www.linkedin.com/in/luciousnguyen/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=2D1B2E)](https://www.linkedin.com/in/luciousnguyen/)
 
 <br/>
 <pre>
@@ -138,9 +142,9 @@ class AI研究者:
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg">
-    <img alt="Snake" src="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake-dark.svg" width="100%"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake.svg">
+    <img alt="Snake" src="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake-dark.svg" width="100%"/>
   </picture>
 </div>
 
