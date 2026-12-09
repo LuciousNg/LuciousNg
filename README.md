@@ -141,9 +141,9 @@ class AI研究者:
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake.svg">
-    <img alt="Snake" src="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/github-contribution-grid-snake-dark.svg" width="100%"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/pacman-contribution-graph-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/pacman-contribution-graph.svg">
+    <img alt="Pacman contribution graph" src="https://raw.githubusercontent.com/LuciousNg/LuciousNg/output/pacman-contribution-graph.svg" width="100%"/>
   </picture>
 </div>
 
