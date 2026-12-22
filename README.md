@@ -7,7 +7,7 @@
 <img src="./assets/koi.svg" width="100%" alt="Koi Pond · GitHub contribution calendar with a koi catching cherry blossoms" />
 
 <p align="center">
-  <a href="https://luciousng.github.io/"><img src="https://img.shields.io/badge/Website-ffa3c5?style=for-the-badge&amp;logo=githubpages&amp;logoColor=ffa3c5&amp;labelColor=211825" alt="Personal website"/></a>
+  <a href="https://luciousng.github.io/"><img src="./assets/website.svg" alt="Personal website"/></a>
   <a href="mailto:binhnguyenlcs@gmail.com"><img src="https://img.shields.io/badge/Gmail-ffb1cc?style=for-the-badge&amp;logo=gmail&amp;logoColor=ffb1cc&amp;labelColor=211825" alt="Email Binh"/></a>
   <a href="https://github.com/LuciousNg"><img src="https://img.shields.io/badge/GitHub-f6d3df?style=for-the-badge&amp;logo=github&amp;logoColor=f6d3df&amp;labelColor=211825" alt="GitHub"/></a>
   <a href="https://www.linkedin.com/in/luciousnguyen/"><img src="./assets/linkedin.svg" alt="LinkedIn"/></a>
