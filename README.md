@@ -99,17 +99,9 @@ class AI研究者:
 <div align="center">
   <table>
     <tr>
-      <td align="center" width="200">
-        <b>📄 EfficientNet<br>Optimization</b>
-        <br><sub><i>Model pruning &<br>quantization</i></sub>
-      </td>
-      <td align="center" width="200">
-        <b>🤖 Edge AI<br>Deployment</b>
-        <br><sub><i>TinyML on<br>embedded devices</i></sub>
-      </td>
-      <td align="center" width="200">
-        <b>🖼️ CV<br>Architectures</b>
-        <br><sub><i>Novel network<br>design patterns</i></sub>
+      <td align="center">
+        <b>🕸️ Knowledge Graph for Medical Document Retrieval</b>
+        <br><sub><i>In progress</i></sub>
       </td>
     </tr>
   </table>
