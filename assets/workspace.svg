@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="320" viewBox="0 0 1000 320" font-family="Consolas, 'Liberation Mono', monospace">
+<rect x="1" y="1" width="998" height="318" rx="17" fill="#100e19" stroke="#493044"/>
+<path stroke="#372437" d="M1 43H999"/>
+<circle cx="25" cy="22" r="5" fill="#ff89ab"/><circle cx="43" cy="22" r="5" fill="#ffccaa"/><circle cx="61" cy="22" r="5" fill="#94d6be"/>
+<text x="500" y="27" fill="#b6a5bf" font-size="14" text-anchor="middle">luciousng@github  ~  /  workspace</text>
+<text x="33" y="84" fill="#9cdbcb" font-size="19" >❯ cat stack.yml</text>
+<text x="528" y="84" fill="#9cdbcb" font-size="19" >❯ cat focus.yml</text>
+<path d="M495 73V294" stroke="#493044"/><text x="33" y="125" fill="#ffa3c5" font-size="16" >Languages</text>
+<text x="142" y="125" fill="#fff0f6" font-size="16" >Python · C++ · Java · Bash</text>
+<text x="33" y="158" fill="#ffa3c5" font-size="16" >ML / DL</text>
+<text x="142" y="158" fill="#fff0f6" font-size="16" >PyTorch · TensorFlow · scikit-learn</text>
+<text x="33" y="191" fill="#ffa3c5" font-size="16" >Vision</text>
+<text x="142" y="191" fill="#fff0f6" font-size="16" >OpenCV · Hugging Face</text>
+<text x="33" y="224" fill="#ffa3c5" font-size="16" >Data</text>
+<text x="142" y="224" fill="#fff0f6" font-size="16" >NumPy · Pandas · Matplotlib</text>
+<text x="33" y="257" fill="#ffa3c5" font-size="16" >DevOps</text>
+<text x="142" y="257" fill="#fff0f6" font-size="16" >Docker · Git · Linux</text>
+<text x="33" y="290" fill="#ffa3c5" font-size="16" >Tools</text>
+<text x="142" y="290" fill="#fff0f6" font-size="16" >LaTeX · Jupyter</text>
+<text x="528" y="125" fill="#ffa3c5" font-size="16" >Now</text>
+<text x="607" y="125" fill="#fff0f6" font-size="16" >Linux · Bash · Networking · Sysadmin</text>
+<text x="528" y="158" fill="#ffa3c5" font-size="16" ></text>
+<text x="607" y="158" fill="#fff0f6" font-size="16" >Docker · Docker Compose</text>
+<text x="528" y="191" fill="#ffa3c5" font-size="16" ></text>
+<text x="607" y="191" fill="#fff0f6" font-size="16" >GitHub Actions · CI/CD pipelines</text>
+<text x="528" y="224" fill="#ffa3c5" font-size="16" >Next</text>
+<text x="607" y="224" fill="#fff0f6" font-size="16" >Kubernetes · Terraform</text>
+<text x="528" y="257" fill="#ffa3c5" font-size="16" >MLOps</text>
+<text x="607" y="257" fill="#fff0f6" font-size="16" >Tracking · Serving · ML pipelines</text>
+<text x="528" y="290" fill="#ffa3c5" font-size="16" >Math</text>
+<text x="607" y="290" fill="#fff0f6" font-size="16" >Calculus · Linear Algebra · Stats</text>
+</svg>
