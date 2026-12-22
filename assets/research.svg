@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="166" viewBox="0 0 1000 166" font-family="Consolas, monospace">
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#100e19"/><stop offset="1" stop-color="#351931"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ff89b5" stop-opacity=".4"/><stop offset="1" stop-color="#ff89b5" stop-opacity="0"/></radialGradient>
+    <g id="flower">
+      <path id="petal" fill="#ffadc8" d="M0 0Q-15 -9 -6 -17L-2 -14L1 -19Q12 -13 0 0"/>
+      <use xlink:href="#petal" transform="rotate(72)"/>
+      <use xlink:href="#petal" transform="rotate(144)"/>
+      <use xlink:href="#petal" transform="rotate(216)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <circle r="4" fill="#ffe6b0"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="998" height="164" rx="17" fill="url(#bg)" stroke="#723852"/>
+  <text x="33" y="36" fill="#ffabc8" font-size="16">研究活動 · CURRENT RESEARCH</text>
+  <circle cx="322" cy="30" r="4" fill="#9cdbcb"/>
+  <text x="335" y="36" font-size="16" fill="#9cdbcb">In progress</text>
+  <text x="32" y="80" font-family="Georgia, serif" font-size="32" fill="#fff0f6">Knowledge Graph for Medical Document Retrieval</text>
+  <text x="33" y="115" font-size="16" fill="#d5c8dc">I’m exploring how relationships between medical concepts can help</text>
+  <text x="33" y="138" font-size="16" fill="#d5c8dc">people find relevant documents.</text>
+  <circle cx="862" cy="81" r="85" fill="url(#light)"/>
+  <path d="M770 112L805 50L862 81L896 24L950 65L922 131L862 81L830 142L770 112L862 81L950 65M805 50L830 142H922M805 50L896 24L922 131" fill="none" stroke="#c687ab" opacity=".65"/>
+  <g fill="#9cdbcb"><circle cx="770" cy="112" r="5"/><circle cx="896" cy="24" r="5"/><circle cx="922" cy="131" r="6"/></g>
+  <use xlink:href="#flower" transform="translate(862 81) scale(1.4)"/>
+  <use xlink:href="#flower" transform="translate(805 50) scale(.72)"/>
+  <use xlink:href="#flower" transform="translate(950 65) scale(.64)"/>
+  <use xlink:href="#flower" transform="translate(830 142) scale(.5)"/>
+</svg>
