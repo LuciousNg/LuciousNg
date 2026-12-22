@@ -1,28 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="166" viewBox="0 0 1000 166" font-family="Consolas, monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="246" viewBox="0 0 1000 246" font-family="Consolas, monospace">
   <defs>
-    <linearGradient id="bg"><stop stop-color="#100e19"/><stop offset="1" stop-color="#351931"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#ff89b5" stop-opacity=".4"/><stop offset="1" stop-color="#ff89b5" stop-opacity="0"/></radialGradient>
-    <g id="flower">
-      <path id="petal" fill="#ffadc8" d="M0 0Q-15 -9 -6 -17L-2 -14L1 -19Q12 -13 0 0"/>
-      <use xlink:href="#petal" transform="rotate(72)"/>
-      <use xlink:href="#petal" transform="rotate(144)"/>
-      <use xlink:href="#petal" transform="rotate(216)"/>
-      <use xlink:href="#petal" transform="rotate(288)"/>
-      <circle r="4" fill="#ffe6b0"/>
-    </g>
+    <linearGradient id="bg"><stop stop-color="#100e19"/><stop offset="1" stop-color="#30172b"/></linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6" fill="none" stroke="#9cdbcb"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="998" height="164" rx="17" fill="url(#bg)" stroke="#723852"/>
+  <rect x="1" y="1" width="998" height="244" rx="17" fill="url(#bg)" stroke="#723852"/>
   <text x="33" y="36" fill="#ffabc8" font-size="16">研究活動 · CURRENT RESEARCH</text>
-  <circle cx="322" cy="30" r="4" fill="#9cdbcb"/>
-  <text x="335" y="36" font-size="16" fill="#9cdbcb">In progress</text>
-  <text x="32" y="80" font-family="Georgia, serif" font-size="32" fill="#fff0f6">Knowledge Graph for Medical Document Retrieval</text>
-  <text x="33" y="115" font-size="16" fill="#d5c8dc">I’m exploring how relationships between medical concepts can help</text>
-  <text x="33" y="138" font-size="16" fill="#d5c8dc">people find relevant documents.</text>
-  <circle cx="862" cy="81" r="85" fill="url(#light)"/>
-  <path d="M770 112L805 50L862 81L896 24L950 65L922 131L862 81L830 142L770 112L862 81L950 65M805 50L830 142H922M805 50L896 24L922 131" fill="none" stroke="#c687ab" opacity=".65"/>
-  <g fill="#9cdbcb"><circle cx="770" cy="112" r="5"/><circle cx="896" cy="24" r="5"/><circle cx="922" cy="131" r="6"/></g>
-  <use xlink:href="#flower" transform="translate(862 81) scale(1.4)"/>
-  <use xlink:href="#flower" transform="translate(805 50) scale(.72)"/>
-  <use xlink:href="#flower" transform="translate(950 65) scale(.64)"/>
-  <use xlink:href="#flower" transform="translate(830 142) scale(.5)"/>
+  <circle cx="846" cy="30" r="4" fill="#9cdbcb"/>
+  <text x="860" y="36" fill="#9cdbcb" font-size="16">In progress</text>
+  <text x="32" y="83" font-family="Georgia, serif" font-size="36" fill="#fff0f6">Knowledge Graph for Medical Document Retrieval</text>
+  <path d="M33 105H967M571 127V220" stroke="#573449"/>
+  <text x="33" y="140" fill="#ffabc8" font-size="16">Research question</text>
+  <text x="33" y="168" font-family="Arial, sans-serif" font-size="18" fill="#e9dfea">
+    <tspan>Can a knowledge graph improve retrieval accuracy when</tspan>
+    <tspan x="33" dy="25">a query and a relevant medical document use different</tspan>
+    <tspan x="33" dy="25">terms for the same concept?</tspan>
+  </text>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#9cdbcb">
+      <circle cx="633" cy="155" r="15"/>
+      <path d="M644 166L658 180"/>
+      <path d="M674 160H726M836 160H888" marker-end="url(#arrow)"/>
+      <path d="M914 136H938L950 148V184H914ZM938 136V148H950M922 157H942M922 166H942M922 175H934"/>
+      <path d="M906 144V192H942" opacity=".5"/>
+    </g>
+    <path d="M748 149L782 160L770 131L812 145L782 160L804 186L753 183L782 160M748 149L770 131M812 145L804 186" stroke="#b97396"/>
+  </g>
+  <g fill="#ffa3c5">
+    <circle cx="748" cy="149" r="5"/><circle cx="770" cy="131" r="5"/>
+    <circle cx="812" cy="145" r="5"/><circle cx="804" cy="186" r="5"/>
+    <circle cx="753" cy="183" r="5"/><circle cx="782" cy="160" r="8" fill="#ffe1e9"/>
+  </g>
+  <g fill="#e9dfea" font-size="15" text-anchor="middle">
+    <text x="638" y="218">Query</text>
+    <text x="782" y="218">Knowledge graph</text>
+    <text x="928" y="218">Documents</text>
+  </g>
 </svg>
