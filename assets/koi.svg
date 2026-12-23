@@ -404,7 +404,7 @@
 <rect x="933" y="88" width="14" height="14" rx="4" fill="#663654"/>
 <rect x="933" y="105" width="14" height="14" rx="4" fill="#663654"/>
 <rect x="933" y="122" width="14" height="14" rx="4" fill="#ffd1da"/>
-<rect x="933" y="139" width="14" height="14" rx="4" fill="#ac497a"/>
+<rect x="933" y="139" width="14" height="14" rx="4" fill="#ffd1da"/>
 <g class="motion">
 <g transform="translate(143 114)">
   <use xlink:href="#bloom">
