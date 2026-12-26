@@ -407,6 +407,7 @@
 <rect x="933" y="139" width="14" height="14" rx="4" fill="#ffd1da"/>
 <rect x="933" y="156" width="14" height="14" rx="4" fill="#ffd1da"/>
 <rect x="933" y="173" width="14" height="14" rx="4" fill="#ac497a"/>
+<rect x="933" y="190" width="14" height="14" rx="4" fill="#2a2137"/>
 <g class="motion">
 <g transform="translate(143 114)">
   <use xlink:href="#bloom">
