@@ -1,0 +1,2288 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="410" viewBox="0 0 1000 410" font-family="Consolas,monospace">
+<title>Nguyen Phuc Binh · Hanoi · Overcast · 17°C</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101320"/><stop offset=".78" stop-color="#343548"/><stop offset="1" stop-color="#10111b"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#10111b"/><stop offset=".44" stop-color="#10111b"/><stop offset=".63" stop-color="#10111b" stop-opacity="0"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffcb79" stop-opacity=".55"/><stop offset="1" stop-color="#ffb469" stop-opacity="0"/></radialGradient>
+<path id="leaf" d="M0 0h4v5H2v5H0v4h-3V6h3Z"/>
+<g id="cloud"><path d="M0 0h25v-8h24v-8h36v-7h55v9h21v7h28v7h53v6H0Z"/></g>
+</defs>
+<style>
+@keyframes wind {
+  0%,100% {transform:rotate(4deg)} 32% {transform:rotate(13deg)}
+  53% {transform:rotate(8deg)} 72% {transform:rotate(10deg)}
+}
+@keyframes tip {0%,100%{transform:rotate(-6deg)}45%{transform:rotate(12deg)}75%{transform:rotate(1deg)}}
+@keyframes drift {to{transform:translate(-60px,3px)}}
+@keyframes glow {to{opacity:.2;transform:translate(-14px,-8px)}}
+@keyframes fall {
+  0%{opacity:0} 10%,80%{opacity:1}
+  34%{transform:translate(-80px,55px) rotate(130deg)}
+  60%{transform:translate(-102px,114px) rotate(260deg)}
+  100%{transform:translate(-182px,185px) rotate(405deg);opacity:0}
+}
+@keyframes shower {to{transform:translate(-74px,460px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rain{display:none}}
+</style>
+<rect width="1000" height="410" fill="url(#sky)"/>
+<g transform="translate(614 156) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 12s ease-in-out -0s infinite alternate"/></g>
+<g transform="translate(572 90) scale(0.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 13s ease-in-out -3s infinite alternate"/></g>
+<g transform="translate(916 169) scale(1)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 14s ease-in-out -6s infinite alternate"/></g>
+<g transform="translate(964 129) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 15s ease-in-out -9s infinite alternate"/></g>
+<g transform="translate(985 146) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 16s ease-in-out -12s infinite alternate"/></g>
+<g transform="translate(846 168) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 17s ease-in-out -15s infinite alternate"/></g>
+<g transform="translate(812 115) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 18s ease-in-out -18s infinite alternate"/></g>
+<g transform="translate(828 120) scale(1)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 19s ease-in-out -21s infinite alternate"/></g>
+<g transform="translate(632 131) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 20s ease-in-out -24s infinite alternate"/></g>
+<g transform="translate(993 29) scale(0.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 21s ease-in-out -27s infinite alternate"/></g>
+<g transform="translate(504 165) scale(1)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 22s ease-in-out -30s infinite alternate"/></g>
+<g transform="translate(506 150) scale(1.6)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 23s ease-in-out -33s infinite alternate"/></g>
+<g transform="translate(907 73) scale(1)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 24s ease-in-out -36s infinite alternate"/></g>
+<g transform="translate(805 104) scale(1)"><use xlink:href="#cloud" fill="#d2d0dd" opacity="0.065" style="animation:drift 25s ease-in-out -39s infinite alternate"/></g>
+<rect x="420" y="285" width="580" height="125" fill="#292735"/>
+<rect x="440" y="267" width="16" height="18" fill="#232232"/>
+<rect x="456" y="251" width="16" height="34" fill="#232232"/>
+<rect x="460" y="263" width="5" height="2" fill="#eda878"/>
+<rect x="460" y="277" width="5" height="2" fill="#eda878"/>
+<rect x="472" y="239" width="16" height="46" fill="#232232"/>
+<rect x="488" y="247" width="16" height="38" fill="#232232"/>
+<rect x="504" y="251" width="16" height="34" fill="#232232"/>
+<rect x="508" y="263" width="5" height="2" fill="#eda878"/>
+<rect x="520" y="247" width="16" height="38" fill="#232232"/>
+<rect x="536" y="239" width="16" height="46" fill="#232232"/>
+<rect x="552" y="271" width="16" height="14" fill="#232232"/>
+<rect x="556" y="276" width="5" height="2" fill="#eda878"/>
+<rect x="568" y="255" width="16" height="30" fill="#232232"/>
+<rect x="572" y="281" width="5" height="2" fill="#eda878"/>
+<rect x="584" y="263" width="16" height="22" fill="#232232"/>
+<rect x="600" y="275" width="16" height="10" fill="#232232"/>
+<rect x="616" y="255" width="16" height="30" fill="#232232"/>
+<rect x="620" y="260" width="5" height="2" fill="#eda878"/>
+<rect x="620" y="281" width="5" height="2" fill="#eda878"/>
+<rect x="632" y="271" width="16" height="14" fill="#232232"/>
+<rect x="636" y="276" width="5" height="2" fill="#eda878"/>
+<rect x="648" y="267" width="16" height="18" fill="#232232"/>
+<rect x="652" y="272" width="5" height="2" fill="#eda878"/>
+<rect x="664" y="267" width="16" height="18" fill="#232232"/>
+<rect x="680" y="255" width="16" height="30" fill="#232232"/>
+<rect x="684" y="260" width="5" height="2" fill="#eda878"/>
+<rect x="696" y="247" width="16" height="38" fill="#232232"/>
+<rect x="700" y="252" width="5" height="2" fill="#eda878"/>
+<rect x="700" y="273" width="5" height="2" fill="#eda878"/>
+<rect x="712" y="263" width="16" height="22" fill="#232232"/>
+<rect x="728" y="271" width="16" height="14" fill="#232232"/>
+<rect x="744" y="255" width="16" height="30" fill="#232232"/>
+<rect x="760" y="263" width="16" height="22" fill="#232232"/>
+<rect x="764" y="268" width="5" height="2" fill="#eda878"/>
+<rect x="776" y="255" width="16" height="30" fill="#232232"/>
+<rect x="780" y="260" width="5" height="2" fill="#eda878"/>
+<rect x="792" y="263" width="16" height="22" fill="#232232"/>
+<rect x="796" y="268" width="5" height="2" fill="#eda878"/>
+<rect x="808" y="259" width="16" height="26" fill="#232232"/>
+<rect x="824" y="259" width="16" height="26" fill="#232232"/>
+<rect x="828" y="271" width="5" height="2" fill="#eda878"/>
+<rect x="840" y="263" width="16" height="22" fill="#232232"/>
+<rect x="844" y="275" width="5" height="2" fill="#eda878"/>
+<rect x="856" y="263" width="16" height="22" fill="#232232"/>
+<rect x="860" y="268" width="5" height="2" fill="#eda878"/>
+<rect x="872" y="271" width="16" height="14" fill="#232232"/>
+<rect x="876" y="276" width="5" height="2" fill="#eda878"/>
+<rect x="888" y="239" width="16" height="46" fill="#232232"/>
+<rect x="892" y="251" width="5" height="2" fill="#eda878"/>
+<rect x="892" y="258" width="5" height="2" fill="#eda878"/>
+<rect x="892" y="272" width="5" height="2" fill="#eda878"/>
+<rect x="904" y="275" width="16" height="10" fill="#232232"/>
+<rect x="920" y="271" width="16" height="14" fill="#232232"/>
+<rect x="936" y="271" width="16" height="14" fill="#232232"/>
+<rect x="940" y="276" width="5" height="2" fill="#eda878"/>
+<rect x="952" y="255" width="16" height="30" fill="#232232"/>
+<rect x="956" y="260" width="5" height="2" fill="#eda878"/>
+<rect x="968" y="251" width="16" height="34" fill="#232232"/>
+<rect x="984" y="243" width="16" height="42" fill="#232232"/>
+<rect x="988" y="269" width="5" height="2" fill="#eda878"/>
+<rect x="633" y="361" width="24" height="2" fill="#756055"/>
+<rect x="607" y="306" width="21" height="2" fill="#3e3849"/>
+<rect x="889" y="340" width="19" height="2" fill="#51404a"/>
+<rect x="525" y="345" width="16" height="2" fill="#756055"/>
+<rect x="546" y="357" width="7" height="2" fill="#51404a"/>
+<rect x="772" y="351" width="22" height="2" fill="#51404a"/>
+<rect x="668" y="305" width="6" height="2" fill="#3e3849"/>
+<rect x="995" y="312" width="15" height="2" fill="#756055"/>
+<rect x="699" y="349" width="6" height="2" fill="#51404a"/>
+<rect x="538" y="348" width="10" height="2" fill="#3e3849"/>
+<rect x="642" y="336" width="21" height="2" fill="#51404a"/>
+<rect x="699" y="301" width="32" height="2" fill="#51404a"/>
+<rect x="563" y="347" width="29" height="2" fill="#3e3849"/>
+<rect x="952" y="354" width="4" height="2" fill="#51404a"/>
+<rect x="664" y="289" width="30" height="2" fill="#756055"/>
+<rect x="777" y="325" width="9" height="2" fill="#51404a"/>
+<rect x="780" y="299" width="4" height="2" fill="#51404a"/>
+<rect x="660" y="294" width="27" height="2" fill="#756055"/>
+<rect x="803" y="297" width="28" height="2" fill="#51404a"/>
+<rect x="862" y="323" width="24" height="2" fill="#51404a"/>
+<rect x="986" y="339" width="25" height="2" fill="#756055"/>
+<rect x="533" y="343" width="5" height="2" fill="#51404a"/>
+<rect x="489" y="325" width="14" height="2" fill="#756055"/>
+<rect x="530" y="355" width="17" height="2" fill="#51404a"/>
+<rect x="808" y="311" width="14" height="2" fill="#3e3849"/>
+<rect x="962" y="300" width="28" height="2" fill="#3e3849"/>
+<rect x="895" y="349" width="32" height="2" fill="#51404a"/>
+<rect x="769" y="293" width="10" height="2" fill="#3e3849"/>
+<rect x="496" y="345" width="24" height="2" fill="#756055"/>
+<rect x="992" y="308" width="19" height="2" fill="#51404a"/>
+<rect x="964" y="298" width="27" height="2" fill="#3e3849"/>
+<rect x="911" y="325" width="32" height="2" fill="#3e3849"/>
+<rect x="982" y="302" width="9" height="2" fill="#51404a"/>
+<rect x="879" y="326" width="18" height="2" fill="#3e3849"/>
+<rect x="704" y="329" width="28" height="2" fill="#756055"/>
+<rect x="942" y="294" width="11" height="2" fill="#51404a"/>
+<rect x="572" y="341" width="31" height="2" fill="#51404a"/>
+<rect x="507" y="331" width="10" height="2" fill="#3e3849"/>
+<rect x="641" y="325" width="29" height="2" fill="#756055"/>
+<rect x="672" y="314" width="6" height="2" fill="#756055"/>
+<rect x="876" y="332" width="27" height="2" fill="#3e3849"/>
+<rect x="786" y="290" width="11" height="2" fill="#756055"/>
+<rect x="522" y="315" width="9" height="2" fill="#756055"/>
+<rect x="804" y="300" width="7" height="2" fill="#3e3849"/>
+<rect x="958" y="323" width="18" height="2" fill="#51404a"/>
+<rect x="723" y="364" width="26" height="2" fill="#51404a"/>
+<rect x="571" y="318" width="17" height="2" fill="#756055"/>
+<rect x="889" y="316" width="25" height="2" fill="#3e3849"/>
+<rect x="803" y="316" width="28" height="2" fill="#51404a"/>
+<rect x="951" y="357" width="5" height="2" fill="#51404a"/>
+<rect x="744" y="319" width="24" height="2" fill="#3e3849"/>
+<rect x="749" y="325" width="21" height="2" fill="#51404a"/>
+<rect x="665" y="323" width="12" height="2" fill="#756055"/>
+<rect x="726" y="336" width="24" height="2" fill="#3e3849"/>
+<rect x="875" y="289" width="21" height="2" fill="#756055"/>
+<rect x="955" y="309" width="22" height="2" fill="#51404a"/>
+<rect x="887" y="304" width="15" height="2" fill="#3e3849"/>
+<rect x="695" y="315" width="22" height="2" fill="#51404a"/>
+<rect x="750" y="358" width="25" height="2" fill="#51404a"/>
+<rect x="888" y="326" width="18" height="2" fill="#3e3849"/>
+<rect x="510" y="288" width="31" height="2" fill="#51404a"/>
+<rect x="581" y="349" width="25" height="2" fill="#756055"/>
+<rect x="834" y="324" width="26" height="2" fill="#756055"/>
+<rect x="750" y="304" width="6" height="2" fill="#51404a"/>
+<rect x="901" y="344" width="27" height="2" fill="#756055"/>
+<rect x="814" y="330" width="26" height="2" fill="#51404a"/>
+<rect x="705" y="334" width="21" height="2" fill="#3e3849"/>
+<rect x="595" y="359" width="11" height="2" fill="#51404a"/>
+<rect x="492" y="299" width="14" height="2" fill="#3e3849"/>
+<rect x="786" y="329" width="24" height="2" fill="#756055"/>
+<rect x="594" y="334" width="27" height="2" fill="#51404a"/>
+<rect x="713" y="353" width="20" height="2" fill="#756055"/>
+<rect x="590" y="361" width="29" height="2" fill="#51404a"/>
+<rect x="955" y="343" width="10" height="2" fill="#756055"/>
+<rect x="994" y="327" width="11" height="2" fill="#756055"/>
+<rect x="792" y="316" width="9" height="2" fill="#756055"/>
+<rect x="625" y="344" width="20" height="2" fill="#756055"/>
+<rect x="559" y="295" width="22" height="2" fill="#756055"/>
+<rect x="705" y="339" width="18" height="2" fill="#3e3849"/>
+<rect x="635" y="357" width="29" height="2" fill="#756055"/>
+<rect x="495" y="355" width="22" height="2" fill="#51404a"/>
+<rect x="843" y="324" width="16" height="2" fill="#51404a"/>
+<rect x="947" y="311" width="11" height="2" fill="#51404a"/>
+<rect x="831" y="287" width="18" height="2" fill="#3e3849"/>
+<rect x="637" y="321" width="24" height="2" fill="#756055"/>
+<rect x="483" y="329" width="12" height="2" fill="#756055"/>
+<rect x="505" y="289" width="21" height="2" fill="#3e3849"/>
+<rect x="701" y="342" width="10" height="2" fill="#756055"/>
+<rect x="527" y="363" width="27" height="2" fill="#756055"/>
+<rect x="500" y="316" width="5" height="2" fill="#3e3849"/>
+<rect x="961" y="332" width="12" height="2" fill="#51404a"/>
+<rect x="495" y="356" width="19" height="2" fill="#756055"/>
+<rect x="935" y="362" width="11" height="2" fill="#51404a"/>
+<rect x="646" y="315" width="22" height="2" fill="#3e3849"/>
+<rect x="972" y="349" width="8" height="2" fill="#3e3849"/>
+<rect x="868" y="338" width="4" height="2" fill="#3e3849"/>
+<rect x="703" y="359" width="11" height="2" fill="#51404a"/>
+<rect x="844" y="356" width="22" height="2" fill="#3e3849"/>
+<rect x="857" y="318" width="13" height="2" fill="#3e3849"/>
+<rect x="781" y="302" width="21" height="2" fill="#3e3849"/>
+<rect x="768" y="359" width="25" height="2" fill="#51404a"/>
+<rect x="482" y="302" width="27" height="2" fill="#51404a"/>
+<rect x="905" y="297" width="4" height="2" fill="#756055"/>
+<rect x="550" y="361" width="24" height="2" fill="#51404a"/>
+<rect x="764" y="328" width="17" height="2" fill="#51404a"/>
+<rect x="757" y="342" width="31" height="2" fill="#51404a"/>
+<rect x="538" y="340" width="9" height="2" fill="#756055"/>
+<rect x="761" y="348" width="15" height="2" fill="#51404a"/>
+<rect x="563" y="333" width="16" height="2" fill="#51404a"/>
+<rect x="983" y="361" width="31" height="2" fill="#51404a"/>
+<path fill="#191822" d="M470 410v-26h60v-8h75v-8h48v-8h54v-7h65v-6h117v6h72v5h39v52Z"/>
+<rect x="708" y="374" width="3" height="2" fill="#916243"/>
+<rect x="681" y="402" width="5" height="2" fill="#493540"/>
+<rect x="813" y="382" width="3" height="2" fill="#493540"/>
+<rect x="841" y="378" width="5" height="2" fill="#594033"/>
+<rect x="962" y="368" width="5" height="2" fill="#cd8950"/>
+<rect x="853" y="380" width="3" height="2" fill="#493540"/>
+<rect x="893" y="364" width="8" height="2" fill="#916243"/>
+<rect x="791" y="399" width="5" height="2" fill="#916243"/>
+<rect x="891" y="388" width="3" height="2" fill="#916243"/>
+<rect x="744" y="400" width="8" height="2" fill="#cd8950"/>
+<rect x="851" y="406" width="3" height="2" fill="#cd8950"/>
+<rect x="696" y="407" width="5" height="2" fill="#493540"/>
+<rect x="760" y="370" width="8" height="2" fill="#594033"/>
+<rect x="668" y="394" width="5" height="2" fill="#493540"/>
+<rect x="831" y="367" width="5" height="2" fill="#cd8950"/>
+<rect x="867" y="367" width="3" height="2" fill="#493540"/>
+<rect x="824" y="370" width="8" height="2" fill="#493540"/>
+<rect x="831" y="400" width="3" height="2" fill="#594033"/>
+<rect x="647" y="385" width="5" height="2" fill="#916243"/>
+<rect x="999" y="407" width="8" height="2" fill="#493540"/>
+<rect x="764" y="373" width="3" height="2" fill="#cd8950"/>
+<rect x="717" y="379" width="3" height="2" fill="#594033"/>
+<rect x="928" y="379" width="8" height="2" fill="#cd8950"/>
+<rect x="870" y="362" width="3" height="2" fill="#cd8950"/>
+<rect x="960" y="388" width="8" height="2" fill="#916243"/>
+<rect x="818" y="378" width="3" height="2" fill="#916243"/>
+<rect x="946" y="405" width="5" height="2" fill="#493540"/>
+<rect x="666" y="374" width="5" height="2" fill="#493540"/>
+<rect x="862" y="375" width="3" height="2" fill="#916243"/>
+<rect x="894" y="399" width="8" height="2" fill="#493540"/>
+<rect x="666" y="380" width="5" height="2" fill="#cd8950"/>
+<rect x="665" y="389" width="3" height="2" fill="#594033"/>
+<rect x="768" y="388" width="3" height="2" fill="#916243"/>
+<rect x="701" y="382" width="3" height="2" fill="#493540"/>
+<rect x="927" y="398" width="3" height="2" fill="#493540"/>
+<rect x="919" y="362" width="3" height="2" fill="#594033"/>
+<rect x="926" y="375" width="5" height="2" fill="#493540"/>
+<rect x="726" y="378" width="5" height="2" fill="#916243"/>
+<rect x="974" y="397" width="5" height="2" fill="#493540"/>
+<rect x="784" y="362" width="3" height="2" fill="#cd8950"/>
+<rect x="944" y="409" width="5" height="2" fill="#916243"/>
+<rect x="909" y="388" width="5" height="2" fill="#cd8950"/>
+<rect x="650" y="377" width="8" height="2" fill="#594033"/>
+<rect x="814" y="382" width="8" height="2" fill="#916243"/>
+<rect x="849" y="396" width="3" height="2" fill="#cd8950"/>
+<rect x="894" y="383" width="5" height="2" fill="#cd8950"/>
+<rect x="959" y="406" width="3" height="2" fill="#cd8950"/>
+<rect x="897" y="396" width="8" height="2" fill="#594033"/>
+<rect x="722" y="391" width="8" height="2" fill="#cd8950"/>
+<rect x="861" y="388" width="3" height="2" fill="#594033"/>
+<rect x="972" y="379" width="3" height="2" fill="#916243"/>
+<rect x="660" y="390" width="3" height="2" fill="#493540"/>
+<rect x="885" y="364" width="3" height="2" fill="#594033"/>
+<rect x="789" y="362" width="3" height="2" fill="#cd8950"/>
+<rect x="769" y="386" width="5" height="2" fill="#cd8950"/>
+<rect x="726" y="407" width="8" height="2" fill="#916243"/>
+<rect x="871" y="384" width="3" height="2" fill="#916243"/>
+<rect x="968" y="390" width="3" height="2" fill="#493540"/>
+<rect x="792" y="406" width="5" height="2" fill="#594033"/>
+<rect x="656" y="384" width="3" height="2" fill="#594033"/>
+<rect x="816" y="398" width="5" height="2" fill="#594033"/>
+<rect x="741" y="377" width="3" height="2" fill="#493540"/>
+<rect x="999" y="368" width="8" height="2" fill="#916243"/>
+<rect x="858" y="365" width="5" height="2" fill="#916243"/>
+<rect x="987" y="378" width="8" height="2" fill="#493540"/>
+<rect x="734" y="409" width="5" height="2" fill="#cd8950"/>
+<rect x="880" y="406" width="5" height="2" fill="#cd8950"/>
+<rect x="960" y="403" width="8" height="2" fill="#594033"/>
+<rect x="898" y="378" width="8" height="2" fill="#cd8950"/>
+<rect x="833" y="389" width="5" height="2" fill="#493540"/>
+<rect x="731" y="394" width="5" height="2" fill="#594033"/>
+<rect x="686" y="390" width="3" height="2" fill="#493540"/>
+<rect x="898" y="374" width="5" height="2" fill="#493540"/>
+<rect x="863" y="375" width="3" height="2" fill="#493540"/>
+<rect x="751" y="392" width="8" height="2" fill="#594033"/>
+<rect x="783" y="366" width="8" height="2" fill="#cd8950"/>
+<rect x="807" y="376" width="5" height="2" fill="#916243"/>
+<rect x="982" y="385" width="8" height="2" fill="#493540"/>
+<rect x="881" y="364" width="5" height="2" fill="#cd8950"/>
+<rect x="885" y="381" width="8" height="2" fill="#594033"/>
+<rect x="934" y="383" width="3" height="2" fill="#594033"/>
+<rect x="682" y="382" width="8" height="2" fill="#594033"/>
+<rect x="871" y="388" width="8" height="2" fill="#493540"/>
+<rect x="716" y="366" width="3" height="2" fill="#594033"/>
+<rect x="820" y="364" width="8" height="2" fill="#493540"/>
+<rect x="892" y="380" width="3" height="2" fill="#493540"/>
+<rect x="657" y="402" width="8" height="2" fill="#cd8950"/>
+<rect x="789" y="366" width="8" height="2" fill="#493540"/>
+<rect x="778" y="363" width="3" height="2" fill="#916243"/>
+<rect x="871" y="378" width="3" height="2" fill="#916243"/>
+<rect x="657" y="381" width="5" height="2" fill="#493540"/>
+<rect x="681" y="398" width="3" height="2" fill="#cd8950"/>
+<rect x="966" y="401" width="3" height="2" fill="#493540"/>
+<rect x="860" y="409" width="8" height="2" fill="#493540"/>
+<rect x="681" y="409" width="3" height="2" fill="#916243"/>
+<rect x="838" y="379" width="8" height="2" fill="#cd8950"/>
+<rect x="741" y="407" width="3" height="2" fill="#916243"/>
+<rect x="931" y="370" width="5" height="2" fill="#916243"/>
+<rect x="800" y="405" width="5" height="2" fill="#cd8950"/>
+<rect x="755" y="389" width="3" height="2" fill="#916243"/>
+<rect x="884" y="371" width="5" height="2" fill="#cd8950"/>
+<rect x="855" y="397" width="8" height="2" fill="#493540"/>
+<rect x="795" y="409" width="8" height="2" fill="#493540"/>
+<rect x="939" y="403" width="8" height="2" fill="#916243"/>
+<rect x="715" y="382" width="5" height="2" fill="#594033"/>
+<rect x="774" y="385" width="5" height="2" fill="#594033"/>
+<rect x="862" y="390" width="3" height="2" fill="#493540"/>
+<rect x="712" y="408" width="5" height="2" fill="#916243"/>
+<rect x="844" y="389" width="3" height="2" fill="#cd8950"/>
+<rect x="852" y="408" width="5" height="2" fill="#594033"/>
+<rect x="723" y="375" width="3" height="2" fill="#594033"/>
+<rect x="865" y="386" width="8" height="2" fill="#cd8950"/>
+<rect x="788" y="391" width="8" height="2" fill="#916243"/>
+<rect x="824" y="375" width="8" height="2" fill="#916243"/>
+<rect x="849" y="370" width="5" height="2" fill="#916243"/>
+<rect x="717" y="386" width="8" height="2" fill="#916243"/>
+<rect x="701" y="403" width="5" height="2" fill="#916243"/>
+<rect x="798" y="367" width="8" height="2" fill="#493540"/>
+<rect x="723" y="378" width="3" height="2" fill="#916243"/>
+<rect x="880" y="373" width="3" height="2" fill="#493540"/>
+<rect x="797" y="400" width="5" height="2" fill="#493540"/>
+<rect x="698" y="394" width="5" height="2" fill="#cd8950"/>
+<rect x="975" y="404" width="3" height="2" fill="#916243"/>
+<rect x="824" y="390" width="3" height="2" fill="#594033"/>
+<rect x="899" y="374" width="8" height="2" fill="#cd8950"/>
+<rect x="659" y="392" width="8" height="2" fill="#493540"/>
+<rect x="948" y="398" width="3" height="2" fill="#cd8950"/>
+<rect x="944" y="395" width="3" height="2" fill="#594033"/>
+<rect x="843" y="372" width="3" height="2" fill="#916243"/>
+<rect x="912" y="389" width="5" height="2" fill="#916243"/>
+<rect x="688" y="383" width="8" height="2" fill="#cd8950"/>
+<rect x="842" y="384" width="3" height="2" fill="#493540"/>
+<rect x="912" y="397" width="8" height="2" fill="#493540"/>
+<rect x="880" y="384" width="3" height="2" fill="#cd8950"/>
+<rect x="718" y="371" width="8" height="2" fill="#493540"/>
+<rect x="768" y="405" width="8" height="2" fill="#cd8950"/>
+<rect x="834" y="383" width="8" height="2" fill="#cd8950"/>
+<rect x="834" y="406" width="5" height="2" fill="#594033"/>
+<rect x="843" y="373" width="5" height="2" fill="#cd8950"/>
+<rect x="778" y="364" width="8" height="2" fill="#916243"/>
+<rect x="743" y="400" width="8" height="2" fill="#594033"/>
+<rect x="645" y="405" width="3" height="2" fill="#cd8950"/>
+<rect x="893" y="387" width="5" height="2" fill="#493540"/>
+<rect x="734" y="396" width="8" height="2" fill="#594033"/>
+<rect x="878" y="385" width="5" height="2" fill="#493540"/>
+<rect x="764" y="364" width="5" height="2" fill="#cd8950"/>
+<rect x="886" y="375" width="5" height="2" fill="#594033"/>
+<rect x="675" y="392" width="8" height="2" fill="#493540"/>
+<rect x="739" y="399" width="8" height="2" fill="#594033"/>
+<rect x="728" y="369" width="3" height="2" fill="#916243"/>
+<rect x="942" y="363" width="3" height="2" fill="#594033"/>
+<rect x="643" y="392" width="8" height="2" fill="#493540"/>
+<rect x="846" y="396" width="3" height="2" fill="#cd8950"/>
+<rect x="860" y="362" width="8" height="2" fill="#cd8950"/>
+<rect x="911" y="397" width="5" height="2" fill="#493540"/>
+<rect x="996" y="365" width="8" height="2" fill="#916243"/>
+<rect x="865" y="402" width="5" height="2" fill="#cd8950"/>
+<rect x="742" y="387" width="3" height="2" fill="#cd8950"/>
+<rect x="860" y="403" width="3" height="2" fill="#916243"/>
+<rect x="693" y="396" width="8" height="2" fill="#493540"/>
+<rect x="688" y="374" width="8" height="2" fill="#493540"/>
+<rect x="755" y="383" width="5" height="2" fill="#594033"/>
+<rect x="669" y="376" width="5" height="2" fill="#594033"/>
+<rect x="836" y="406" width="8" height="2" fill="#cd8950"/>
+<rect x="832" y="351" width="38" height="9" fill="#30212a"/>
+<rect x="832" y="351" width="4" height="9" fill="#86563c"/>
+<rect x="831" y="347" width="37" height="9" fill="#30212a"/>
+<rect x="831" y="347" width="4" height="9" fill="#86563c"/>
+<rect x="829" y="343" width="36" height="9" fill="#30212a"/>
+<rect x="829" y="343" width="4" height="9" fill="#86563c"/>
+<rect x="828" y="340" width="36" height="9" fill="#30212a"/>
+<rect x="828" y="340" width="4" height="9" fill="#86563c"/>
+<rect x="827" y="336" width="35" height="9" fill="#30212a"/>
+<rect x="827" y="336" width="4" height="9" fill="#86563c"/>
+<rect x="825" y="333" width="35" height="9" fill="#30212a"/>
+<rect x="825" y="333" width="4" height="9" fill="#86563c"/>
+<rect x="824" y="329" width="34" height="9" fill="#30212a"/>
+<rect x="824" y="329" width="4" height="9" fill="#86563c"/>
+<rect x="822" y="325" width="34" height="9" fill="#30212a"/>
+<rect x="822" y="325" width="4" height="9" fill="#86563c"/>
+<rect x="821" y="322" width="33" height="9" fill="#30212a"/>
+<rect x="821" y="322" width="4" height="9" fill="#86563c"/>
+<rect x="820" y="318" width="33" height="9" fill="#30212a"/>
+<rect x="820" y="318" width="4" height="9" fill="#86563c"/>
+<rect x="818" y="315" width="32" height="9" fill="#30212a"/>
+<rect x="818" y="315" width="4" height="9" fill="#86563c"/>
+<rect x="816" y="311" width="32" height="9" fill="#30212a"/>
+<rect x="816" y="311" width="4" height="9" fill="#86563c"/>
+<rect x="816" y="308" width="31" height="9" fill="#30212a"/>
+<rect x="816" y="308" width="4" height="9" fill="#86563c"/>
+<rect x="814" y="303" width="31" height="9" fill="#30212a"/>
+<rect x="814" y="303" width="4" height="9" fill="#86563c"/>
+<rect x="813" y="298" width="30" height="9" fill="#30212a"/>
+<rect x="813" y="298" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="293" width="30" height="9" fill="#30212a"/>
+<rect x="812" y="293" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="289" width="29" height="9" fill="#30212a"/>
+<rect x="812" y="289" width="4" height="9" fill="#86563c"/>
+<rect x="810" y="284" width="29" height="9" fill="#30212a"/>
+<rect x="810" y="284" width="4" height="9" fill="#86563c"/>
+<rect x="809" y="279" width="28" height="9" fill="#30212a"/>
+<rect x="809" y="279" width="4" height="9" fill="#86563c"/>
+<rect x="809" y="274" width="27" height="9" fill="#30212a"/>
+<rect x="809" y="274" width="4" height="9" fill="#86563c"/>
+<rect x="808" y="270" width="27" height="9" fill="#30212a"/>
+<rect x="808" y="270" width="4" height="9" fill="#86563c"/>
+<rect x="806" y="265" width="26" height="9" fill="#30212a"/>
+<rect x="806" y="265" width="4" height="9" fill="#86563c"/>
+<rect x="805" y="260" width="26" height="9" fill="#30212a"/>
+<rect x="805" y="260" width="4" height="9" fill="#86563c"/>
+<rect x="805" y="255" width="25" height="9" fill="#30212a"/>
+<rect x="805" y="255" width="4" height="9" fill="#86563c"/>
+<rect x="804" y="251" width="25" height="9" fill="#30212a"/>
+<rect x="804" y="251" width="4" height="9" fill="#86563c"/>
+<rect x="804" y="245" width="24" height="9" fill="#30212a"/>
+<rect x="804" y="245" width="4" height="9" fill="#86563c"/>
+<rect x="805" y="240" width="24" height="9" fill="#30212a"/>
+<rect x="805" y="240" width="4" height="9" fill="#86563c"/>
+<rect x="807" y="235" width="23" height="9" fill="#30212a"/>
+<rect x="807" y="235" width="4" height="9" fill="#86563c"/>
+<rect x="807" y="230" width="23" height="9" fill="#30212a"/>
+<rect x="807" y="230" width="4" height="9" fill="#86563c"/>
+<rect x="808" y="225" width="22" height="9" fill="#30212a"/>
+<rect x="808" y="225" width="4" height="9" fill="#86563c"/>
+<rect x="809" y="220" width="22" height="9" fill="#30212a"/>
+<rect x="809" y="220" width="4" height="9" fill="#86563c"/>
+<rect x="810" y="215" width="21" height="9" fill="#30212a"/>
+<rect x="810" y="215" width="4" height="9" fill="#86563c"/>
+<rect x="811" y="210" width="21" height="9" fill="#30212a"/>
+<rect x="811" y="210" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="205" width="20" height="9" fill="#30212a"/>
+<rect x="812" y="205" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="200" width="20" height="9" fill="#30212a"/>
+<rect x="812" y="200" width="4" height="9" fill="#86563c"/>
+<rect x="814" y="195" width="19" height="9" fill="#30212a"/>
+<rect x="814" y="195" width="4" height="9" fill="#86563c"/>
+<rect x="815" y="190" width="19" height="9" fill="#30212a"/>
+<rect x="815" y="190" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="185" width="18" height="9" fill="#30212a"/>
+<rect x="812" y="185" width="4" height="9" fill="#86563c"/>
+<rect x="810" y="180" width="17" height="9" fill="#30212a"/>
+<rect x="810" y="180" width="4" height="9" fill="#86563c"/>
+<rect x="807" y="175" width="17" height="9" fill="#30212a"/>
+<rect x="807" y="175" width="4" height="9" fill="#86563c"/>
+<rect x="805" y="170" width="16" height="9" fill="#30212a"/>
+<rect x="805" y="170" width="4" height="9" fill="#86563c"/>
+<rect x="802" y="165" width="16" height="9" fill="#30212a"/>
+<rect x="802" y="165" width="4" height="9" fill="#86563c"/>
+<rect x="800" y="160" width="15" height="9" fill="#30212a"/>
+<rect x="800" y="160" width="4" height="9" fill="#86563c"/>
+<rect x="797" y="155" width="15" height="9" fill="#30212a"/>
+<rect x="797" y="155" width="4" height="9" fill="#86563c"/>
+<rect x="795" y="150" width="14" height="9" fill="#30212a"/>
+<rect x="795" y="150" width="4" height="9" fill="#86563c"/>
+<rect x="792" y="145" width="14" height="9" fill="#30212a"/>
+<rect x="792" y="145" width="4" height="9" fill="#86563c"/>
+<rect x="790" y="140" width="13" height="9" fill="#30212a"/>
+<rect x="790" y="140" width="4" height="9" fill="#86563c"/>
+<rect x="787" y="135" width="13" height="9" fill="#30212a"/>
+<rect x="787" y="135" width="4" height="9" fill="#86563c"/>
+<rect x="785" y="131" width="12" height="9" fill="#30212a"/>
+<rect x="785" y="131" width="4" height="9" fill="#86563c"/>
+<rect x="782" y="127" width="12" height="9" fill="#30212a"/>
+<rect x="782" y="127" width="4" height="9" fill="#86563c"/>
+<rect x="780" y="124" width="11" height="9" fill="#30212a"/>
+<rect x="780" y="124" width="4" height="9" fill="#86563c"/>
+<rect x="777" y="120" width="11" height="9" fill="#30212a"/>
+<rect x="777" y="120" width="4" height="9" fill="#86563c"/>
+<rect x="774" y="117" width="10" height="9" fill="#30212a"/>
+<rect x="774" y="117" width="4" height="9" fill="#86563c"/>
+<rect x="771" y="113" width="10" height="9" fill="#30212a"/>
+<rect x="771" y="113" width="4" height="9" fill="#86563c"/>
+<rect x="770" y="110" width="9" height="9" fill="#30212a"/>
+<rect x="770" y="110" width="4" height="9" fill="#86563c"/>
+<rect x="767" y="107" width="8" height="9" fill="#30212a"/>
+<rect x="767" y="107" width="4" height="9" fill="#86563c"/>
+<rect x="764" y="103" width="8" height="9" fill="#30212a"/>
+<rect x="764" y="103" width="4" height="9" fill="#86563c"/>
+<rect x="762" y="100" width="7" height="9" fill="#30212a"/>
+<rect x="762" y="100" width="4" height="9" fill="#86563c"/>
+<rect x="759" y="96" width="7" height="9" fill="#30212a"/>
+<rect x="759" y="96" width="4" height="9" fill="#86563c"/>
+<rect x="756" y="93" width="6" height="9" fill="#30212a"/>
+<rect x="756" y="93" width="4" height="9" fill="#86563c"/>
+<rect x="811" y="254" width="18" height="9" fill="#30212a"/>
+<rect x="811" y="254" width="4" height="9" fill="#86563c"/>
+<rect x="808" y="250" width="17" height="9" fill="#30212a"/>
+<rect x="808" y="250" width="4" height="9" fill="#86563c"/>
+<rect x="805" y="246" width="17" height="9" fill="#30212a"/>
+<rect x="805" y="246" width="4" height="9" fill="#86563c"/>
+<rect x="802" y="242" width="16" height="9" fill="#30212a"/>
+<rect x="802" y="242" width="4" height="9" fill="#86563c"/>
+<rect x="798" y="239" width="16" height="9" fill="#30212a"/>
+<rect x="798" y="239" width="4" height="9" fill="#86563c"/>
+<rect x="795" y="235" width="16" height="9" fill="#30212a"/>
+<rect x="795" y="235" width="4" height="9" fill="#86563c"/>
+<rect x="793" y="231" width="15" height="9" fill="#30212a"/>
+<rect x="793" y="231" width="4" height="9" fill="#86563c"/>
+<rect x="789" y="227" width="15" height="9" fill="#30212a"/>
+<rect x="789" y="227" width="4" height="9" fill="#86563c"/>
+<rect x="786" y="224" width="15" height="9" fill="#30212a"/>
+<rect x="786" y="224" width="4" height="9" fill="#86563c"/>
+<rect x="783" y="220" width="14" height="9" fill="#30212a"/>
+<rect x="783" y="220" width="4" height="9" fill="#86563c"/>
+<rect x="779" y="216" width="14" height="9" fill="#30212a"/>
+<rect x="779" y="216" width="4" height="9" fill="#86563c"/>
+<rect x="777" y="212" width="13" height="9" fill="#30212a"/>
+<rect x="777" y="212" width="4" height="9" fill="#86563c"/>
+<rect x="774" y="209" width="13" height="9" fill="#30212a"/>
+<rect x="774" y="209" width="4" height="9" fill="#86563c"/>
+<rect x="770" y="206" width="13" height="9" fill="#30212a"/>
+<rect x="770" y="206" width="4" height="9" fill="#86563c"/>
+<rect x="766" y="204" width="12" height="9" fill="#30212a"/>
+<rect x="766" y="204" width="4" height="9" fill="#86563c"/>
+<rect x="762" y="202" width="12" height="9" fill="#30212a"/>
+<rect x="762" y="202" width="4" height="9" fill="#86563c"/>
+<rect x="758" y="199" width="12" height="9" fill="#30212a"/>
+<rect x="758" y="199" width="4" height="9" fill="#86563c"/>
+<rect x="755" y="197" width="11" height="9" fill="#30212a"/>
+<rect x="755" y="197" width="4" height="9" fill="#86563c"/>
+<rect x="751" y="195" width="11" height="9" fill="#30212a"/>
+<rect x="751" y="195" width="4" height="9" fill="#86563c"/>
+<rect x="747" y="192" width="10" height="9" fill="#30212a"/>
+<rect x="747" y="192" width="4" height="9" fill="#86563c"/>
+<rect x="743" y="190" width="10" height="9" fill="#30212a"/>
+<rect x="743" y="190" width="4" height="9" fill="#86563c"/>
+<rect x="739" y="188" width="10" height="9" fill="#30212a"/>
+<rect x="739" y="188" width="4" height="9" fill="#86563c"/>
+<rect x="736" y="185" width="9" height="9" fill="#30212a"/>
+<rect x="736" y="185" width="4" height="9" fill="#86563c"/>
+<rect x="732" y="183" width="9" height="9" fill="#30212a"/>
+<rect x="732" y="183" width="4" height="9" fill="#86563c"/>
+<rect x="728" y="181" width="9" height="9" fill="#30212a"/>
+<rect x="728" y="181" width="4" height="9" fill="#86563c"/>
+<rect x="725" y="176" width="8" height="9" fill="#30212a"/>
+<rect x="725" y="176" width="4" height="9" fill="#86563c"/>
+<rect x="722" y="172" width="8" height="9" fill="#30212a"/>
+<rect x="722" y="172" width="4" height="9" fill="#86563c"/>
+<rect x="721" y="167" width="7" height="9" fill="#30212a"/>
+<rect x="721" y="167" width="4" height="9" fill="#86563c"/>
+<rect x="718" y="163" width="7" height="9" fill="#30212a"/>
+<rect x="718" y="163" width="4" height="9" fill="#86563c"/>
+<rect x="716" y="158" width="7" height="9" fill="#30212a"/>
+<rect x="716" y="158" width="4" height="9" fill="#86563c"/>
+<rect x="713" y="154" width="6" height="9" fill="#30212a"/>
+<rect x="713" y="154" width="4" height="9" fill="#86563c"/>
+<rect x="710" y="150" width="6" height="9" fill="#30212a"/>
+<rect x="710" y="150" width="4" height="9" fill="#86563c"/>
+<rect x="708" y="145" width="6" height="9" fill="#30212a"/>
+<rect x="708" y="145" width="4" height="9" fill="#86563c"/>
+<rect x="706" y="141" width="5" height="9" fill="#30212a"/>
+<rect x="706" y="141" width="4" height="9" fill="#86563c"/>
+<rect x="704" y="136" width="5" height="9" fill="#30212a"/>
+<rect x="704" y="136" width="4" height="9" fill="#86563c"/>
+<rect x="701" y="132" width="5" height="9" fill="#30212a"/>
+<rect x="701" y="132" width="4" height="9" fill="#86563c"/>
+<rect x="812" y="231" width="20" height="9" fill="#30212a"/>
+<rect x="812" y="231" width="4" height="9" fill="#86563c"/>
+<rect x="817" y="226" width="19" height="9" fill="#30212a"/>
+<rect x="817" y="226" width="4" height="9" fill="#86563c"/>
+<rect x="821" y="222" width="18" height="9" fill="#30212a"/>
+<rect x="821" y="222" width="4" height="9" fill="#86563c"/>
+<rect x="825" y="217" width="18" height="9" fill="#30212a"/>
+<rect x="825" y="217" width="4" height="9" fill="#86563c"/>
+<rect x="830" y="213" width="17" height="9" fill="#30212a"/>
+<rect x="830" y="213" width="4" height="9" fill="#86563c"/>
+<rect x="834" y="208" width="17" height="9" fill="#30212a"/>
+<rect x="834" y="208" width="4" height="9" fill="#86563c"/>
+<rect x="839" y="204" width="16" height="9" fill="#30212a"/>
+<rect x="839" y="204" width="4" height="9" fill="#86563c"/>
+<rect x="843" y="199" width="16" height="9" fill="#30212a"/>
+<rect x="843" y="199" width="4" height="9" fill="#86563c"/>
+<rect x="848" y="195" width="15" height="9" fill="#30212a"/>
+<rect x="848" y="195" width="4" height="9" fill="#86563c"/>
+<rect x="852" y="190" width="15" height="9" fill="#30212a"/>
+<rect x="852" y="190" width="4" height="9" fill="#86563c"/>
+<rect x="856" y="186" width="14" height="9" fill="#30212a"/>
+<rect x="856" y="186" width="4" height="9" fill="#86563c"/>
+<rect x="861" y="181" width="13" height="9" fill="#30212a"/>
+<rect x="861" y="181" width="4" height="9" fill="#86563c"/>
+<rect x="866" y="177" width="13" height="9" fill="#30212a"/>
+<rect x="866" y="177" width="4" height="9" fill="#86563c"/>
+<rect x="868" y="171" width="12" height="9" fill="#30212a"/>
+<rect x="868" y="171" width="4" height="9" fill="#86563c"/>
+<rect x="871" y="166" width="12" height="9" fill="#30212a"/>
+<rect x="871" y="166" width="4" height="9" fill="#86563c"/>
+<rect x="875" y="160" width="11" height="9" fill="#30212a"/>
+<rect x="875" y="160" width="4" height="9" fill="#86563c"/>
+<rect x="878" y="155" width="11" height="9" fill="#30212a"/>
+<rect x="878" y="155" width="4" height="9" fill="#86563c"/>
+<rect x="881" y="149" width="10" height="9" fill="#30212a"/>
+<rect x="881" y="149" width="4" height="9" fill="#86563c"/>
+<rect x="884" y="144" width="10" height="9" fill="#30212a"/>
+<rect x="884" y="144" width="4" height="9" fill="#86563c"/>
+<rect x="887" y="139" width="9" height="9" fill="#30212a"/>
+<rect x="887" y="139" width="4" height="9" fill="#86563c"/>
+<rect x="890" y="133" width="8" height="9" fill="#30212a"/>
+<rect x="890" y="133" width="4" height="9" fill="#86563c"/>
+<rect x="893" y="128" width="8" height="9" fill="#30212a"/>
+<rect x="893" y="128" width="4" height="9" fill="#86563c"/>
+<rect x="897" y="122" width="7" height="9" fill="#30212a"/>
+<rect x="897" y="122" width="4" height="9" fill="#86563c"/>
+<rect x="900" y="117" width="7" height="9" fill="#30212a"/>
+<rect x="900" y="117" width="4" height="9" fill="#86563c"/>
+<rect x="808" y="200" width="12" height="9" fill="#30212a"/>
+<rect x="808" y="200" width="4" height="9" fill="#86563c"/>
+<rect x="811" y="196" width="11" height="9" fill="#30212a"/>
+<rect x="811" y="196" width="4" height="9" fill="#86563c"/>
+<rect x="813" y="192" width="11" height="9" fill="#30212a"/>
+<rect x="813" y="192" width="4" height="9" fill="#86563c"/>
+<rect x="816" y="189" width="11" height="9" fill="#30212a"/>
+<rect x="816" y="189" width="4" height="9" fill="#86563c"/>
+<rect x="818" y="185" width="10" height="9" fill="#30212a"/>
+<rect x="818" y="185" width="4" height="9" fill="#86563c"/>
+<rect x="820" y="181" width="10" height="9" fill="#30212a"/>
+<rect x="820" y="181" width="4" height="9" fill="#86563c"/>
+<rect x="823" y="178" width="10" height="9" fill="#30212a"/>
+<rect x="823" y="178" width="4" height="9" fill="#86563c"/>
+<rect x="826" y="174" width="9" height="9" fill="#30212a"/>
+<rect x="826" y="174" width="4" height="9" fill="#86563c"/>
+<rect x="828" y="170" width="9" height="9" fill="#30212a"/>
+<rect x="828" y="170" width="4" height="9" fill="#86563c"/>
+<rect x="831" y="167" width="9" height="9" fill="#30212a"/>
+<rect x="831" y="167" width="4" height="9" fill="#86563c"/>
+<rect x="833" y="163" width="8" height="9" fill="#30212a"/>
+<rect x="833" y="163" width="4" height="9" fill="#86563c"/>
+<rect x="835" y="159" width="8" height="9" fill="#30212a"/>
+<rect x="835" y="159" width="4" height="9" fill="#86563c"/>
+<rect x="838" y="156" width="8" height="9" fill="#30212a"/>
+<rect x="838" y="156" width="4" height="9" fill="#86563c"/>
+<rect x="839" y="150" width="7" height="9" fill="#30212a"/>
+<rect x="839" y="150" width="4" height="9" fill="#86563c"/>
+<rect x="839" y="144" width="7" height="9" fill="#30212a"/>
+<rect x="839" y="144" width="4" height="9" fill="#86563c"/>
+<rect x="840" y="138" width="6" height="9" fill="#30212a"/>
+<rect x="840" y="138" width="4" height="9" fill="#86563c"/>
+<rect x="840" y="133" width="6" height="9" fill="#30212a"/>
+<rect x="840" y="133" width="4" height="9" fill="#86563c"/>
+<rect x="840" y="127" width="6" height="9" fill="#30212a"/>
+<rect x="840" y="127" width="4" height="9" fill="#86563c"/>
+<rect x="841" y="121" width="6" height="9" fill="#30212a"/>
+<rect x="841" y="121" width="4" height="9" fill="#86563c"/>
+<rect x="842" y="115" width="5" height="9" fill="#30212a"/>
+<rect x="842" y="115" width="4" height="9" fill="#86563c"/>
+<rect x="842" y="110" width="5" height="9" fill="#30212a"/>
+<rect x="842" y="110" width="4" height="9" fill="#86563c"/>
+<rect x="843" y="104" width="5" height="9" fill="#30212a"/>
+<rect x="843" y="104" width="4" height="9" fill="#86563c"/>
+<rect x="843" y="98" width="5" height="9" fill="#30212a"/>
+<rect x="843" y="98" width="4" height="9" fill="#86563c"/>
+<rect x="843" y="92" width="5" height="9" fill="#30212a"/>
+<rect x="843" y="92" width="4" height="9" fill="#86563c"/>
+<rect x="829" y="300" width="12" height="9" fill="#30212a"/>
+<rect x="829" y="300" width="4" height="9" fill="#86563c"/>
+<rect x="832" y="294" width="11" height="9" fill="#30212a"/>
+<rect x="832" y="294" width="4" height="9" fill="#86563c"/>
+<rect x="835" y="288" width="11" height="9" fill="#30212a"/>
+<rect x="835" y="288" width="4" height="9" fill="#86563c"/>
+<rect x="837" y="283" width="11" height="9" fill="#30212a"/>
+<rect x="837" y="283" width="4" height="9" fill="#86563c"/>
+<rect x="840" y="277" width="11" height="9" fill="#30212a"/>
+<rect x="840" y="277" width="4" height="9" fill="#86563c"/>
+<rect x="842" y="271" width="10" height="9" fill="#30212a"/>
+<rect x="842" y="271" width="4" height="9" fill="#86563c"/>
+<rect x="845" y="266" width="10" height="9" fill="#30212a"/>
+<rect x="845" y="266" width="4" height="9" fill="#86563c"/>
+<rect x="848" y="260" width="10" height="9" fill="#30212a"/>
+<rect x="848" y="260" width="4" height="9" fill="#86563c"/>
+<rect x="850" y="254" width="10" height="9" fill="#30212a"/>
+<rect x="850" y="254" width="4" height="9" fill="#86563c"/>
+<rect x="854" y="249" width="9" height="9" fill="#30212a"/>
+<rect x="854" y="249" width="4" height="9" fill="#86563c"/>
+<rect x="856" y="243" width="9" height="9" fill="#30212a"/>
+<rect x="856" y="243" width="4" height="9" fill="#86563c"/>
+<rect x="859" y="237" width="9" height="9" fill="#30212a"/>
+<rect x="859" y="237" width="4" height="9" fill="#86563c"/>
+<rect x="862" y="232" width="9" height="9" fill="#30212a"/>
+<rect x="862" y="232" width="4" height="9" fill="#86563c"/>
+<rect x="867" y="228" width="8" height="9" fill="#30212a"/>
+<rect x="867" y="228" width="4" height="9" fill="#86563c"/>
+<rect x="872" y="224" width="8" height="9" fill="#30212a"/>
+<rect x="872" y="224" width="4" height="9" fill="#86563c"/>
+<rect x="878" y="220" width="8" height="9" fill="#30212a"/>
+<rect x="878" y="220" width="4" height="9" fill="#86563c"/>
+<rect x="883" y="216" width="8" height="9" fill="#30212a"/>
+<rect x="883" y="216" width="4" height="9" fill="#86563c"/>
+<rect x="889" y="212" width="7" height="9" fill="#30212a"/>
+<rect x="889" y="212" width="4" height="9" fill="#86563c"/>
+<rect x="895" y="208" width="7" height="9" fill="#30212a"/>
+<rect x="895" y="208" width="4" height="9" fill="#86563c"/>
+<rect x="900" y="204" width="7" height="9" fill="#30212a"/>
+<rect x="900" y="204" width="4" height="9" fill="#86563c"/>
+<rect x="905" y="200" width="7" height="9" fill="#30212a"/>
+<rect x="905" y="200" width="4" height="9" fill="#86563c"/>
+<rect x="911" y="196" width="6" height="9" fill="#30212a"/>
+<rect x="911" y="196" width="4" height="9" fill="#86563c"/>
+<rect x="916" y="192" width="6" height="9" fill="#30212a"/>
+<rect x="916" y="192" width="4" height="9" fill="#86563c"/>
+<rect x="921" y="188" width="6" height="9" fill="#30212a"/>
+<rect x="921" y="188" width="4" height="9" fill="#86563c"/>
+<rect x="927" y="184" width="6" height="9" fill="#30212a"/>
+<rect x="927" y="184" width="4" height="9" fill="#86563c"/>
+<rect x="931" y="179" width="5" height="9" fill="#30212a"/>
+<rect x="931" y="179" width="4" height="9" fill="#86563c"/>
+<rect x="934" y="174" width="5" height="9" fill="#30212a"/>
+<rect x="934" y="174" width="4" height="9" fill="#86563c"/>
+<rect x="938" y="170" width="5" height="9" fill="#30212a"/>
+<rect x="938" y="170" width="4" height="9" fill="#86563c"/>
+<rect x="941" y="165" width="5" height="9" fill="#30212a"/>
+<rect x="941" y="165" width="4" height="9" fill="#86563c"/>
+<rect x="944" y="160" width="5" height="9" fill="#30212a"/>
+<rect x="944" y="160" width="4" height="9" fill="#86563c"/>
+<rect x="948" y="156" width="5" height="9" fill="#30212a"/>
+<rect x="948" y="156" width="4" height="9" fill="#86563c"/>
+<rect x="951" y="151" width="5" height="9" fill="#30212a"/>
+<rect x="951" y="151" width="4" height="9" fill="#86563c"/>
+<rect x="954" y="146" width="5" height="9" fill="#30212a"/>
+<rect x="954" y="146" width="4" height="9" fill="#86563c"/>
+<rect x="958" y="142" width="5" height="9" fill="#30212a"/>
+<rect x="958" y="142" width="4" height="9" fill="#86563c"/>
+<rect x="961" y="137" width="5" height="9" fill="#30212a"/>
+<rect x="961" y="137" width="4" height="9" fill="#86563c"/>
+<rect x="964" y="132" width="5" height="9" fill="#30212a"/>
+<rect x="964" y="132" width="4" height="9" fill="#86563c"/>
+<path fill="#30212a" d="M830 321l-13 29-40 12h126l-34-12-22-27Z"/>
+<defs>
+<g id="spray0"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(-4 0) rotate(34)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-7 5) rotate(25)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-8 10) rotate(8)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-4 15) rotate(42)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-8 20) rotate(-12)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-1 25) rotate(-26)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-8 30) rotate(17)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-1 35) rotate(37)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-4 40) rotate(0)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-8 45) rotate(-20)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-5 50) rotate(-19)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-8 55) rotate(23)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-2 60) rotate(25)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-3 65) rotate(13)" opacity="0.65"/>
+</g>
+<g id="spray1"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(-3 0) rotate(26)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-2 5) rotate(36)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-4 10) rotate(-1)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-4 15) rotate(33)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 20) rotate(5)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-6 25) rotate(-10)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-5 30) rotate(34)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-8 35) rotate(1)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-3 40) rotate(26)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-6 45) rotate(-27)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-3 50) rotate(31)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-1 55) rotate(28)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-3 60) rotate(-7)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-6 65) rotate(25)" opacity="0.65"/>
+</g>
+<g id="spray2"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(-3 0) rotate(37)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 5) rotate(28)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-8 10) rotate(33)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-5 15) rotate(5)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(1 20) rotate(0)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 25) rotate(-2)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-7 30) rotate(32)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-3 35) rotate(-2)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-7 40) rotate(21)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(1 45) rotate(21)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-5 50) rotate(-14)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-1 55) rotate(23)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-8 60) rotate(-26)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-4 65) rotate(24)" opacity="0.65"/>
+</g>
+<g id="spray3"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(-3 0) rotate(-27)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 5) rotate(-10)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-8 10) rotate(-10)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-7 15) rotate(8)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(1 20) rotate(25)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-2 25) rotate(31)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-6 30) rotate(47)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-1 35) rotate(16)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-7 40) rotate(4)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-3 45) rotate(-6)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-8 50) rotate(39)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-2 55) rotate(-12)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-7 60) rotate(37)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-5 65) rotate(-17)" opacity="1"/>
+</g>
+<g id="spray4"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(1 0) rotate(33)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-2 5) rotate(12)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(0 10) rotate(-14)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-4 15) rotate(32)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-2 20) rotate(33)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-4 25) rotate(9)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-5 30) rotate(35)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-4 35) rotate(6)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-1 40) rotate(37)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 45) rotate(-7)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(1 50) rotate(-3)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-2 55) rotate(-28)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-6 60) rotate(27)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-7 65) rotate(23)" opacity="1"/>
+</g>
+<g id="spray5"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(1 0) rotate(-6)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-3 5) rotate(37)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-3 10) rotate(18)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-6 15) rotate(7)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-1 20) rotate(34)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(0 25) rotate(21)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(1 30) rotate(-4)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-4 35) rotate(46)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-2 40) rotate(3)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(0 45) rotate(-2)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-5 50) rotate(10)" opacity="0.85"/>
+<use xlink:href="#leaf" transform="translate(-5 55) rotate(-29)" opacity="0.65"/>
+<use xlink:href="#leaf" transform="translate(-4 60) rotate(-6)" opacity="1"/>
+<use xlink:href="#leaf" transform="translate(-6 65) rotate(34)" opacity="1"/>
+</g>
+</defs>
+<rect x="722" y="84" width="0" height="6" fill="#8c582e"/>
+<rect x="689" y="89" width="66" height="6" fill="#8c582e"/>
+<rect x="675" y="94" width="94" height="6" fill="#8c582e"/>
+<rect x="662" y="99" width="120" height="6" fill="#8c582e"/>
+<rect x="659" y="104" width="126" height="6" fill="#8c582e"/>
+<rect x="654" y="109" width="136" height="6" fill="#8c582e"/>
+<rect x="646" y="114" width="152" height="6" fill="#8c582e"/>
+<rect x="639" y="119" width="166" height="6" fill="#8c582e"/>
+<rect x="644" y="124" width="156" height="6" fill="#8c582e"/>
+<rect x="642" y="129" width="160" height="6" fill="#8c582e"/>
+<rect x="638" y="134" width="168" height="6" fill="#8c582e"/>
+<rect x="639" y="139" width="166" height="6" fill="#62402b"/>
+<rect x="638" y="144" width="168" height="6" fill="#62402b"/>
+<rect x="640" y="149" width="164" height="6" fill="#62402b"/>
+<rect x="646" y="154" width="152" height="6" fill="#62402b"/>
+<rect x="648" y="159" width="148" height="6" fill="#62402b"/>
+<rect x="647" y="164" width="150" height="6" fill="#62402b"/>
+<rect x="654" y="169" width="136" height="6" fill="#62402b"/>
+<rect x="656" y="174" width="132" height="6" fill="#62402b"/>
+<rect x="668" y="179" width="108" height="6" fill="#62402b"/>
+<rect x="676" y="184" width="92" height="6" fill="#62402b"/>
+<rect x="695" y="189" width="54" height="6" fill="#62402b"/>
+<use xlink:href="#spray2" transform="translate(742 85) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(793 113) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(680 108) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(747 99) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(794 106) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(745 83) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(697 94) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(745 88) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(796 105) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(754 100) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(736 110) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(786 109) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(806 126) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(741 92) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(782 108) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(653 110) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(682 115) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(713 81) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(799 134) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(731 92) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(672 92) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(709 81) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(631 149) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(803 121) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(765 116) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(730 86) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(774 96) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(689 106) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(734 84) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(674 107) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(734 90) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(667 100) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(696 90) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(788 125) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(650 107) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(665 100) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(800 131) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(783 96) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(793 130) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(675 117) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(657 121) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(646 131) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(774 100) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(767 108) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(652 122) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<g transform="translate(699 108) scale(0.85 0.97)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.36s ease-in-out -1.28s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.36s ease-in-out -0.88s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(664 115) scale(1 0.56)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.79s ease-in-out -1.58s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.79s ease-in-out -1.18s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(691 99) scale(0.85 0.94)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.92s ease-in-out -1.21s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.92s ease-in-out -0.81s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(803 118) scale(1 0.97)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.66s ease-in-out -1.38s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.66s ease-in-out -0.98s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(776 102) scale(0.85 0.94)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.39s ease-in-out -0.95s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.39s ease-in-out -0.55s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(680 126) scale(1.3 0.94)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.06s ease-in-out -1.68s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.06s ease-in-out -1.28s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(738 86) scale(1 1.00)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.8s ease-in-out -1.57s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.8s ease-in-out -1.17s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(798 119) scale(0.85 0.87)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.31s ease-in-out -1.72s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.31s ease-in-out -1.32s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(645 116) scale(1 0.74)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.3s ease-in-out -1.72s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.3s ease-in-out -1.32s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(773 123) scale(1.3 0.96)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.52s ease-in-out -1.0s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.52s ease-in-out -0.60s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(711 92) scale(0.85 0.83)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.59s ease-in-out -1.84s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.59s ease-in-out -1.44s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(757 111) scale(0.85 1.09)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.18s ease-in-out -1.14s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.18s ease-in-out -0.74s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(637 162) scale(1.3 1.05)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.83s ease-in-out -1.64s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.83s ease-in-out -1.24s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(709 87) scale(1.3 1.23)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.25s ease-in-out -1.24s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.25s ease-in-out -0.84s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(772 139) scale(0.85 1.05)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.11s ease-in-out -1.29s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.11s ease-in-out -0.89s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(800 124) scale(1 0.79)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.08s ease-in-out -0.97s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.08s ease-in-out -0.57s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(670 87) scale(1 0.76)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.47s ease-in-out -1.99s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.47s ease-in-out -1.59s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(709 130) scale(0.85 0.98)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.38s ease-in-out -1.64s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.38s ease-in-out -1.24s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(646 148) scale(1 0.97)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.35s ease-in-out -1.4s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.35s ease-in-out -1.00s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(788 108) scale(1 0.57)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.25s ease-in-out -1.06s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.25s ease-in-out -0.66s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(768 85) scale(0.85 0.70)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.5s ease-in-out -1.72s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.5s ease-in-out -1.32s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(669 135) scale(0.85 0.54)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.54s ease-in-out -1.93s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.54s ease-in-out -1.53s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(809 145) scale(1 0.81)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.29s ease-in-out -1.02s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.29s ease-in-out -0.62s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(690 104) scale(1.3 0.92)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.43s ease-in-out -1.61s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.43s ease-in-out -1.21s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(634 173) scale(1 0.96)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.64s ease-in-out -1.99s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.64s ease-in-out -1.59s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(800 162) scale(0.85 0.80)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.68s ease-in-out -0.91s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.68s ease-in-out -0.51s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(700 127) scale(1 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.6s ease-in-out -1.55s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.6s ease-in-out -1.15s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(706 102) scale(0.85 0.74)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.23s ease-in-out -1.37s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.23s ease-in-out -0.97s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(662 112) scale(1 0.56)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.3s ease-in-out -1.51s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.3s ease-in-out -1.11s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(784 116) scale(1 0.96)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.54s ease-in-out -1.67s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.54s ease-in-out -1.27s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<rect x="904" y="50" width="0" height="6" fill="#8c582e"/>
+<rect x="868" y="55" width="72" height="6" fill="#8c582e"/>
+<rect x="851" y="60" width="106" height="6" fill="#8c582e"/>
+<rect x="843" y="65" width="122" height="6" fill="#8c582e"/>
+<rect x="829" y="70" width="150" height="6" fill="#8c582e"/>
+<rect x="827" y="75" width="154" height="6" fill="#8c582e"/>
+<rect x="817" y="80" width="174" height="6" fill="#8c582e"/>
+<rect x="817" y="85" width="174" height="6" fill="#8c582e"/>
+<rect x="805" y="90" width="198" height="6" fill="#8c582e"/>
+<rect x="806" y="95" width="196" height="6" fill="#8c582e"/>
+<rect x="797" y="100" width="214" height="6" fill="#8c582e"/>
+<rect x="805" y="105" width="198" height="6" fill="#8c582e"/>
+<rect x="805" y="110" width="198" height="6" fill="#8c582e"/>
+<rect x="795" y="115" width="218" height="6" fill="#8c582e"/>
+<rect x="801" y="120" width="206" height="6" fill="#8c582e"/>
+<rect x="801" y="125" width="206" height="6" fill="#8c582e"/>
+<rect x="801" y="130" width="206" height="6" fill="#62402b"/>
+<rect x="789" y="135" width="230" height="6" fill="#62402b"/>
+<rect x="797" y="140" width="214" height="6" fill="#62402b"/>
+<rect x="802" y="145" width="204" height="6" fill="#62402b"/>
+<rect x="800" y="150" width="208" height="6" fill="#62402b"/>
+<rect x="807" y="155" width="194" height="6" fill="#62402b"/>
+<rect x="804" y="160" width="200" height="6" fill="#62402b"/>
+<rect x="807" y="165" width="194" height="6" fill="#62402b"/>
+<rect x="808" y="170" width="192" height="6" fill="#62402b"/>
+<rect x="823" y="175" width="162" height="6" fill="#62402b"/>
+<rect x="824" y="180" width="160" height="6" fill="#62402b"/>
+<rect x="831" y="185" width="146" height="6" fill="#62402b"/>
+<rect x="835" y="190" width="138" height="6" fill="#62402b"/>
+<rect x="852" y="195" width="104" height="6" fill="#62402b"/>
+<rect x="860" y="200" width="88" height="6" fill="#62402b"/>
+<rect x="888" y="205" width="32" height="6" fill="#62402b"/>
+<use xlink:href="#spray4" transform="translate(953 91) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(880 50) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(968 91) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(807 81) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(861 80) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(819 86) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(928 62) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(940 53) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(927 72) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(792 119) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(990 71) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(911 72) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(850 89) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(865 82) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(828 105) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(1005 119) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(984 79) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(801 96) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(938 50) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(907 86) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(933 58) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(821 74) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(923 67) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(1011 119) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(884 61) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(1004 113) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(818 79) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(1014 129) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(926 54) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(896 69) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(819 73) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(906 87) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(825 103) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(845 56) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(985 97) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(941 62) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(830 97) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(893 88) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(955 70) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(968 94) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(959 81) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(882 75) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(896 57) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(972 79) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(895 51) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(828 76) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(951 61) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(805 123) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(793 111) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(799 123) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(847 91) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(906 85) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(961 71) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(833 78) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(882 66) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(981 71) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(877 53) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(1007 112) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<g transform="translate(977 83) scale(0.85 0.70)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.99s ease-in-out -0.65s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.99s ease-in-out -0.25s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(927 45) scale(0.85 0.59)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.61s ease-in-out -1.14s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.61s ease-in-out -0.74s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(797 131) scale(0.85 0.73)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.24s ease-in-out -1.08s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.24s ease-in-out -0.68s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(993 150) scale(1 0.80)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.27s ease-in-out -1.44s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.27s ease-in-out -1.04s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(918 51) scale(1.3 0.69)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.83s ease-in-out -1.29s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.83s ease-in-out -0.89s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(1018 140) scale(1 1.01)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.85s ease-in-out -0.54s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.85s ease-in-out -0.14s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(967 88) scale(1 1.05)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.46s ease-in-out -0.66s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.46s ease-in-out -0.26s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(1006 84) scale(0.85 0.80)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.56s ease-in-out -0.87s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.56s ease-in-out -0.47s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(793 167) scale(0.85 0.46)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.4s ease-in-out -1.65s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.4s ease-in-out -1.25s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(826 96) scale(1.3 0.44)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.41s ease-in-out -1.46s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.41s ease-in-out -1.06s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(936 116) scale(1.3 0.64)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.51s ease-in-out -0.95s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.51s ease-in-out -0.55s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(965 91) scale(1 0.96)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.92s ease-in-out -0.82s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.92s ease-in-out -0.42s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(855 127) scale(1 0.63)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.87s ease-in-out -0.86s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.87s ease-in-out -0.46s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(885 78) scale(1 0.82)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.37s ease-in-out -1.2s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.37s ease-in-out -0.80s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(890 46) scale(1 0.70)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.53s ease-in-out -1.1s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.53s ease-in-out -0.70s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(922 128) scale(1 0.72)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.22s ease-in-out -1.6s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.22s ease-in-out -1.20s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(911 69) scale(1.3 1.05)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.18s ease-in-out -1.23s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.18s ease-in-out -0.83s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(808 94) scale(0.85 0.91)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.81s ease-in-out -1.69s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.81s ease-in-out -1.29s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(965 67) scale(1.3 0.58)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.87s ease-in-out -1.25s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.87s ease-in-out -0.85s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(838 76) scale(0.85 0.95)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.52s ease-in-out -1.16s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.52s ease-in-out -0.76s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(790 150) scale(1.3 0.90)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.86s ease-in-out -0.92s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.86s ease-in-out -0.52s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(1001 93) scale(1.3 1.02)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 8.32s ease-in-out -0.97s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.32s ease-in-out -0.57s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(873 51) scale(0.85 0.57)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.0s ease-in-out -1.33s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.0s ease-in-out -0.93s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(946 54) scale(0.85 0.99)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.95s ease-in-out -1.15s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.95s ease-in-out -0.75s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(969 91) scale(1 1.09)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.22s ease-in-out -1.47s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.22s ease-in-out -1.07s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(840 83) scale(0.85 0.67)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.63s ease-in-out -1.28s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.63s ease-in-out -0.88s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(992 77) scale(0.85 1.06)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.23s ease-in-out -0.52s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.23s ease-in-out -0.12s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(803 108) scale(1.3 0.68)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.91s ease-in-out -1.32s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.91s ease-in-out -0.92s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(821 137) scale(1 0.47)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.63s ease-in-out -1.65s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.63s ease-in-out -1.25s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(1010 109) scale(0.85 0.97)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.38s ease-in-out -1.39s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.38s ease-in-out -0.99s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(975 68) scale(1 0.91)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.95s ease-in-out -0.55s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.95s ease-in-out -0.15s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(992 106) scale(0.85 0.77)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.39s ease-in-out -0.54s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.39s ease-in-out -0.14s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(924 114) scale(1 0.84)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.04s ease-in-out -1.2s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.04s ease-in-out -0.80s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(865 57) scale(1.3 0.48)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.04s ease-in-out -1.23s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.04s ease-in-out -0.83s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(901 44) scale(1.3 0.97)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.22s ease-in-out -1.63s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.22s ease-in-out -1.23s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(933 77) scale(0.85 0.75)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.36s ease-in-out -1.06s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.36s ease-in-out -0.66s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(869 86) scale(0.85 0.60)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.55s ease-in-out -1.31s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.55s ease-in-out -0.91s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(927 99) scale(1 0.85)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.54s ease-in-out -0.9s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.54s ease-in-out -0.50s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<rect x="811" y="22" width="0" height="6" fill="#8c582e"/>
+<rect x="768" y="27" width="86" height="6" fill="#8c582e"/>
+<rect x="748" y="32" width="126" height="6" fill="#8c582e"/>
+<rect x="739" y="37" width="144" height="6" fill="#8c582e"/>
+<rect x="725" y="42" width="172" height="6" fill="#8c582e"/>
+<rect x="711" y="47" width="200" height="6" fill="#8c582e"/>
+<rect x="714" y="52" width="194" height="6" fill="#8c582e"/>
+<rect x="706" y="57" width="210" height="6" fill="#8c582e"/>
+<rect x="698" y="62" width="226" height="6" fill="#8c582e"/>
+<rect x="694" y="67" width="234" height="6" fill="#8c582e"/>
+<rect x="699" y="72" width="224" height="6" fill="#8c582e"/>
+<rect x="684" y="77" width="254" height="6" fill="#8c582e"/>
+<rect x="679" y="82" width="264" height="6" fill="#8c582e"/>
+<rect x="677" y="87" width="268" height="6" fill="#8c582e"/>
+<rect x="686" y="92" width="250" height="6" fill="#8c582e"/>
+<rect x="684" y="97" width="254" height="6" fill="#8c582e"/>
+<rect x="681" y="102" width="260" height="6" fill="#62402b"/>
+<rect x="683" y="107" width="256" height="6" fill="#62402b"/>
+<rect x="690" y="112" width="242" height="6" fill="#62402b"/>
+<rect x="687" y="117" width="248" height="6" fill="#62402b"/>
+<rect x="695" y="122" width="232" height="6" fill="#62402b"/>
+<rect x="697" y="127" width="228" height="6" fill="#62402b"/>
+<rect x="694" y="132" width="234" height="6" fill="#62402b"/>
+<rect x="702" y="137" width="218" height="6" fill="#62402b"/>
+<rect x="695" y="142" width="232" height="6" fill="#62402b"/>
+<rect x="705" y="147" width="212" height="6" fill="#62402b"/>
+<rect x="709" y="152" width="204" height="6" fill="#62402b"/>
+<rect x="724" y="157" width="174" height="6" fill="#62402b"/>
+<rect x="732" y="162" width="158" height="6" fill="#62402b"/>
+<rect x="749" y="167" width="124" height="6" fill="#62402b"/>
+<rect x="764" y="172" width="94" height="6" fill="#62402b"/>
+<rect x="791" y="177" width="40" height="6" fill="#62402b"/>
+<use xlink:href="#spray3" transform="translate(698 84) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(682 83) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(826 34) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(833 34) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(776 46) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(701 69) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(814 49) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(687 96) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(811 23) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(822 50) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(678 107) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(734 59) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(759 45) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(804 59) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(768 31) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(781 52) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(822 43) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(904 48) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(774 34) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(693 90) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(911 44) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(714 73) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(800 38) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(787 30) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(786 54) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(811 20) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(699 70) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(787 24) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(913 57) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(732 37) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(863 51) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(697 75) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(757 47) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(879 70) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(738 35) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(685 96) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(869 54) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(894 70) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(696 54) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(944 105) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(797 57) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(944 107) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(789 27) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(730 65) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(699 80) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(690 67) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(821 22) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(803 31) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(711 48) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(727 50) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(786 21) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(924 81) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(789 60) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(913 84) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(935 76) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(774 39) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(915 76) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(887 45) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(814 48) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(901 51) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(891 72) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(760 46) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(864 61) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(863 44) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(896 58) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(845 46) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(678 78) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(863 30) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(702 73) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<g transform="translate(790 89) scale(0.85 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.3s ease-in-out -1.83s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.3s ease-in-out -1.43s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(782 95) scale(1 0.87)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.17s ease-in-out -1.79s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.17s ease-in-out -1.39s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(737 43) scale(1 0.55)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.49s ease-in-out -1.96s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.49s ease-in-out -1.56s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(746 49) scale(1 0.90)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.28s ease-in-out -1.78s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.28s ease-in-out -1.38s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(683 91) scale(1.3 0.94)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.62s ease-in-out -1.17s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.62s ease-in-out -0.77s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(853 57) scale(1 0.55)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.21s ease-in-out -1.77s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.21s ease-in-out -1.37s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(679 106) scale(0.85 0.92)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.28s ease-in-out -1.56s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.28s ease-in-out -1.16s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(695 54) scale(1.3 0.90)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.32s ease-in-out -1.39s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.32s ease-in-out -0.99s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(838 63) scale(1 0.70)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.45s ease-in-out -1.02s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.45s ease-in-out -0.62s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(947 123) scale(0.85 0.92)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.2s ease-in-out -1.28s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.2s ease-in-out -0.88s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(735 95) scale(1 0.63)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.21s ease-in-out -2.02s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.21s ease-in-out -1.62s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(946 144) scale(0.85 0.76)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.77s ease-in-out -1.44s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -1.04s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(835 25) scale(0.85 0.49)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.4s ease-in-out -0.9s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.4s ease-in-out -0.50s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(888 60) scale(1 0.63)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.7s ease-in-out -1.29s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.7s ease-in-out -0.89s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(674 129) scale(0.85 0.61)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.31s ease-in-out -2.0s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.31s ease-in-out -1.60s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(878 49) scale(1 0.54)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.13s ease-in-out -1.42s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.13s ease-in-out -1.02s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(785 96) scale(1.3 0.85)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.43s ease-in-out -1.55s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.43s ease-in-out -1.15s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(826 26) scale(1 0.47)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.22s ease-in-out -1.43s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.22s ease-in-out -1.03s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(829 42) scale(1.3 0.71)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.35s ease-in-out -1.41s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.35s ease-in-out -1.01s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(915 61) scale(0.85 0.78)" fill="#62402b" color="#62402b">
+<g style="animation:wind 8.05s ease-in-out -1.15s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.05s ease-in-out -0.75s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(744 75) scale(1.3 0.91)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.1s ease-in-out -1.67s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.1s ease-in-out -1.27s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(902 41) scale(0.85 0.78)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.83s ease-in-out -1.01s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.83s ease-in-out -0.61s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(836 79) scale(1 0.92)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.39s ease-in-out -1.58s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.39s ease-in-out -1.18s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(891 34) scale(1.3 0.90)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.23s ease-in-out -1.41s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.23s ease-in-out -1.01s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(716 92) scale(0.85 0.82)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 8.27s ease-in-out -1.7s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.27s ease-in-out -1.30s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(765 91) scale(1 0.88)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.19s ease-in-out -1.67s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.19s ease-in-out -1.27s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(927 59) scale(0.85 0.91)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.2s ease-in-out -1.63s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.2s ease-in-out -1.23s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(788 65) scale(1 0.87)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.77s ease-in-out -1.2s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -0.80s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(798 36) scale(0.85 0.75)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.58s ease-in-out -1.82s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.58s ease-in-out -1.42s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(768 34) scale(1 0.58)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.67s ease-in-out -1.36s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.67s ease-in-out -0.96s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(775 20) scale(1 0.79)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.92s ease-in-out -1.13s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.92s ease-in-out -0.73s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(936 99) scale(1.3 0.44)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.81s ease-in-out -0.79s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.81s ease-in-out -0.39s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(794 38) scale(1 0.90)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.77s ease-in-out -1.5s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -1.10s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(718 110) scale(1.3 0.88)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 8.37s ease-in-out -1.38s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.37s ease-in-out -0.98s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(937 134) scale(0.85 0.47)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.59s ease-in-out -1.15s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.59s ease-in-out -0.75s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(883 62) scale(0.85 0.47)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.58s ease-in-out -1.44s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.58s ease-in-out -1.04s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(830 49) scale(1.3 0.48)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.4s ease-in-out -1.59s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.4s ease-in-out -1.19s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(839 40) scale(1 0.85)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.96s ease-in-out -1.78s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.96s ease-in-out -1.38s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(791 64) scale(1.3 0.45)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.31s ease-in-out -1.36s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.31s ease-in-out -0.96s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(694 111) scale(1 0.89)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.8s ease-in-out -1.57s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.8s ease-in-out -1.17s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(860 102) scale(1.3 0.57)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.78s ease-in-out -0.97s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.78s ease-in-out -0.57s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(815 28) scale(0.85 0.51)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.82s ease-in-out -0.93s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.82s ease-in-out -0.53s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(907 82) scale(1.3 0.56)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.77s ease-in-out -1.6s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -1.20s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(765 87) scale(1 0.65)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.83s ease-in-out -1.19s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.83s ease-in-out -0.79s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(779 76) scale(0.85 0.76)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.78s ease-in-out -1.19s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.78s ease-in-out -0.79s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(756 87) scale(0.85 0.46)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.97s ease-in-out -1.18s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.97s ease-in-out -0.78s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<rect x="963" y="110" width="0" height="6" fill="#8c582e"/>
+<rect x="936" y="115" width="54" height="6" fill="#8c582e"/>
+<rect x="930" y="120" width="66" height="6" fill="#8c582e"/>
+<rect x="921" y="125" width="84" height="6" fill="#8c582e"/>
+<rect x="918" y="130" width="90" height="6" fill="#8c582e"/>
+<rect x="916" y="135" width="94" height="6" fill="#8c582e"/>
+<rect x="910" y="140" width="106" height="6" fill="#8c582e"/>
+<rect x="913" y="145" width="100" height="6" fill="#8c582e"/>
+<rect x="908" y="150" width="110" height="6" fill="#8c582e"/>
+<rect x="913" y="155" width="100" height="6" fill="#62402b"/>
+<rect x="910" y="160" width="106" height="6" fill="#62402b"/>
+<rect x="911" y="165" width="104" height="6" fill="#62402b"/>
+<rect x="919" y="170" width="88" height="6" fill="#62402b"/>
+<rect x="917" y="175" width="92" height="6" fill="#62402b"/>
+<rect x="923" y="180" width="80" height="6" fill="#62402b"/>
+<rect x="933" y="185" width="60" height="6" fill="#62402b"/>
+<rect x="946" y="190" width="34" height="6" fill="#62402b"/>
+<use xlink:href="#spray1" transform="translate(1020 150) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(1008 144) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(980 116) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(990 119) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(994 126) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(1001 121) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(927 118) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(961 129) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(972 123) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(906 155) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(1005 130) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(908 149) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(949 124) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(1020 157) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(972 128) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(925 132) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(950 130) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(987 130) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(914 136) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(1018 137) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(952 123) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(911 149) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(961 110) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(967 120) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(969 112) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(973 107) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(971 129) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(935 116) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(922 128) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<g transform="translate(921 118) scale(1.3 1.00)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.06s ease-in-out -0.83s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.06s ease-in-out -0.43s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(909 175) scale(1.3 0.77)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.27s ease-in-out -1.51s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.27s ease-in-out -1.11s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(998 147) scale(0.85 0.99)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.87s ease-in-out -0.68s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.87s ease-in-out -0.28s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(1019 143) scale(1.3 1.03)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.61s ease-in-out -0.82s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.61s ease-in-out -0.42s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(962 143) scale(0.85 0.97)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.84s ease-in-out -1.09s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.84s ease-in-out -0.69s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(923 119) scale(0.85 0.81)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.25s ease-in-out -1.62s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.25s ease-in-out -1.22s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(994 115) scale(1 0.93)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.77s ease-in-out -1.49s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -1.09s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(971 116) scale(1 1.19)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.33s ease-in-out -1.38s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.33s ease-in-out -0.98s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(905 149) scale(1 0.85)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.54s ease-in-out -1.27s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.54s ease-in-out -0.87s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(983 122) scale(1.3 1.10)" fill="#62402b" color="#62402b">
+<g style="animation:wind 8.35s ease-in-out -1.39s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.35s ease-in-out -0.99s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(953 114) scale(1 1.10)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.8s ease-in-out -1.41s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.8s ease-in-out -1.01s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(928 153) scale(1 1.20)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.3s ease-in-out -0.69s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.3s ease-in-out -0.29s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(960 105) scale(0.85 0.57)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.95s ease-in-out -0.68s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.95s ease-in-out -0.28s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(935 148) scale(1.3 0.63)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.89s ease-in-out -1.22s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.89s ease-in-out -0.82s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(919 157) scale(1.3 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.0s ease-in-out -0.81s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.0s ease-in-out -0.41s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(949 132) scale(1.3 0.77)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.47s ease-in-out -1.08s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.47s ease-in-out -0.68s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(936 119) scale(0.85 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.89s ease-in-out -1.02s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.89s ease-in-out -0.62s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(974 113) scale(0.85 0.74)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.24s ease-in-out -1.36s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.24s ease-in-out -0.96s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(1000 112) scale(1.3 0.60)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.21s ease-in-out -1.06s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.21s ease-in-out -0.66s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<rect x="773" y="106" width="0" height="6" fill="#8c582e"/>
+<rect x="735" y="111" width="76" height="6" fill="#8c582e"/>
+<rect x="717" y="116" width="112" height="6" fill="#8c582e"/>
+<rect x="704" y="121" width="138" height="6" fill="#8c582e"/>
+<rect x="705" y="126" width="136" height="6" fill="#8c582e"/>
+<rect x="694" y="131" width="158" height="6" fill="#8c582e"/>
+<rect x="688" y="136" width="170" height="6" fill="#8c582e"/>
+<rect x="695" y="141" width="156" height="6" fill="#8c582e"/>
+<rect x="686" y="146" width="174" height="6" fill="#8c582e"/>
+<rect x="693" y="151" width="160" height="6" fill="#62402b"/>
+<rect x="690" y="156" width="166" height="6" fill="#62402b"/>
+<rect x="699" y="161" width="148" height="6" fill="#62402b"/>
+<rect x="694" y="166" width="158" height="6" fill="#62402b"/>
+<rect x="704" y="171" width="138" height="6" fill="#62402b"/>
+<rect x="716" y="176" width="114" height="6" fill="#62402b"/>
+<rect x="724" y="181" width="98" height="6" fill="#62402b"/>
+<rect x="749" y="186" width="48" height="6" fill="#62402b"/>
+<use xlink:href="#spray5" transform="translate(713 133) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(741 119) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(806 123) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(704 139) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(722 116) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(702 124) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(768 125) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(713 124) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(802 127) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(803 121) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(799 121) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(696 144) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(765 105) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(838 136) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(728 114) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(698 130) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(740 115) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(792 119) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(844 121) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray1" transform="translate(778 102) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(830 114) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(834 135) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(693 130) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(774 116) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(855 144) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(694 125) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(752 105) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(824 121) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(829 121) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(843 119) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(842 120) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(777 113) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(772 121) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(830 130) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(762 111) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(829 111) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(839 134) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(856 127) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(730 128) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(727 123) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(778 114) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(832 117) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray4" transform="translate(829 124) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(846 135) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(683 142) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<g transform="translate(838 144) scale(1.3 0.48)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.24s ease-in-out -1.33s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.24s ease-in-out -0.93s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(862 174) scale(0.85 0.46)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.95s ease-in-out -1.72s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.95s ease-in-out -1.32s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(825 112) scale(0.85 0.57)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.67s ease-in-out -1.45s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.67s ease-in-out -1.05s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(808 133) scale(0.85 0.65)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.77s ease-in-out -0.93s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.77s ease-in-out -0.53s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(813 149) scale(1.3 0.94)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.18s ease-in-out -1.68s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.18s ease-in-out -1.28s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(821 108) scale(1 0.60)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.91s ease-in-out -1.32s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.91s ease-in-out -0.92s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(860 166) scale(1.3 0.74)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.2s ease-in-out -1.57s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.2s ease-in-out -1.17s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(766 125) scale(0.85 0.47)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.52s ease-in-out -1.83s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.52s ease-in-out -1.43s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(749 126) scale(1 0.49)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.67s ease-in-out -1.39s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.67s ease-in-out -0.99s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(786 126) scale(1.3 0.82)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.31s ease-in-out -0.98s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.31s ease-in-out -0.58s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(735 140) scale(0.85 0.61)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.32s ease-in-out -1.8s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.32s ease-in-out -1.40s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(757 121) scale(0.85 0.67)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.48s ease-in-out -1.57s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.48s ease-in-out -1.17s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(712 132) scale(1.3 0.72)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.09s ease-in-out -1.42s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.09s ease-in-out -1.02s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(809 109) scale(1.3 0.69)" fill="#62402b" color="#62402b">
+<g style="animation:wind 8.0s ease-in-out -1.0s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.0s ease-in-out -0.60s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(685 151) scale(1.3 0.59)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.94s ease-in-out -1.32s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.94s ease-in-out -0.92s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(689 146) scale(1 0.62)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.53s ease-in-out -1.28s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.53s ease-in-out -0.88s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(798 119) scale(1.3 0.44)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.72s ease-in-out -1.41s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.72s ease-in-out -1.01s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(736 109) scale(0.85 0.84)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.44s ease-in-out -1.86s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.44s ease-in-out -1.46s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(860 140) scale(1.3 0.91)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.06s ease-in-out -0.88s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.06s ease-in-out -0.48s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(787 124) scale(1 0.68)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.28s ease-in-out -1.77s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.28s ease-in-out -1.37s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(708 128) scale(1.3 0.57)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.56s ease-in-out -2.04s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.56s ease-in-out -1.64s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(759 117) scale(1.3 0.62)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.68s ease-in-out -1.44s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.68s ease-in-out -1.04s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(832 110) scale(0.85 0.90)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.38s ease-in-out -1.73s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.38s ease-in-out -1.33s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(860 157) scale(0.85 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.09s ease-in-out -0.96s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.09s ease-in-out -0.56s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(689 172) scale(1.3 0.44)" fill="#ffd479" color="#ffd479">
+<g style="animation:wind 7.54s ease-in-out -1.47s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.54s ease-in-out -1.07s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(805 123) scale(0.85 0.70)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.98s ease-in-out -1.25s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.98s ease-in-out -0.85s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(820 130) scale(0.85 0.43)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.96s ease-in-out -1.47s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.96s ease-in-out -1.07s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(692 128) scale(1 0.45)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.89s ease-in-out -1.43s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.89s ease-in-out -1.03s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(772 140) scale(1.3 0.81)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.79s ease-in-out -1.84s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.79s ease-in-out -1.44s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(798 126) scale(1.3 0.75)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.37s ease-in-out -1.72s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.37s ease-in-out -1.32s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<rect x="853" y="85" width="0" height="6" fill="#8c582e"/>
+<rect x="821" y="90" width="64" height="6" fill="#8c582e"/>
+<rect x="803" y="95" width="100" height="6" fill="#8c582e"/>
+<rect x="800" y="100" width="106" height="6" fill="#8c582e"/>
+<rect x="791" y="105" width="124" height="6" fill="#8c582e"/>
+<rect x="783" y="110" width="140" height="6" fill="#8c582e"/>
+<rect x="780" y="115" width="146" height="6" fill="#8c582e"/>
+<rect x="774" y="120" width="158" height="6" fill="#8c582e"/>
+<rect x="771" y="125" width="164" height="6" fill="#8c582e"/>
+<rect x="772" y="130" width="162" height="6" fill="#8c582e"/>
+<rect x="772" y="135" width="162" height="6" fill="#8c582e"/>
+<rect x="767" y="140" width="172" height="6" fill="#62402b"/>
+<rect x="773" y="145" width="160" height="6" fill="#62402b"/>
+<rect x="778" y="150" width="150" height="6" fill="#62402b"/>
+<rect x="777" y="155" width="152" height="6" fill="#62402b"/>
+<rect x="783" y="160" width="140" height="6" fill="#62402b"/>
+<rect x="791" y="165" width="124" height="6" fill="#62402b"/>
+<rect x="796" y="170" width="114" height="6" fill="#62402b"/>
+<rect x="798" y="175" width="110" height="6" fill="#62402b"/>
+<rect x="810" y="180" width="86" height="6" fill="#62402b"/>
+<rect x="830" y="185" width="46" height="6" fill="#62402b"/>
+<use xlink:href="#spray5" transform="translate(836 108) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(913 105) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(895 110) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray3" transform="translate(884 87) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(933 135) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(908 113) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray4" transform="translate(817 103) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray3" transform="translate(832 86) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray5" transform="translate(790 119) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(916 116) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(769 120) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(847 97) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(874 87) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(826 103) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(883 106) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(917 101) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(790 96) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray0" transform="translate(815 112) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(774 134) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(870 83) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(784 103) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(780 123) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray1" transform="translate(864 106) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(788 103) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(891 103) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(926 124) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(778 131) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(862 97) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(913 120) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray2" transform="translate(872 96) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(882 102) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray2" transform="translate(813 109) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(790 102) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(846 83) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray2" transform="translate(905 119) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray3" transform="translate(877 89) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray0" transform="translate(774 110) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray4" transform="translate(816 113) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray1" transform="translate(921 123) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(847 85) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<use xlink:href="#spray5" transform="translate(779 124) rotate(24) scale(1 .54)" fill="#b87934" color="#b87934"/>
+<use xlink:href="#spray0" transform="translate(933 130) rotate(24) scale(1 .54)" fill="#8c582e" color="#8c582e"/>
+<use xlink:href="#spray5" transform="translate(879 94) rotate(24) scale(1 .54)" fill="#e5a947" color="#e5a947"/>
+<g transform="translate(900 135) scale(0.85 0.77)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.64s ease-in-out -1.31s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.64s ease-in-out -0.91s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(869 96) scale(0.85 0.93)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.23s ease-in-out -1.7s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.23s ease-in-out -1.30s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(883 126) scale(1.3 0.49)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.02s ease-in-out -0.8s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.02s ease-in-out -0.40s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(794 124) scale(1 0.54)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.71s ease-in-out -1.89s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.71s ease-in-out -1.49s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(844 117) scale(1 0.83)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.05s ease-in-out -1.07s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.05s ease-in-out -0.67s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(785 145) scale(1.3 0.93)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.96s ease-in-out -1.23s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.96s ease-in-out -0.83s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(849 135) scale(1.3 0.53)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.37s ease-in-out -0.81s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.37s ease-in-out -0.41s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(776 135) scale(1.3 0.90)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.85s ease-in-out -1.32s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.85s ease-in-out -0.92s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(934 136) scale(0.85 0.56)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.24s ease-in-out -0.73s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.24s ease-in-out -0.33s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(905 113) scale(0.85 0.85)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.38s ease-in-out -1.16s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.38s ease-in-out -0.76s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(861 99) scale(1 0.82)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.3s ease-in-out -1.6s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.3s ease-in-out -1.20s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(932 116) scale(0.85 0.81)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.87s ease-in-out -0.86s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.87s ease-in-out -0.46s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(849 124) scale(0.85 0.85)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.87s ease-in-out -1.27s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.87s ease-in-out -0.87s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(800 139) scale(1.3 0.75)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.9s ease-in-out -1.84s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.9s ease-in-out -1.44s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(834 115) scale(1 0.82)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.71s ease-in-out -0.87s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.71s ease-in-out -0.47s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(828 110) scale(1 0.48)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.72s ease-in-out -1.14s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.72s ease-in-out -0.74s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(843 97) scale(1 0.58)" fill="#b87934" color="#b87934">
+<g style="animation:wind 7.68s ease-in-out -1.58s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.68s ease-in-out -1.18s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(791 125) scale(1 0.51)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.9s ease-in-out -1.46s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.9s ease-in-out -1.06s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(813 129) scale(1 0.47)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.34s ease-in-out -1.78s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.34s ease-in-out -1.38s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(851 108) scale(1 0.89)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.35s ease-in-out -0.95s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.35s ease-in-out -0.55s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(889 133) scale(1 0.69)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.23s ease-in-out -1.22s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.23s ease-in-out -0.82s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(919 107) scale(1.3 0.87)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.2s ease-in-out -0.83s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.2s ease-in-out -0.43s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(851 118) scale(1 0.64)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.25s ease-in-out -0.99s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.25s ease-in-out -0.59s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g transform="translate(875 110) scale(1 0.71)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 7.25s ease-in-out -1.28s infinite">
+<use xlink:href="#spray5"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.25s ease-in-out -0.88s infinite"><use xlink:href="#spray0"/></g></g>
+</g></g>
+<g transform="translate(866 99) scale(1.3 0.65)" fill="#62402b" color="#62402b">
+<g style="animation:wind 7.79s ease-in-out -1.55s infinite">
+<use xlink:href="#spray0"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.79s ease-in-out -1.15s infinite"><use xlink:href="#spray1"/></g></g>
+</g></g>
+<g transform="translate(854 97) scale(1.3 0.57)" fill="#e5a947" color="#e5a947">
+<g style="animation:wind 8.23s ease-in-out -0.89s infinite">
+<use xlink:href="#spray1"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.23s ease-in-out -0.49s infinite"><use xlink:href="#spray2"/></g></g>
+</g></g>
+<g transform="translate(911 131) scale(0.85 0.52)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 8.2s ease-in-out -0.94s infinite">
+<use xlink:href="#spray2"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.2s ease-in-out -0.54s infinite"><use xlink:href="#spray3"/></g></g>
+</g></g>
+<g transform="translate(891 132) scale(1 0.69)" fill="#8c582e" color="#8c582e">
+<g style="animation:wind 7.85s ease-in-out -1.5s infinite">
+<use xlink:href="#spray3"/>
+<g transform="translate(-8 70)"><g style="animation:tip 7.85s ease-in-out -1.10s infinite"><use xlink:href="#spray4"/></g></g>
+</g></g>
+<g transform="translate(824 97) scale(1.3 0.51)" fill="#b87934" color="#b87934">
+<g style="animation:wind 8.37s ease-in-out -1.31s infinite">
+<use xlink:href="#spray4"/>
+<g transform="translate(-8 70)"><g style="animation:tip 8.37s ease-in-out -0.91s infinite"><use xlink:href="#spray5"/></g></g>
+</g></g>
+<g style="animation:glow 3s ease-in-out -0.0s infinite alternate"><circle cx="762" cy="269" r="10" fill="url(#light)"/>
+<rect x="761" y="268" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 4s ease-in-out -1.7s infinite alternate"><circle cx="687" cy="337" r="10" fill="url(#light)"/>
+<rect x="686" y="336" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 5s ease-in-out -3.4s infinite alternate"><circle cx="906" cy="346" r="10" fill="url(#light)"/>
+<rect x="905" y="345" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 3s ease-in-out -5.1s infinite alternate"><circle cx="898" cy="327" r="10" fill="url(#light)"/>
+<rect x="897" y="326" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 4s ease-in-out -6.8s infinite alternate"><circle cx="699" cy="291" r="10" fill="url(#light)"/>
+<rect x="698" y="290" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 5s ease-in-out -8.5s infinite alternate"><circle cx="983" cy="268" r="10" fill="url(#light)"/>
+<rect x="982" y="267" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 3s ease-in-out -10.2s infinite alternate"><circle cx="868" cy="359" r="10" fill="url(#light)"/>
+<rect x="867" y="358" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 4s ease-in-out -11.9s infinite alternate"><circle cx="921" cy="288" r="10" fill="url(#light)"/>
+<rect x="920" y="287" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 5s ease-in-out -13.6s infinite alternate"><circle cx="946" cy="326" r="10" fill="url(#light)"/>
+<rect x="945" y="325" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g style="animation:glow 3s ease-in-out -15.299999999999999s infinite alternate"><circle cx="643" cy="345" r="10" fill="url(#light)"/>
+<rect x="642" y="344" width="3" height="3" fill="#ffdf9c"/>
+</g>
+<g transform="translate(912 178)"><g style="animation:fall 7.0s linear -0.00s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(1022 132)"><g style="animation:fall 8.0s linear -1.37s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(735 145)"><g style="animation:fall 9.0s linear -2.74s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(941 147)"><g style="animation:fall 10.0s linear -4.11s infinite"><use xlink:href="#leaf" fill="#e5a947" transform="scale(.76)"/></g></g>
+<g transform="translate(688 212)"><g style="animation:fall 7.0s linear -5.48s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(980 170)"><g style="animation:fall 8.0s linear -6.85s infinite"><use xlink:href="#leaf" fill="#e5a947" transform="scale(.76)"/></g></g>
+<g transform="translate(992 151)"><g style="animation:fall 9.0s linear -8.22s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(754 153)"><g style="animation:fall 10.0s linear -9.59s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(978 152)"><g style="animation:fall 7.0s linear -10.96s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(711 134)"><g style="animation:fall 8.0s linear -12.33s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(675 216)"><g style="animation:fall 9.0s linear -13.70s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(886 125)"><g style="animation:fall 10.0s linear -15.07s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(884 138)"><g style="animation:fall 7.0s linear -16.44s infinite"><use xlink:href="#leaf" fill="#e5a947" transform="scale(.76)"/></g></g>
+<g transform="translate(902 190)"><g style="animation:fall 8.0s linear -17.81s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(690 171)"><g style="animation:fall 9.0s linear -19.18s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(695 171)"><g style="animation:fall 10.0s linear -20.55s infinite"><use xlink:href="#leaf" fill="#e5a947" transform="scale(.76)"/></g></g>
+<g transform="translate(907 208)"><g style="animation:fall 7.0s linear -21.92s infinite"><use xlink:href="#leaf" fill="#ffd479" transform="scale(.76)"/></g></g>
+<g transform="translate(876 209)"><g style="animation:fall 8.0s linear -23.29s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<g transform="translate(796 167)"><g style="animation:fall 9.0s linear -24.66s infinite"><use xlink:href="#leaf" fill="#b87934" transform="scale(.76)"/></g></g>
+<rect width="1000" height="410" fill="url(#shade)"/>
+<text x="42" y="50" font-size="18" fill="#efa8be" >~/luciousng</text>
+<text x="42" y="109" font-size="44" fill="#fff0ed" font-weight="bold">Nguyen Phuc Binh</text>
+<text x="42" y="146" font-size="22" fill="#efa8be" >AI Student &amp; Researcher</text>
+<text x="42" y="193" font-size="18" fill="#e9dfe6" >UET · Vietnam National University</text>
+<text x="42" y="222" font-size="17" fill="#b9afc1" >Data Science and Knowledge Technology</text>
+<text x="42" y="246" font-size="17" fill="#b9afc1" >Laboratory</text>
+<text x="42" y="287" font-size="18" fill="#e9dfe6" >Computer Vision · Edge AI · MLOps</text>
+<text x="42" y="314" font-size="18" fill="#e9dfe6" >Model Optimization</text>
+<text x="42" y="358" font-size="17" fill="#e9bcab" >★ Valedictorian · A01 Entrance Exam</text>
+<rect x="652" y="372" width="348" height="38" fill="#10111b"/>
+<text x="977" y="397" font-size="17" fill="#ffda98" text-anchor="end">Hanoi · Overcast · 17°C</text>
+</svg>

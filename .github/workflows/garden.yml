@@ -1,14 +1,16 @@
-name: Refresh contribution garden
+name: Refresh Hanoi weather and contribution meadow
 
 on:
   schedule:
+    - cron: "47 * * * *"
+    - cron: "17 1-11,13-23 * * *"
     - cron: "17 0,12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: sakura-garden
+concurrency: profile-garden
 
 jobs:
   refresh:
@@ -16,13 +18,24 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/garden.py
-      - name: Update the calendar when contributions change
+      - name: Render Hanoi weather
+        id: weather
+        continue-on-error: true
+        run: python3 .github/weather.py
+      - name: Render contributions twice daily
+        id: calendar
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 0,12 * * *'
+        continue-on-error: true
+        run: python3 .github/garden.py
+      - name: Publish changed artwork
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/garden.svg
+          git add assets/willow.svg assets/garden.svg
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh contribution garden calendar"
+          git commit -m "Refresh profile artwork"
           git pull --rebase
           git push
+      - name: Report failed data sources
+        if: steps.weather.outcome == 'failure' || steps.calendar.outcome == 'failure'
+        run: exit 1

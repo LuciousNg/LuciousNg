@@ -1,8 +1,8 @@
-<img src="./assets/sakura.svg" width="100%" alt="Nguyen Phuc Binh under a moonlit ASCII cherry tree · AI Student &amp; Researcher at UET, Vietnam National University · Data Science and Knowledge Technology Laboratory · Valedictorian, Group A01 Entrance Exam · Computer Vision, Model Optimization and Edge AI" />
+<img src="./assets/willow.svg" width="100%" alt="Nguyen Phuc Binh · Golden willow animated by Hanoi weather · AI Student &amp; Researcher at UET, Vietnam National University · Data Science and Knowledge Technology Laboratory · Valedictorian, Group A01 Entrance Exam · Computer Vision, Model Optimization and Edge AI" />
 
-<img src="./assets/workspace.svg" width="100%" alt="Pixel inventory · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
+<img src="./assets/workspace.svg" width="100%" alt="Floating island inventory · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
 
-<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · A pixel cat chases a star above the grid. Brighter pink squares indicate more contributions." />
+<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · Brighter days mean more contributions. Each flower grows with the number of active days in its week. A pixel cat runs through the meadow." />
 
 <p align="center">
   <a href="https://luciousng.github.io/"><img src="./assets/website.svg" alt="Personal website"/></a>
@@ -13,6 +13,5 @@
 </p>
 
 <p align="center">
-  桜の花びらが舞い散るように、知識もまた、世界に広がっていく。<br/>
-  <sub><i>Like cherry blossom petals dancing in the wind, knowledge too shall spread across the world.</i></sub>
+  <sub>Hanoi weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Checked every 30 minutes · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub>
 </p>

@@ -1,51 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="316" viewBox="0 0 1000 316" font-family="Consolas, 'Liberation Mono', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="376" viewBox="0 0 1000 376" font-family="Consolas, 'Liberation Mono', monospace">
 <title>Inventory · Languages and databases</title>
-<rect width="1000" height="316" fill="#10111b"/>
+<rect width="1000" height="376" fill="#10111b"/>
 <g transform="translate(0 -46)">
+<defs>
+<g id="island">
+<path fill="#342937" d="M-64 0h128v11H51v11H38v8H21v10H8v8H-9V38H-27v-7H-42V19H-54V9h-10Z"/>
+<path fill="#594052" d="M-54 7h35v9H-8v21H-24v-8H-39v-9h-15ZM6 17h20v10H15v7H6Z"/>
+<path fill="#805565" d="M-40 11h10v8h-10zm16 10h7v7h-7zm56-7h9v6h-9Z"/>
+<path fill="currentColor" d="M-65 -2h9v-6h6v6h5v-11h4v5h4v6h70v-7h5v7h9v-12h5v9h6v3h7v9H48v4H31V7H3v5H-10V7h-23v6h-9V7h-23Z"/>
+<path fill="#fff0c7" opacity=".55" d="M-59 -2h28v3h-28zm40 0h46v3h-46zm60 0h19v3H41Z"/>
+<path fill="currentColor" d="M-50 7h3v23h-3v-8h-5v-5h5zm9 5h3v25h-3v-5h-5v-4h5zm84-6h3v19h-3v-5h-4v-4h4Z"/>
+</g>
+</defs>
 <style>
+@keyframes shimmer{to{opacity:.15;transform:translateY(-15px)}}
+@keyframes hover{to{transform:translateY(5px)}}
 @keyframes bob {to{transform:translateY(-5px)}}
 @keyframes blink {50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <g font-size="17" fill="#e4dbe8">
 <text x="35" y="78" fill="#efacc4">~/inventory<tspan style="animation:blink 1.3s steps(1) infinite">_</tspan></text>
-<path d="M35 200H965M500 218V342" stroke="#342936"/>
+<path d="M35 260H965M500 278V402" stroke="#342936"/>
 <g transform="translate(120 126)" text-anchor="middle">
-<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
-<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
+<g style="animation:hover 2.7s ease-in-out -0.0s infinite alternate">
+<use xlink:href="#island" y="29" color="#e9b765"/>
+<g transform="translate(-42 6)"><text fill="#e9b765" font-size="14" style="animation:shimmer 2.0s ease-in-out -0.0s infinite alternate">+</text></g><g transform="translate(38 -6)"><text fill="#e9b765" font-size="14" style="animation:shimmer 2.32s ease-in-out -0.82s infinite alternate">*</text></g><g transform="translate(53 12)"><text fill="#e9b765" font-size="14" style="animation:shimmer 2.64s ease-in-out -1.64s infinite alternate">.</text></g><g transform="translate(-27 -21)"><text fill="#e9b765" font-size="14" style="animation:shimmer 2.96s ease-in-out -2.46s infinite alternate">.</text></g>
+
+
 <g style="animation:bob 1.4s steps(5) -0.0s infinite alternate">
-<path fill="#f4aec6" d="M-10 -22h4v4h-4zM-6 -22h4v4h-4zM-2 -22h4v4h-4zM2 -22h4v4h-4zM6 -22h4v4h-4zM-14 -18h4v4h-4zM-6 -18h4v4h-4zM-2 -18h4v4h-4zM2 -18h4v4h-4zM6 -18h4v4h-4zM10 -18h4v4h-4zM-14 -14h4v4h-4zM-10 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM2 -14h4v4h-4zM6 -14h4v4h-4zM10 -14h4v4h-4zM-2 -10h4v4h-4zM2 -10h4v4h-4zM6 -10h4v4h-4zM10 -10h4v4h-4zM-22 -6h4v4h-4zM-18 -6h4v4h-4zM-14 -6h4v4h-4zM-10 -6h4v4h-4zM-6 -6h4v4h-4zM-2 -6h4v4h-4zM2 -6h4v4h-4zM6 -6h4v4h-4zM10 -6h4v4h-4zM-22 -2h4v4h-4zM-18 -2h4v4h-4zM-14 -2h4v4h-4zM-10 -2h4v4h-4zM-6 -2h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM-22 2h4v4h-4zM-18 2h4v4h-4z"/>
+<path fill="#e9b765" d="M-10 -22h4v4h-4zM-6 -22h4v4h-4zM-2 -22h4v4h-4zM2 -22h4v4h-4zM6 -22h4v4h-4zM-14 -18h4v4h-4zM-6 -18h4v4h-4zM-2 -18h4v4h-4zM2 -18h4v4h-4zM6 -18h4v4h-4zM10 -18h4v4h-4zM-14 -14h4v4h-4zM-10 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM2 -14h4v4h-4zM6 -14h4v4h-4zM10 -14h4v4h-4zM-2 -10h4v4h-4zM2 -10h4v4h-4zM6 -10h4v4h-4zM10 -10h4v4h-4zM-22 -6h4v4h-4zM-18 -6h4v4h-4zM-14 -6h4v4h-4zM-10 -6h4v4h-4zM-6 -6h4v4h-4zM-2 -6h4v4h-4zM2 -6h4v4h-4zM6 -6h4v4h-4zM10 -6h4v4h-4zM-22 -2h4v4h-4zM-18 -2h4v4h-4zM-14 -2h4v4h-4zM-10 -2h4v4h-4zM-6 -2h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM-22 2h4v4h-4zM-18 2h4v4h-4z"/>
 <path fill="#dfb5a8" d="M14 -6h4v4h-4zM18 -6h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM-10 2h4v4h-4zM-6 2h4v4h-4zM-2 2h4v4h-4zM2 2h4v4h-4zM6 2h4v4h-4zM10 2h4v4h-4zM14 2h4v4h-4zM18 2h4v4h-4zM-14 6h4v4h-4zM-10 6h4v4h-4zM-6 6h4v4h-4zM-2 6h4v4h-4zM-14 10h4v4h-4zM-10 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM2 10h4v4h-4zM6 10h4v4h-4zM10 10h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4zM-2 14h4v4h-4zM2 14h4v4h-4zM10 14h4v4h-4zM-10 18h4v4h-4zM-6 18h4v4h-4zM-2 18h4v4h-4zM2 18h4v4h-4zM6 18h4v4h-4z"/>
-</g><text y="53" font-size="19">Python</text></g>
+</g></g><text y="106" font-size="19">Python</text></g>
 <g transform="translate(310 126)" text-anchor="middle">
-<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
-<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
+<g style="animation:hover 3.06s ease-in-out -0.97s infinite alternate">
+<use xlink:href="#island" y="29" color="#d08bb0"/>
+<g transform="translate(-42 6)"><text fill="#d08bb0" font-size="14" style="animation:shimmer 2.0s ease-in-out -1.0s infinite alternate">+</text></g><g transform="translate(38 -6)"><text fill="#d08bb0" font-size="14" style="animation:shimmer 2.32s ease-in-out -1.8199999999999998s infinite alternate">*</text></g><g transform="translate(53 12)"><text fill="#d08bb0" font-size="14" style="animation:shimmer 2.64s ease-in-out -2.6399999999999997s infinite alternate">.</text></g><g transform="translate(-27 -21)"><text fill="#d08bb0" font-size="14" style="animation:shimmer 2.96s ease-in-out -3.46s infinite alternate">.</text></g>
+
+
 <g style="animation:bob 1.5799999999999998s steps(5) -0.89s infinite alternate">
-<path fill="#f4aec6" d="M-18 -18h4v4h-4zM-14 -18h4v4h-4zM-10 -18h4v4h-4zM-6 -18h4v4h-4zM-22 -14h4v4h-4zM-18 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM-26 -10h4v4h-4zM-22 -10h4v4h-4zM-26 -6h4v4h-4zM-22 -6h4v4h-4zM-26 -2h4v4h-4zM-22 -2h4v4h-4zM-26 2h4v4h-4zM-22 2h4v4h-4zM-26 6h4v4h-4zM-22 6h4v4h-4zM-22 10h4v4h-4zM-18 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM-18 14h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4z"/>
+<path fill="#d08bb0" d="M-18 -18h4v4h-4zM-14 -18h4v4h-4zM-10 -18h4v4h-4zM-6 -18h4v4h-4zM-22 -14h4v4h-4zM-18 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM-26 -10h4v4h-4zM-22 -10h4v4h-4zM-26 -6h4v4h-4zM-22 -6h4v4h-4zM-26 -2h4v4h-4zM-22 -2h4v4h-4zM-26 2h4v4h-4zM-22 2h4v4h-4zM-26 6h4v4h-4zM-22 6h4v4h-4zM-22 10h4v4h-4zM-18 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM-18 14h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4z"/>
 <path fill="#dfb5a8" d="M2 -6h4v4h-4zM18 -6h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM22 -2h4v4h-4zM2 2h4v4h-4zM18 2h4v4h-4z"/>
-</g><text y="53" font-size="19">C++</text></g>
+</g></g><text y="106" font-size="19">C++</text></g>
 <g transform="translate(500 126)" text-anchor="middle">
-<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
-<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
+<g style="animation:hover 3.42s ease-in-out -1.94s infinite alternate">
+<use xlink:href="#island" y="29" color="#e7886c"/>
+<g transform="translate(-42 6)"><text fill="#e7886c" font-size="14" style="animation:shimmer 2.0s ease-in-out -2.0s infinite alternate">+</text></g><g transform="translate(38 -6)"><text fill="#e7886c" font-size="14" style="animation:shimmer 2.32s ease-in-out -2.82s infinite alternate">*</text></g><g transform="translate(53 12)"><text fill="#e7886c" font-size="14" style="animation:shimmer 2.64s ease-in-out -3.6399999999999997s infinite alternate">.</text></g><g transform="translate(-27 -21)"><text fill="#e7886c" font-size="14" style="animation:shimmer 2.96s ease-in-out -4.46s infinite alternate">.</text></g>
+
+
 <g style="animation:bob 1.7599999999999998s steps(5) -1.78s infinite alternate">
-<path fill="#f4aec6" d="M-2 -24h4v4h-4zM-6 -20h4v4h-4zM-2 -16h4v4h-4zM2 -16h4v4h-4zM-6 -12h4v4h-4zM-2 -12h4v4h-4zM-10 -8h4v4h-4z"/>
+<path fill="#e7886c" d="M-2 -24h4v4h-4zM-6 -20h4v4h-4zM-2 -16h4v4h-4zM2 -16h4v4h-4zM-6 -12h4v4h-4zM-2 -12h4v4h-4zM-10 -8h4v4h-4z"/>
 <path fill="#dfb5a8" d="M-22 0h4v4h-4zM-18 0h4v4h-4zM-14 0h4v4h-4zM-10 0h4v4h-4zM-6 0h4v4h-4zM-2 0h4v4h-4zM2 0h4v4h-4zM6 0h4v4h-4zM14 0h4v4h-4zM18 0h4v4h-4zM-18 4h4v4h-4zM-14 4h4v4h-4zM-10 4h4v4h-4zM-6 4h4v4h-4zM-2 4h4v4h-4zM2 4h4v4h-4zM6 4h4v4h-4zM18 4h4v4h-4zM-18 8h4v4h-4zM-14 8h4v4h-4zM-10 8h4v4h-4zM-6 8h4v4h-4zM-2 8h4v4h-4zM2 8h4v4h-4zM6 8h4v4h-4zM10 8h4v4h-4zM14 8h4v4h-4zM-14 12h4v4h-4zM-10 12h4v4h-4zM-6 12h4v4h-4zM-2 12h4v4h-4zM2 12h4v4h-4zM-22 20h4v4h-4zM-18 20h4v4h-4zM-14 20h4v4h-4zM-10 20h4v4h-4zM-6 20h4v4h-4zM-2 20h4v4h-4zM2 20h4v4h-4zM6 20h4v4h-4zM10 20h4v4h-4zM14 20h4v4h-4z"/>
-</g><text y="53" font-size="19">Java</text></g>
+</g></g><text y="106" font-size="19">Java</text></g>
 <g transform="translate(690 126)" text-anchor="middle">
-<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
-<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
+<g style="animation:hover 3.7800000000000002s ease-in-out -2.91s infinite alternate">
+<use xlink:href="#island" y="29" color="#8bc3ac"/>
+<g transform="translate(-42 6)"><text fill="#8bc3ac" font-size="14" style="animation:shimmer 2.0s ease-in-out -3.0s infinite alternate">+</text></g><g transform="translate(38 -6)"><text fill="#8bc3ac" font-size="14" style="animation:shimmer 2.32s ease-in-out -3.82s infinite alternate">*</text></g><g transform="translate(53 12)"><text fill="#8bc3ac" font-size="14" style="animation:shimmer 2.64s ease-in-out -4.64s infinite alternate">.</text></g><g transform="translate(-27 -21)"><text fill="#8bc3ac" font-size="14" style="animation:shimmer 2.96s ease-in-out -5.46s infinite alternate">.</text></g>
+
+
 <g style="animation:bob 1.94s steps(5) -2.67s infinite alternate">
-<path fill="#f4aec6" d="M-24 -18h4v4h-4zM-20 -18h4v4h-4zM-16 -18h4v4h-4zM-12 -18h4v4h-4zM-8 -18h4v4h-4zM-4 -18h4v4h-4zM0 -18h4v4h-4zM4 -18h4v4h-4zM8 -18h4v4h-4zM12 -18h4v4h-4zM16 -18h4v4h-4zM20 -18h4v4h-4zM-24 -14h4v4h-4zM20 -14h4v4h-4zM-24 -10h4v4h-4zM20 -10h4v4h-4zM-24 -6h4v4h-4zM20 -6h4v4h-4zM-24 -2h4v4h-4zM20 -2h4v4h-4zM-24 2h4v4h-4zM20 2h4v4h-4zM-24 6h4v4h-4zM20 6h4v4h-4zM-24 10h4v4h-4zM20 10h4v4h-4zM-24 14h4v4h-4zM-20 14h4v4h-4zM-16 14h4v4h-4zM-12 14h4v4h-4zM-8 14h4v4h-4zM-4 14h4v4h-4zM0 14h4v4h-4zM4 14h4v4h-4zM8 14h4v4h-4zM12 14h4v4h-4zM16 14h4v4h-4zM20 14h4v4h-4z"/>
+<path fill="#8bc3ac" d="M-24 -18h4v4h-4zM-20 -18h4v4h-4zM-16 -18h4v4h-4zM-12 -18h4v4h-4zM-8 -18h4v4h-4zM-4 -18h4v4h-4zM0 -18h4v4h-4zM4 -18h4v4h-4zM8 -18h4v4h-4zM12 -18h4v4h-4zM16 -18h4v4h-4zM20 -18h4v4h-4zM-24 -14h4v4h-4zM20 -14h4v4h-4zM-24 -10h4v4h-4zM20 -10h4v4h-4zM-24 -6h4v4h-4zM20 -6h4v4h-4zM-24 -2h4v4h-4zM20 -2h4v4h-4zM-24 2h4v4h-4zM20 2h4v4h-4zM-24 6h4v4h-4zM20 6h4v4h-4zM-24 10h4v4h-4zM20 10h4v4h-4zM-24 14h4v4h-4zM-20 14h4v4h-4zM-16 14h4v4h-4zM-12 14h4v4h-4zM-8 14h4v4h-4zM-4 14h4v4h-4zM0 14h4v4h-4zM4 14h4v4h-4zM8 14h4v4h-4zM12 14h4v4h-4zM16 14h4v4h-4zM20 14h4v4h-4z"/>
 <path fill="#dfb5a8" d="M-16 -10h4v4h-4zM-12 -6h4v4h-4zM-8 -2h4v4h-4zM-12 2h4v4h-4zM-16 6h4v4h-4zM0 6h4v4h-4zM4 6h4v4h-4zM8 6h4v4h-4zM12 6h4v4h-4z"/>
-</g><text y="53" font-size="19">Bash</text></g>
+</g></g><text y="106" font-size="19">Bash</text></g>
 <g transform="translate(880 126)" text-anchor="middle">
-<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
-<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
+<g style="animation:hover 4.140000000000001s ease-in-out -3.88s infinite alternate">
+<use xlink:href="#island" y="29" color="#8caee7"/>
+<g transform="translate(-42 6)"><text fill="#8caee7" font-size="14" style="animation:shimmer 2.0s ease-in-out -4.0s infinite alternate">+</text></g><g transform="translate(38 -6)"><text fill="#8caee7" font-size="14" style="animation:shimmer 2.32s ease-in-out -4.82s infinite alternate">*</text></g><g transform="translate(53 12)"><text fill="#8caee7" font-size="14" style="animation:shimmer 2.64s ease-in-out -5.64s infinite alternate">.</text></g><g transform="translate(-27 -21)"><text fill="#8caee7" font-size="14" style="animation:shimmer 2.96s ease-in-out -6.46s infinite alternate">.</text></g>
+
+
 <g style="animation:bob 2.12s steps(5) -3.56s infinite alternate">
-<path fill="#f4aec6" d="M-12 -20h4v4h-4zM-8 -20h4v4h-4zM-4 -20h4v4h-4zM0 -20h4v4h-4zM4 -20h4v4h-4zM8 -20h4v4h-4zM-20 -16h4v4h-4zM-16 -16h4v4h-4zM-12 -16h4v4h-4zM-8 -16h4v4h-4zM-4 -16h4v4h-4zM0 -16h4v4h-4zM4 -16h4v4h-4zM8 -16h4v4h-4zM12 -16h4v4h-4zM16 -16h4v4h-4zM-20 -12h4v4h-4zM-16 -12h4v4h-4zM-12 -12h4v4h-4zM-8 -12h4v4h-4zM-4 -12h4v4h-4zM0 -12h4v4h-4zM4 -12h4v4h-4zM8 -12h4v4h-4zM12 -12h4v4h-4zM16 -12h4v4h-4zM-12 -4h4v4h-4zM-8 -4h4v4h-4zM-4 -4h4v4h-4zM0 -4h4v4h-4zM4 -4h4v4h-4zM8 -4h4v4h-4zM-12 8h4v4h-4zM-8 8h4v4h-4zM-4 8h4v4h-4zM0 8h4v4h-4zM4 8h4v4h-4zM8 8h4v4h-4z"/>
+<path fill="#8caee7" d="M-12 -20h4v4h-4zM-8 -20h4v4h-4zM-4 -20h4v4h-4zM0 -20h4v4h-4zM4 -20h4v4h-4zM8 -20h4v4h-4zM-20 -16h4v4h-4zM-16 -16h4v4h-4zM-12 -16h4v4h-4zM-8 -16h4v4h-4zM-4 -16h4v4h-4zM0 -16h4v4h-4zM4 -16h4v4h-4zM8 -16h4v4h-4zM12 -16h4v4h-4zM16 -16h4v4h-4zM-20 -12h4v4h-4zM-16 -12h4v4h-4zM-12 -12h4v4h-4zM-8 -12h4v4h-4zM-4 -12h4v4h-4zM0 -12h4v4h-4zM4 -12h4v4h-4zM8 -12h4v4h-4zM12 -12h4v4h-4zM16 -12h4v4h-4zM-12 -4h4v4h-4zM-8 -4h4v4h-4zM-4 -4h4v4h-4zM0 -4h4v4h-4zM4 -4h4v4h-4zM8 -4h4v4h-4zM-12 8h4v4h-4zM-8 8h4v4h-4zM-4 8h4v4h-4zM0 8h4v4h-4zM4 8h4v4h-4zM8 8h4v4h-4z"/>
 <path fill="#dfb5a8" d="M-20 -8h4v4h-4zM16 -8h4v4h-4zM-20 -4h4v4h-4zM-16 -4h4v4h-4zM12 -4h4v4h-4zM16 -4h4v4h-4zM-20 0h4v4h-4zM-16 0h4v4h-4zM-12 0h4v4h-4zM-8 0h4v4h-4zM-4 0h4v4h-4zM0 0h4v4h-4zM4 0h4v4h-4zM8 0h4v4h-4zM12 0h4v4h-4zM16 0h4v4h-4zM-20 4h4v4h-4zM16 4h4v4h-4zM-20 8h4v4h-4zM-16 8h4v4h-4zM12 8h4v4h-4zM16 8h4v4h-4zM-20 12h4v4h-4zM-16 12h4v4h-4zM-12 12h4v4h-4zM-8 12h4v4h-4zM-4 12h4v4h-4zM0 12h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4zM16 12h4v4h-4zM-16 16h4v4h-4zM-12 16h4v4h-4zM-8 16h4v4h-4zM-4 16h4v4h-4zM0 16h4v4h-4zM4 16h4v4h-4zM8 16h4v4h-4zM12 16h4v4h-4z"/>
-</g><text y="53" font-size="19">PostgreSQL</text></g>
-<text x="35" y="233" fill="#efacc4">~/toolkit</text>
+</g></g><text y="106" font-size="19">PostgreSQL</text></g>
+<g transform="translate(0 60)"><text x="35" y="233" fill="#efacc4">~/toolkit</text>
 <text x="35" y="262" font-size="16">PyTorch · TensorFlow · scikit-learn</text>
 <text x="35" y="288" font-size="16">OpenCV · Hugging Face · NumPy · Pandas</text>
 <text x="35" y="314" font-size="16">Matplotlib · Jupyter · LaTeX</text>
@@ -55,4 +82,4 @@
 <text x="530" y="288" font-size="16">Docker Compose · GitHub Actions</text>
 <text x="530" y="314" font-size="16">Next: Kubernetes · Terraform · MLOps</text>
 <text x="530" y="340" font-size="16">Calculus · Linear algebra · Statistics</text>
-</g></g></svg>
+</g></g></g></svg>
