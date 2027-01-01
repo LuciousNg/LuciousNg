@@ -1,36 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="320" viewBox="0 0 1000 320" font-family="Consolas, 'Liberation Mono', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="420" viewBox="0 0 1000 420" font-family="Segoe UI,Arial,sans-serif" fill="#512f42">
+<title>Languages, databases and learning path</title>
+<style>
+@keyframes sway {from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes fall {0%{opacity:0;transform:translate(0,0)}15%,75%{opacity:1}50%{transform:translate(48px,100px) rotate(165deg)}100%{opacity:0;transform:translate(19px,225px) rotate(330deg)}}
+@keyframes float {to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){g{animation:none!important}}
+</style>
 <defs>
-  <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#21132c"/><stop offset=".55" stop-color="#100e19"/><stop offset="1" stop-color="#211426"/></linearGradient>
-  <linearGradient id="silk"><stop stop-color="#fff7ef"/><stop offset="1" stop-color="#ff95bc"/></linearGradient>
+<linearGradient id="paper" x2="1" y2=".25"><stop stop-color="#ffe1e7"/><stop offset=".62" stop-color="#fff7f5"/><stop offset="1" stop-color="#ffeff2"/></linearGradient>
+<path id="petal" d="M0 0Q-8 -8 -3 -11L0 -9L3 -11Q8 -8 0 0"/>
+<g id="flower"><use xlink:href="#petal" transform="rotate(0)"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/><circle r="3" fill="#d96a83"/><circle r="1.5" fill="#ffe2ad"/></g>
+<clipPath id="frame"><rect width="1000" height="420" rx="24"/></clipPath>
 </defs>
-<rect x="1" y="1" width="998" height="318" rx="17" fill="url(#night)" stroke="#723852"/>
-<path stroke="#372437" d="M1 43H999"/>
-<circle cx="25" cy="22" r="5" fill="#ff89ab"/><circle cx="43" cy="22" r="5" fill="#ffccaa"/><circle cx="61" cy="22" r="5" fill="#94d6be"/>
-<text x="500" y="27" fill="#b6a5bf" font-size="14" text-anchor="middle">luciousng@github  ~  /  workspace</text>
-<text x="33" y="84" fill="#9cdbcb" font-size="21" font-weight="bold" >❯ Tech stack</text>
-<text x="528" y="84" fill="#9cdbcb" font-size="21" font-weight="bold" >❯ Active focus</text>
-<path d="M495 73V294" stroke="#493044"/><text x="33" y="125" fill="#ffa3c5" font-size="16" >Languages</text>
-<text x="142" y="125" fill="#fff0f6" font-size="16" >Python · C++ · Java · Bash</text>
-<text x="33" y="158" fill="#ffa3c5" font-size="16" >ML / DL</text>
-<text x="142" y="158" fill="#fff0f6" font-size="16" >PyTorch · TensorFlow · scikit-learn</text>
-<text x="33" y="191" fill="#ffa3c5" font-size="16" >Vision</text>
-<text x="142" y="191" fill="#fff0f6" font-size="16" >OpenCV · Hugging Face</text>
-<text x="33" y="224" fill="#ffa3c5" font-size="16" >Data</text>
-<text x="142" y="224" fill="#fff0f6" font-size="16" >NumPy · Pandas · Matplotlib</text>
-<text x="33" y="257" fill="#ffa3c5" font-size="16" >DevOps</text>
-<text x="142" y="257" fill="#fff0f6" font-size="16" >Docker · Git · Linux</text>
-<text x="33" y="290" fill="#ffa3c5" font-size="16" >Tools</text>
-<text x="142" y="290" fill="#fff0f6" font-size="16" >LaTeX · Jupyter</text>
-<text x="528" y="125" fill="#ffa3c5" font-size="16" >Now</text>
-<text x="607" y="125" fill="#fff0f6" font-size="16" >Linux · Bash · Networking · Sysadmin</text>
-<text x="528" y="158" fill="#ffa3c5" font-size="16" ></text>
-<text x="607" y="158" fill="#fff0f6" font-size="16" >Docker · Docker Compose</text>
-<text x="528" y="191" fill="#ffa3c5" font-size="16" ></text>
-<text x="607" y="191" fill="#fff0f6" font-size="16" >GitHub Actions · CI/CD pipelines</text>
-<text x="528" y="224" fill="#ffa3c5" font-size="16" >Next</text>
-<text x="607" y="224" fill="#fff0f6" font-size="16" >Kubernetes · Terraform</text>
-<text x="528" y="257" fill="#ffa3c5" font-size="16" >MLOps</text>
-<text x="607" y="257" fill="#fff0f6" font-size="16" >Tracking · Serving · ML pipelines</text>
-<text x="528" y="290" fill="#ffa3c5" font-size="16" >Math</text>
-<text x="607" y="290" fill="#fff0f6" font-size="16" >Calculus · Linear Algebra · Stats</text>
-</svg>
+<g clip-path="url(#frame)"><rect width="1000" height="420" fill="url(#paper)"/>
+<text x="39" y="47" fill="#512f42" font-size="30" font-family="Georgia,serif">Languages &amp; Databases</text>
+<path d="M0 56Q500 112 1000 56" stroke="#b87a8b" stroke-width="2" fill="none"/>
+<g transform="translate(126 68)">
+<g style="animation:sway 3.0s ease-in-out -0s infinite alternate">
+<path fill="#eab5c1" d="M-80 40L-60 20H60L80 40V119H-80Z"/>
+<path fill="#fffdfa" stroke="#d89aac" d="M-80 36L-60 16H60L80 36V115H-80Z"/>
+<circle cy="30" r="5" fill="#e7a2b5"/>
+<path d="M0 30Q-12 -6 0 0Q12 -6 0 30" stroke="#a85b71" fill="none" stroke-width="2"/>
+<use xlink:href="#flower" transform="translate(0 0) scale(.86)" fill="#f297af"/>
+<text x="0" y="65" fill="#512f42" font-size="22" text-anchor="middle" font-weight="600">Python</text>
+<text x="0" y="93" fill="#a84463" font-size="15" text-anchor="middle" font-family="Consolas,monospace">import torch</text>
+</g></g>
+<g transform="translate(313 80)">
+<g style="animation:sway 3.41s ease-in-out -2s infinite alternate">
+<path fill="#eab5c1" d="M-80 40L-60 20H60L80 40V119H-80Z"/>
+<path fill="#fffdfa" stroke="#d89aac" d="M-80 36L-60 16H60L80 36V115H-80Z"/>
+<circle cy="30" r="5" fill="#e7a2b5"/>
+<path d="M0 30Q-12 -6 0 0Q12 -6 0 30" stroke="#a85b71" fill="none" stroke-width="2"/>
+<use xlink:href="#flower" transform="translate(0 0) scale(.86)" fill="#f297af"/>
+<text x="0" y="65" fill="#512f42" font-size="22" text-anchor="middle" font-weight="600">C++</text>
+<text x="0" y="93" fill="#a84463" font-size="15" text-anchor="middle" font-family="Consolas,monospace">std::vector</text>
+</g></g>
+<g transform="translate(500 84)">
+<g style="animation:sway 3.82s ease-in-out -4s infinite alternate">
+<path fill="#eab5c1" d="M-80 40L-60 20H60L80 40V119H-80Z"/>
+<path fill="#fffdfa" stroke="#d89aac" d="M-80 36L-60 16H60L80 36V115H-80Z"/>
+<circle cy="30" r="5" fill="#e7a2b5"/>
+<path d="M0 30Q-12 -6 0 0Q12 -6 0 30" stroke="#a85b71" fill="none" stroke-width="2"/>
+<use xlink:href="#flower" transform="translate(0 0) scale(.86)" fill="#f297af"/>
+<text x="0" y="65" fill="#512f42" font-size="22" text-anchor="middle" font-weight="600">Java</text>
+<text x="0" y="93" fill="#a84463" font-size="15" text-anchor="middle" font-family="Consolas,monospace">class Main {}</text>
+</g></g>
+<g transform="translate(687 80)">
+<g style="animation:sway 4.23s ease-in-out -6s infinite alternate">
+<path fill="#eab5c1" d="M-80 40L-60 20H60L80 40V119H-80Z"/>
+<path fill="#fffdfa" stroke="#d89aac" d="M-80 36L-60 16H60L80 36V115H-80Z"/>
+<circle cy="30" r="5" fill="#e7a2b5"/>
+<path d="M0 30Q-12 -6 0 0Q12 -6 0 30" stroke="#a85b71" fill="none" stroke-width="2"/>
+<use xlink:href="#flower" transform="translate(0 0) scale(.86)" fill="#f297af"/>
+<text x="0" y="65" fill="#512f42" font-size="22" text-anchor="middle" font-weight="600">Bash</text>
+<text x="0" y="93" fill="#a84463" font-size="15" text-anchor="middle" font-family="Consolas,monospace">#!/bin/bash</text>
+</g></g>
+<g transform="translate(874 68)">
+<g style="animation:sway 4.64s ease-in-out -8s infinite alternate">
+<path fill="#eab5c1" d="M-80 40L-60 20H60L80 40V119H-80Z"/>
+<path fill="#fffdfa" stroke="#d89aac" d="M-80 36L-60 16H60L80 36V115H-80Z"/>
+<circle cy="30" r="5" fill="#e7a2b5"/>
+<path d="M0 30Q-12 -6 0 0Q12 -6 0 30" stroke="#a85b71" fill="none" stroke-width="2"/>
+<use xlink:href="#flower" transform="translate(0 0) scale(.86)" fill="#f297af"/>
+<text x="0" y="65" fill="#512f42" font-size="22" text-anchor="middle" font-weight="600">PostgreSQL</text>
+<text x="0" y="93" fill="#a84463" font-size="15" text-anchor="middle" font-family="Consolas,monospace">SELECT now();</text>
+</g></g>
+<text x="39" y="258" fill="#512f42" font-size="27" font-family="Georgia,serif">Tools I use</text>
+<text x="523" y="258" fill="#512f42" font-size="27" font-family="Georgia,serif">Learning path</text>
+<path d="M491 241V392" stroke="#eac1cd"/>
+<text x="40" y="294" fill="#512f42" font-size="18" >PyTorch · TensorFlow · scikit-learn</text>
+<text x="40" y="325" fill="#512f42" font-size="18" >OpenCV · Hugging Face · NumPy · Pandas</text>
+<text x="40" y="356" fill="#512f42" font-size="18" >Matplotlib · Jupyter · LaTeX</text>
+<text x="40" y="387" fill="#512f42" font-size="18" >Docker · Git · Linux</text>
+<text x="524" y="294" fill="#a84463" font-size="17" font-weight="600">Now</text>
+<text x="598" y="294" fill="#512f42" font-size="18" >Linux administration · Networking</text>
+<text x="524" y="325" fill="#a84463" font-size="17" font-weight="600"></text>
+<text x="598" y="325" fill="#512f42" font-size="18" >Docker Compose · GitHub Actions</text>
+<text x="524" y="356" fill="#a84463" font-size="17" font-weight="600">Next</text>
+<text x="598" y="356" fill="#512f42" font-size="18" >Kubernetes · Terraform · MLOps</text>
+<text x="524" y="387" fill="#a84463" font-size="17" font-weight="600">Math</text>
+<text x="598" y="387" fill="#512f42" font-size="18" >Calculus · Linear algebra · Statistics</text>
+</g></svg>

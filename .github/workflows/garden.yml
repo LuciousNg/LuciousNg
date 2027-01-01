@@ -1,4 +1,4 @@
-name: Refresh sakura koi pond
+name: Refresh contribution garden
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 
-concurrency: sakura-koi
+concurrency: sakura-garden
 
 jobs:
   refresh:
@@ -16,13 +16,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/koi.py
+      - run: python3 .github/garden.py
       - name: Update the calendar when contributions change
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/koi.svg
+          git add assets/garden.svg
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh koi pond calendar"
+          git commit -m "Refresh contribution garden calendar"
           git pull --rebase
           git push
