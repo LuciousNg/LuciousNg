@@ -5,6 +5,7 @@ from urllib.request import urlopen
 import os
 
 from scenery import station
+from lake import excursion
 from atmosphere import airborne, surface, loop
 from math import sin, pi
 
@@ -47,7 +48,7 @@ def render(days,sky):
         rise=loop("translate",3,lambda t:f"{-drift(t)*(105+sky.wind*6):.1f} {-31*drift(t)**.72:.1f}",24)
         opacity=loop("opacity",3,lambda t:f"{.77*(1-drift(t)):.2f}")
         smoke.append(f'<g class="moving">{rise}{opacity}<g>{spread}<path d="M-7 -1h-3v-5h4v-4h8v2h4v6H2v3h-9Z"/></g></g>')
-    svg = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="450" viewBox="0 0 1000 450" font-family="Consolas,monospace" fill="#bcb4c9" font-size="15">
+    svg = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="536" viewBox="0 0 1000 536" font-family="Consolas,monospace" fill="#bcb4c9" font-size="15">
     <title>{sky.title} · GitHub contributions · {min(days)} to {max(days)}</title>
     <defs>
     <linearGradient id="beam"><stop stop-color="#ffdf8b" stop-opacity=".65"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></linearGradient>
@@ -83,7 +84,7 @@ def render(days,sky):
     @media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
     @media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
     </style>
-    <rect width="1000" height="450" fill="#10111b"/>
+    <rect width="1000" height="536" fill="#10111b"/>
     <!-- station -->
     <defs><linearGradient id="topFade" x2="0" y2="1"><stop stop-color="#10111b" stop-opacity=".90"/><stop offset="1" stop-color="#10111b" stop-opacity="0"/></linearGradient></defs>
     <rect width="1000" height="74" fill="url(#topFade)"/>
@@ -133,5 +134,6 @@ def render(days,sky):
     svg.append('<text x="751" y="427">Less</text><text x="912" y="427">More</text>')
     for i, color in enumerate(colors):
         svg.append(f'<rect x="{800+21*i}" y="415" width="14" height="14" rx="2" fill="{color}"/>')
+    svg.append('<g transform="translate(0 444)">'+excursion(sky,home=True)+'</g>')
     svg.append('</svg>')
     return "\n".join(svg) + "\n"

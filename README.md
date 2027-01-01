@@ -1,8 +1,8 @@
 <img src="./assets/willow.svg" width="100%" alt="Nguyen Phuc Binh · A golden willow, Turtle Tower and a lakeside cat in Hanoi weather · AI Student &amp; Researcher at UET, Vietnam National University · Data Science and Knowledge Technology Laboratory · Valedictorian, Group A01 Entrance Exam · Computer Vision, Model Optimization and Edge AI" />
 
-<img src="./assets/workspace.svg" width="100%" alt="Lanterns over Hoan Kiem Lake · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
+<img src="./assets/workspace.svg" width="100%" alt="A cat chases a golden leaf across lily pads beneath the lanterns of Hoan Kiem Lake · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
 
-<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · A steam train crosses the weekly skyline in the same Hanoi weather as the willow. Each lit floor represents one active day in that week. Brighter squares indicate more contributions." />
+<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · A steam train crosses the weekly skyline in the same Hanoi weather as the willow. The cat sails home on a paper boat. Each lit floor represents one active day in that week. Brighter squares indicate more contributions." />
 
 <p align="center">
   <a href="https://luciousng.github.io/"><img src="./assets/website.svg" alt="Personal website"/></a>

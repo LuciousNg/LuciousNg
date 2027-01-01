@@ -1,6 +1,5 @@
 """Pixel scenery shared by the lantern walk and the activity calendar."""
-from base64 import b64encode
-from io import BytesIO
+from lake import excursion, picture
 from math import sin, cos, sqrt, pi
 from atmosphere import airborne, surface, loop
 from random import Random
@@ -20,13 +19,6 @@ def glow(im,x,y,r,color,strength):
         for j in range(max(0,y-r),min(im.height,y+r+1)):
             t=max(0,1-((x-i)**2+(y-j)**2)**.5/r)
             im.putpixel((i,j),blend(im.getpixel((i,j)),color,t*t*strength))
-
-
-def picture(im):
-    data=BytesIO()
-    im.save(data,format="PNG",optimize=True)
-    src=b64encode(data.getvalue()).decode()
-    return f'<image width="{im.width*2}" height="{im.height*2}" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{src}"/>'
 
 
 def station(weeks,sky):
@@ -227,13 +219,13 @@ def inventory(sky):
     for y in range(122,140):
         for x in range(500):
             d.point((x,y),blend(im.getpixel((x,y)),"#10111b",(y-122)/17))
-    svg=[f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="486" viewBox="0 0 1000 486" font-family="Consolas,monospace" font-size="17" fill="#e9e0e6">
+    svg=[f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="564" viewBox="0 0 1000 564" font-family="Consolas,monospace" font-size="17" fill="#e9e0e6">
 <title>Lantern inventory · {sky.title}</title>
 <style>
 @media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
 @media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
 </style>
-<rect width="1000" height="486" fill="#10111b"/>''',picture(im),sky.rain(0,268,60),
+<rect width="1000" height="564" fill="#10111b"/>''',picture(im),sky.rain(0,268,60),
          '<text x="42" y="32" font-size="19" fill="#f4adc2">~/inventory</text>']
     svg.append(airborne(sky,(26,69,944,109),317))
     svg.append(surface(sky,[(72,239),(246,227),(378,247),(548,233),(682,243),(921,230)]))
@@ -267,4 +259,5 @@ def inventory(sky):
         svg.append(f'<text x="{x}" y="348" fill="#efacc4">~/{title}</text>')
         for j,line in enumerate(lines):
             svg.append(f'<text x="{x}" y="{376+j*25}" font-size="16">{line}</text>')
+    svg.append(f'<g transform="translate(0 472)">{excursion(sky)}</g>')
     return '\n'.join(svg+['</svg>'])+'\n'

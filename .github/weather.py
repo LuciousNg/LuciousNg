@@ -5,6 +5,7 @@ import json
 from math import sin, cos, pi, exp
 from PIL import Image, ImageDraw
 from scenery import glow
+from willow import canopy
 from atmosphere import mix, loop, airborne
 from random import Random
 from urllib.request import urlopen
@@ -35,6 +36,7 @@ def landscape(sky):
     d=ImageDraw.Draw(im)
     sky.sky(im,282,(164,99,25))
     sky.mountains(im,282,48)
+    foothills(im,sky)
     for _ in range(430):
         x,y=r.randrange(600),r.randrange(283,366)
         c=mix(top,low,r.uniform(.35,.9)*(365-y)/82)
@@ -139,118 +141,7 @@ def willow(im):
             w=ground.randint(3,13)
             d.polygon([(x-w,y),(x,y-5),(x+w,y-3),(x+w+3,y+2),(x-w,y+2)],"#211d30")
             d.line((x-w,y,x,y-5),"#564054")
-    # Keep the foliage seed independent of ground detail.
-    r.seed(80)
-    # Curved limbs with a narrow rim facing the lake.
-    def branch(points, width):
-        a,b,c,e=points
-        for i in range(121):
-            t=i/120
-            x,y=[round(u*(1-t)**3+3*v*t*(1-t)**2+3*w*t*t*(1-t)+z*t**3) for u,v,w,z in zip(a,b,c,e)]
-            rad=max(1,int(width*(1-t)**1.35))
-            d.ellipse((x-rad,y-rad,x+rad,y+rad),"#211820")
-            d.line((x-rad,y,x-rad+rad//4,y),"#774137")
-    branch([(421,330),(353,239),(474,175),(343,89)],21)
-    branch([(400,263),(381,209),(320,229),(286,116)],12)
-    branch([(405,240),(435,180),(503,198),(533,98)],14)
-    branch([(397,219),(417,167),(320,162),(318,109)],8)
-    branch([(414,282),(447,219),(518,243),(555,162)],8)
-    branch([(409,196),(458,135),(433,124),(463,69)],9)
-    d.polygon([(360,344),(394,330),(396,305),(421,310),(440,333),(484,346)],"#211820")
-    for _ in range(52):
-        x,y=r.randrange(238,600),r.randrange(340,367)
-        d.line((x,y,x+2,y-1),"#cd8d43")
-
-    # Light the bark from the left, leaving the middle of the fork open.
-    d.polygon([(389,266),(396,294),(415,329),(437,342),(402,335),(377,344),
-               (402,324),(390,294)],"#492333")
-    d.polygon([(382,342),(399,329),(399,315),(405,326),(403,331)],"#955033")
-    d.polygon([(384,252),(390,262),(387,279),(396,303),(386,287)],"#5e2d35")
-    d.line([(406,273),(405,284),(415,312),(414,299)],"#41202c",2)
-    d.line([(390,246),(389,266),(386,274),(391,291)],"#914431",2)
-    r.seed(133)
-    # A canopy is built from shaded clusters, then separate hanging shoots.
-    # Draw at 2x to retain the slim highlights as the tree sways.
-    size=(im.width*2,im.height*2)
-    sheets=[Image.new("RGBA",size) for _ in range(4)]
-    brushes=[ImageDraw.Draw(s) for s in sheets]
-    palette=["#361f37","#582337","#792f3a","#994339","#bd5c39",
-             "#d87b38","#eca33e","#ffc652","#ffda78","#ffeab0"]
-    def ink(v):
-        return palette[max(0,min(9,round(v)))]
-
-    def blade(draw,x,y,dx,dy,w,color):
-        # One long, tapered lance with a curved spine.
-        d=1 if dx>0 else -1
-        x,y,dx,dy,w=x*2,y*2,dx*2,dy*2,w*2
-        mid=x+dx*.62+d*1.2
-        draw.polygon([(x,y),(mid-w,y+dy*.37),(x+dx,y+dy),
-                      (mid+w,y+dy*.54)],ink(color))
-
-    def shoot(draw,x,y,span,sweep,shade,thick):
-        phase=r.uniform(0,6.28)
-        count=max(4,round(span/r.uniform(4.6,6.8)))
-        last=(x*2,y*2)
-        for j in range(count):
-            t=j/count
-            u=x+sweep*(1-(1-t)**2.6)-12*t*t+sin(phase+t*6)*t*5
-            v=y+span*t
-            draw.line((last,(2*u,2*v)),ink(shade-2),2)
-            last=2*u,2*v
-            side=(-1 if j%2 else 1)
-            scale=thick*(1-.45*t)
-            dx=(side*r.uniform(3,8)-3+(.15*sweep)*(1-t))*scale
-            length=r.uniform(9,17)*scale
-            blade(draw,u,v,dx,length,scale*r.uniform(1.4,2.4),
-                  shade+.6*sin(phase+5*t)-1.4*t+r.uniform(-.45,.45))
-
-    # Build distinct low boughs instead of flooring the whole crown at one y.
-    boughs=[(492,103,78,57,105),(350,96,72,54,110),(431,80,81,50,92),
-            (546,142,51,38,113),(291,138,55,44,107),(390,76,65,46,93),
-            (441,136,50,35,57),(335,139,57,37,86),(492,140,45,31,78)]
-    for n,(cx,cy,w,h,drop) in enumerate(boughs):
-        # Dark fringe seen between the more strongly lit sprays.
-        for j in range(w//2):
-            f=r.uniform(-1,1)
-            shoot(brushes[0],cx+f*w,cy+r.uniform(-9,12),
-                  drop*r.uniform(.45,1.03),f*14-8,r.uniform(2,4),1.2)
-        # Speckled islands of leaves lit along the upper left edge.
-        for j in range(58):
-            f=r.uniform(-1,1)
-            x=cx+f*w
-            y=cy-h*(1-f*f)**.5+r.uniform(1,h*1.25)
-            radius=r.uniform(9,23)
-            brush=brushes[0 if j<26 else 1+n%2]
-            shade=4.7-1.1*f-1.75*(y-cy)/h+sin(x*.10)*.8+r.uniform(-1,.6)
-            for k in range(62):
-                a=r.random()*2*pi
-                dist=r.random()**.5
-                s=cos(a)*dist
-                t=sin(a)*dist
-                u=x+s*radius
-                v=y+t*radius*.74
-                val=shade-t*1.45-.8*s+r.uniform(-.7,.65)
-                blade(brush,u,v,r.uniform(-7,3),r.uniform(4,9),r.uniform(2,5),val)
-        for j in range(w//3):
-            f=r.uniform(-1,1)
-            x=cx+f*w
-            y=cy+r.uniform(-h*.37,9)
-            shoot(brushes[1+n%2],x,y,drop*r.uniform(.34,1),-12+10*f,
-                  4.9-f+sin(x*.12)+r.uniform(-1,.8),r.uniform(.8,1.1))
-    # Separated trailing tips with clear sky between adjacent strands.
-    for x,y,span,dx in [(259,144,94,-13),(284,155,135,-16),(315,156,111,-6),
-                       (338,143,143,-9),(365,130,87,-4),(404,109,86,8),
-                       (467,135,73,5),(495,129,139,12),(540,147,112,7),(563,142,148,16)]:
-        for j in range(5):
-            shoot(brushes[1+j%3],x+r.uniform(-7,7),y,span-15*j,
-                  dx+r.uniform(-6,6),r.uniform(4.6,7.3),r.uniform(.75,1.05))
-    for _ in range(52):
-        x=r.uniform(260,574)
-        y=74+abs(x-412)*.39+r.uniform(-14,27)
-        shoot(brushes[3],x,y,r.uniform(38,86),r.uniform(-19,9),r.uniform(5,7.8),.82)
-    sheets=[s.resize(im.size,Image.Resampling.BOX) for s in sheets]
-    im.alpha_composite(sheets.pop(0))
-    tones=palette
+    tones=["#392438","#462131","#863e39","#ba6234","#eb9743","#ffd578"]
     # Amber leaves on the footpath.
     for _ in range(84):
         x=r.randint(216,595)
@@ -261,7 +152,6 @@ def willow(im):
         x,y=r.randrange(248,594),r.randrange(276,363)
         glow(im,x,y,r.randint(5,11),"#ffb74c",.45)
         d.rectangle((x,y,x+1,y+1),"#ffe995")
-    return sheets
 
 
 def lakeside(im,sky):
@@ -288,6 +178,14 @@ def lakeside(im,sky):
     d.polygon([(x-15,235),(x,223),(x+15,235)],"#271c27")
     d.line((x,221,x,226),"#241829",3)
 
+    # Shade the transition from the trunk into the garden.
+    for x0 in [410,447,487,525]:
+        for _ in range(45):
+            x=x0+r.randrange(-25,25)
+            y=340+r.randrange(-4,10)
+            tint=r.choice(["#24192b","#3c2931","#713632","#88432e"])
+            d.ellipse((x-5,y-3,x+4,y+2),tint)
+            d.line((x-1,y-1,x-5,y-5),r.choice(["#a95b31","#d48532","#ffe588"]))
     # Rose-coloured lakeside flower beds leave a path open to the bench.
     for x0,y0,w in [(204,365,32),(262,366,26),(422,365,35),(502,359,54),(580,352,38)]:
         for _ in range(w*3):
@@ -306,6 +204,60 @@ def lakeside(im,sky):
             d.line((x-2,y,x+2,y),c,2)
             d.line((x,y-2,x,y+1),c,2)
             d.point((x,y),"#ffe197")
+
+
+def swallows(sky):
+    """Independent wing beats, glides and banking behind the crown."""
+    if sky.wet or sky.weather == "Fog":
+        return ""
+    def route(t):
+        u = min(1,t*2)
+        return f"{449+296*u:.1f} {136-85*u-19*sin(pi*u)+6*sin(3*pi*u):.1f}"
+
+    travel = loop("translate",20,route,24)
+    fade = loop("opacity",20,lambda t:f"{max(0,min(1,t*16,(.5-t)*16)):.2f}",12)
+    parts = [f'<g class="moving" fill="#211932">{travel}{fade}']
+    for i,(x,y,size) in enumerate([(0,0,1),(-22,13,.75),(-42,19,.58),(-26,-9,.62),(-56,1,.48)]):
+        drift = loop("translate",5+i%3,lambda t:f"{x+3*sin(2*pi*t+i):.1f} {y+4*sin(4*pi*t+i):.1f}")
+        # Only the wing joints move. Keep the head, back and forked tail level.
+        poses = []
+        for j in range(36):
+            u = (j+7*i)%36
+            a = sin(u*pi/6) if u<24 else .2
+            tip = round(8*a-2)
+            elbow = round(3*a-2)
+            poses.append(f"M-2 0L-5 {elbow}L-10 {tip}L-5 {elbow-2}L0 -1L5 {elbow-2}L10 {tip}L5 {elbow}L2 0Z")
+        parts.append(f"""<g>{drift}<g transform="scale({size}) rotate(-10)">
+<path d="M-5 -1L-2 0L1 -2H3L5 0H3L1 2H-2L-6 3L-3 1Z"/>
+<path d="{poses[0]}"><animate attributeName="d" calcMode="discrete" dur="{(36+i)/24}s"
+ values="{";".join(poses)}" repeatCount="indefinite"/></path></g></g>""")
+    return "".join(parts)+"</g>"
+
+
+def foothills(im,sky):
+    """Pine silhouettes above a winding line of distant lights."""
+    r = Random(901)
+    d = ImageDraw.Draw(im)
+    for layer in range(2):
+        base = (44,46,72) if sky.day else (36,27,53)
+        tone = mix(base,sky.low,.25 if not layer else .09)
+        for x in range(265):
+            y = round(206+29*layer+13*sin(x*.033+layer*3)+5*sin(x*.082)+r.uniform(-1,1))
+            d.line((x,y,x,276),tone)
+            if r.random()<.38:
+                h = r.randrange(3,14)
+                d.polygon([(x-2,y+1),(x,y-h),(x+2,y+1)],tone)
+            if not layer and 60<x<190 and x%10==0:
+                v = y+6
+                if not sky.day:
+                    glow(im,x,v,7,"#f0976a",.48)
+                d.line((x,v,x+1,v),"#ffd89c")
+    # Ribbons of haze soften the valley between silhouettes.
+    for _ in range(38):
+        x,y = r.randrange(55,195),r.randrange(171,208)
+        for j in range(r.randrange(10,58)):
+            c = im.getpixel((x+j,y))
+            d.point((x+j,y),mix(c[:3],sky.low,.13*sin(j*.06)**2))
 
 
 def visitors(sky):
@@ -331,13 +283,6 @@ def visitors(sky):
 <rect x="-1" y="-12" width="8" height="10" rx="3" fill="#ffd188"/>
 <circle cx="3" cy="-7" r="13" fill="url(#lamp)"/>
 <path stroke="#ffbc78" opacity=".68" d="M-29 10h21m-14 3h12m7 0h10m-9 4h7m-4 3h9"/>
-</g>""")
-    if not sky.wet and sky.weather!="Fog":
-        flight=loop("translate",27,lambda t:f"{int(440+1000*(t-.3))} {int(172-350*(t-.3))}" if .3<t<.6 else "0 0",24)
-        light=loop("opacity",27,lambda t:fade((t-.3)/.3))
-        flap=loop("scale",1,lambda t:f"1 {cos(2*pi*t):.2f}")
-        parts.append(f"""<g class="moving" fill="none" stroke="#211829" stroke-width="2.4">{flight}{light}
-<path d="M-11 -5Q-3 -7 0 0Q4 -7 11 -5M19 -13q7 -2 9 3q2 -5 8 -4M-35 8q6 -2 8 3q2 -5 7 -4">{flap}</path>
 </g>""")
     for delay in (0,.1):
         scale=loop("scale",8,lambda t:f"{((t+delay)%1)*6:.2f}")
@@ -374,7 +319,7 @@ def render(sky):
     out.append("""<defs><radialGradient id="lamp"><stop stop-color="#ffe278" stop-opacity=".82"/><stop offset="1" stop-color="#ff892c" stop-opacity="0"/></radialGradient></defs>
 """)
     im=landscape(sky)
-    sheets=willow(im)
+    willow(im)
     front=Image.new("RGBA",im.size)
     lakeside(front,sky)
     if not sky.day:
@@ -398,21 +343,19 @@ def render(sky):
         light=[f'{.3+.24*cos(4*pi*j/frames+k*pi):.2f}' for j in range(frames)]
         out.append(f'<g class="moving">{motion("translate",shift,speed)}<path d="{"".join(strokes)}" stroke="#ffe8ad"><animate attributeName="opacity" calcMode="discrete" dur="{speed}s" values="{";".join(light)}" repeatCount="indefinite"/></path></g>')
 
-    for i,sheet in enumerate(sheets):
-        out.append(f'<defs><g id="crown{i}">{layer(sheet)}</g></defs>')
-        out.append(f'<use class="still" xlink:href="#crown{i}"/>')
-        values=[]
-        for j in range(frames):
-            phase=j*2*pi/frames-i*.82
-            tilt=(1.45+i*.41+wind*.38)*(1+sin(phase)+.23*sin(phase*2+.6)+.09*cos(phase*3))
-            values.append(f'{-tilt:.3f}')
-        out.append(f'<g class="moving" transform="translate(0 78)"><g>{motion("skewX",values,speed)}'
-                   f'<use y="-78" xlink:href="#crown{i}"/></g></g>')
+    out.append(swallows(sky))
+    out.append(canopy(sky))
+    out.append("""<defs><g id="fallenLeaf">
+<path d="M0 -3H4V-5H7V-3H5V0H3V2H-2V4H-7V2H-5V0H-3V-2H0Z"/>
+<path fill="#ffdf8e" d="M-5 2V0H-2V-2H2V-3H4V-1H1V1H-2V2Z"/>
+</g></defs>""")
     r=Random(6)
     for k in range(3):
         # A rotating spray has a local pivot; it never rotates around the origin.
         x,y=[(742,176),(949,160),(848,121)][k]
-        petals=''.join(f'M{r.randrange(-21,21)} {r.randrange(-18,18)}q-5 -3 -11 5q7 2 11 -5' for _ in range(3))
+        leaves=''.join(
+            f'<use xlink:href="#fallenLeaf" transform="translate({r.randrange(-21,21)} {r.randrange(-18,18)}) rotate({angle}) scale({scale})"/>'
+            for angle,scale in [(-25,1),(38,.72),(12,.85)])
         values=[]
         roll=[]
         alpha=[]
@@ -423,19 +366,7 @@ def render(sky):
             roll.append(f'{120*t+36*sin(t*4*pi+k):.2f}')
             alpha.append(f'{min(1,7*t,5*(1-t)):.2f}')
         color=("#ffd779","#ffb459","#ed8351")[k]
-        out.append(f'<g class="moving" transform="translate({x} {y})"><g><animate attributeName="opacity" calcMode="discrete" dur="{speed}s" values="{";".join(alpha)}" repeatCount="indefinite"/>{motion("translate",values,speed)}<g>{motion("rotate",roll,speed)}<path fill="{color}" d="{petals}"/></g></g></g>')
-    # Two little silk lights under the boughs, swinging on a shared clock.
-    for index,(x,y) in enumerate([(888,170),(923,149)]):
-        angles=[f'{4+(4+wind)*sin(2*pi*j/frames-index*.83):.2f}' for j in range(frames)]
-        out.append(f'<g transform="translate({x} {y})"><g class="moving">{motion("rotate",angles,speed)}')
-        if not sky.day:
-            out.append('<circle cx="0" cy="69" r="33" fill="url(#lamp)" opacity=".65"/>')
-        out.append("""<path stroke="#733a2a" stroke-width="1.5" d="M0 0v62"/>
-<path fill="#532838" d="M-7 55H7v26H-7Z"/>
-<ellipse cy="68" rx="11" ry="11" fill="#f07952" stroke="#ffbf6c"/>
-<ellipse cy="68" rx="6" ry="11" fill="#ffb959"/>
-<path stroke="#ffe69c" d="M0 58v20M-6 56H6M-6 80H6M0 81v5"/>
-<path fill="#ef7040" d="M0 84l-3 12h6Z"/></g></g>""")
+        out.append(f'<g class="moving" transform="translate({x} {y})"><g><animate attributeName="opacity" calcMode="discrete" dur="{speed}s" values="{";".join(alpha)}" repeatCount="indefinite"/>{motion("translate",values,speed)}<g>{motion("rotate",roll,speed)}<g fill="{color}">{leaves}</g></g></g></g>')
     out.append(layer(front))
     if not sky.day:
         out.append('<circle cx="675" cy="245" r="48" fill="url(#lamp)" opacity=".58"/>')
