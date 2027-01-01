@@ -1,53 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="364" viewBox="0 0 1000 364" font-family="Consolas, 'Liberation Mono', monospace">
-<defs>
-  <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#151421"/><stop offset=".55" stop-color="#101019"/><stop offset="1" stop-color="#1c1724"/></linearGradient>
-  <linearGradient id="silk"><stop stop-color="#fff7ef"/><stop offset="1" stop-color="#eda7c0"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="998" height="362" rx="8" fill="url(#night)" stroke="#453448"/>
-<path stroke="#372437" d="M1 43H999"/>
-<circle cx="25" cy="22" r="5" fill="#ff89ab"/><circle cx="43" cy="22" r="5" fill="#ffccaa"/><circle cx="61" cy="22" r="5" fill="#94d6be"/>
-<text x="500" y="27" fill="#b6a5bf" font-size="14" text-anchor="middle">luciousng@github  ~  /  workspace.sh</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="316" viewBox="0 0 1000 316" font-family="Consolas, 'Liberation Mono', monospace">
+<title>Inventory · Languages and databases</title>
+<rect width="1000" height="316" fill="#10111b"/>
+<g transform="translate(0 -46)">
 <style>
 @keyframes bob {to{transform:translateY(-5px)}}
 @keyframes blink {50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <g font-size="17" fill="#e4dbe8">
-<text x="35" y="78" fill="#efacc4">❯ ls languages/ databases/<tspan style="animation:blink 1.3s steps(1) infinite">_</tspan></text>
-<path d="M35 200H965M500 218V342" stroke="#453448"/>
+<text x="35" y="78" fill="#efacc4">~/inventory<tspan style="animation:blink 1.3s steps(1) infinite">_</tspan></text>
+<path d="M35 200H965M500 218V342" stroke="#342936"/>
 <g transform="translate(120 126)" text-anchor="middle">
+<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
+<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
 <g style="animation:bob 1.4s steps(5) -0.0s infinite alternate">
 <path fill="#f4aec6" d="M-10 -22h4v4h-4zM-6 -22h4v4h-4zM-2 -22h4v4h-4zM2 -22h4v4h-4zM6 -22h4v4h-4zM-14 -18h4v4h-4zM-6 -18h4v4h-4zM-2 -18h4v4h-4zM2 -18h4v4h-4zM6 -18h4v4h-4zM10 -18h4v4h-4zM-14 -14h4v4h-4zM-10 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM2 -14h4v4h-4zM6 -14h4v4h-4zM10 -14h4v4h-4zM-2 -10h4v4h-4zM2 -10h4v4h-4zM6 -10h4v4h-4zM10 -10h4v4h-4zM-22 -6h4v4h-4zM-18 -6h4v4h-4zM-14 -6h4v4h-4zM-10 -6h4v4h-4zM-6 -6h4v4h-4zM-2 -6h4v4h-4zM2 -6h4v4h-4zM6 -6h4v4h-4zM10 -6h4v4h-4zM-22 -2h4v4h-4zM-18 -2h4v4h-4zM-14 -2h4v4h-4zM-10 -2h4v4h-4zM-6 -2h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM-22 2h4v4h-4zM-18 2h4v4h-4z"/>
-<path fill="#b7a5d6" d="M14 -6h4v4h-4zM18 -6h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM-10 2h4v4h-4zM-6 2h4v4h-4zM-2 2h4v4h-4zM2 2h4v4h-4zM6 2h4v4h-4zM10 2h4v4h-4zM14 2h4v4h-4zM18 2h4v4h-4zM-14 6h4v4h-4zM-10 6h4v4h-4zM-6 6h4v4h-4zM-2 6h4v4h-4zM-14 10h4v4h-4zM-10 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM2 10h4v4h-4zM6 10h4v4h-4zM10 10h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4zM-2 14h4v4h-4zM2 14h4v4h-4zM10 14h4v4h-4zM-10 18h4v4h-4zM-6 18h4v4h-4zM-2 18h4v4h-4zM2 18h4v4h-4zM6 18h4v4h-4z"/>
+<path fill="#dfb5a8" d="M14 -6h4v4h-4zM18 -6h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM-10 2h4v4h-4zM-6 2h4v4h-4zM-2 2h4v4h-4zM2 2h4v4h-4zM6 2h4v4h-4zM10 2h4v4h-4zM14 2h4v4h-4zM18 2h4v4h-4zM-14 6h4v4h-4zM-10 6h4v4h-4zM-6 6h4v4h-4zM-2 6h4v4h-4zM-14 10h4v4h-4zM-10 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM2 10h4v4h-4zM6 10h4v4h-4zM10 10h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4zM-2 14h4v4h-4zM2 14h4v4h-4zM10 14h4v4h-4zM-10 18h4v4h-4zM-6 18h4v4h-4zM-2 18h4v4h-4zM2 18h4v4h-4zM6 18h4v4h-4z"/>
 </g><text y="53" font-size="19">Python</text></g>
 <g transform="translate(310 126)" text-anchor="middle">
+<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
+<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
 <g style="animation:bob 1.5799999999999998s steps(5) -0.89s infinite alternate">
 <path fill="#f4aec6" d="M-18 -18h4v4h-4zM-14 -18h4v4h-4zM-10 -18h4v4h-4zM-6 -18h4v4h-4zM-22 -14h4v4h-4zM-18 -14h4v4h-4zM-6 -14h4v4h-4zM-2 -14h4v4h-4zM-26 -10h4v4h-4zM-22 -10h4v4h-4zM-26 -6h4v4h-4zM-22 -6h4v4h-4zM-26 -2h4v4h-4zM-22 -2h4v4h-4zM-26 2h4v4h-4zM-22 2h4v4h-4zM-26 6h4v4h-4zM-22 6h4v4h-4zM-22 10h4v4h-4zM-18 10h4v4h-4zM-6 10h4v4h-4zM-2 10h4v4h-4zM-18 14h4v4h-4zM-14 14h4v4h-4zM-10 14h4v4h-4zM-6 14h4v4h-4z"/>
-<path fill="#b7a5d6" d="M2 -6h4v4h-4zM18 -6h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM22 -2h4v4h-4zM2 2h4v4h-4zM18 2h4v4h-4z"/>
+<path fill="#dfb5a8" d="M2 -6h4v4h-4zM18 -6h4v4h-4zM-2 -2h4v4h-4zM2 -2h4v4h-4zM6 -2h4v4h-4zM14 -2h4v4h-4zM18 -2h4v4h-4zM22 -2h4v4h-4zM2 2h4v4h-4zM18 2h4v4h-4z"/>
 </g><text y="53" font-size="19">C++</text></g>
 <g transform="translate(500 126)" text-anchor="middle">
+<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
+<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
 <g style="animation:bob 1.7599999999999998s steps(5) -1.78s infinite alternate">
 <path fill="#f4aec6" d="M-2 -24h4v4h-4zM-6 -20h4v4h-4zM-2 -16h4v4h-4zM2 -16h4v4h-4zM-6 -12h4v4h-4zM-2 -12h4v4h-4zM-10 -8h4v4h-4z"/>
-<path fill="#b7a5d6" d="M-22 0h4v4h-4zM-18 0h4v4h-4zM-14 0h4v4h-4zM-10 0h4v4h-4zM-6 0h4v4h-4zM-2 0h4v4h-4zM2 0h4v4h-4zM6 0h4v4h-4zM14 0h4v4h-4zM18 0h4v4h-4zM-18 4h4v4h-4zM-14 4h4v4h-4zM-10 4h4v4h-4zM-6 4h4v4h-4zM-2 4h4v4h-4zM2 4h4v4h-4zM6 4h4v4h-4zM18 4h4v4h-4zM-18 8h4v4h-4zM-14 8h4v4h-4zM-10 8h4v4h-4zM-6 8h4v4h-4zM-2 8h4v4h-4zM2 8h4v4h-4zM6 8h4v4h-4zM10 8h4v4h-4zM14 8h4v4h-4zM-14 12h4v4h-4zM-10 12h4v4h-4zM-6 12h4v4h-4zM-2 12h4v4h-4zM2 12h4v4h-4zM-22 20h4v4h-4zM-18 20h4v4h-4zM-14 20h4v4h-4zM-10 20h4v4h-4zM-6 20h4v4h-4zM-2 20h4v4h-4zM2 20h4v4h-4zM6 20h4v4h-4zM10 20h4v4h-4zM14 20h4v4h-4z"/>
+<path fill="#dfb5a8" d="M-22 0h4v4h-4zM-18 0h4v4h-4zM-14 0h4v4h-4zM-10 0h4v4h-4zM-6 0h4v4h-4zM-2 0h4v4h-4zM2 0h4v4h-4zM6 0h4v4h-4zM14 0h4v4h-4zM18 0h4v4h-4zM-18 4h4v4h-4zM-14 4h4v4h-4zM-10 4h4v4h-4zM-6 4h4v4h-4zM-2 4h4v4h-4zM2 4h4v4h-4zM6 4h4v4h-4zM18 4h4v4h-4zM-18 8h4v4h-4zM-14 8h4v4h-4zM-10 8h4v4h-4zM-6 8h4v4h-4zM-2 8h4v4h-4zM2 8h4v4h-4zM6 8h4v4h-4zM10 8h4v4h-4zM14 8h4v4h-4zM-14 12h4v4h-4zM-10 12h4v4h-4zM-6 12h4v4h-4zM-2 12h4v4h-4zM2 12h4v4h-4zM-22 20h4v4h-4zM-18 20h4v4h-4zM-14 20h4v4h-4zM-10 20h4v4h-4zM-6 20h4v4h-4zM-2 20h4v4h-4zM2 20h4v4h-4zM6 20h4v4h-4zM10 20h4v4h-4zM14 20h4v4h-4z"/>
 </g><text y="53" font-size="19">Java</text></g>
 <g transform="translate(690 126)" text-anchor="middle">
+<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
+<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
 <g style="animation:bob 1.94s steps(5) -2.67s infinite alternate">
 <path fill="#f4aec6" d="M-24 -18h4v4h-4zM-20 -18h4v4h-4zM-16 -18h4v4h-4zM-12 -18h4v4h-4zM-8 -18h4v4h-4zM-4 -18h4v4h-4zM0 -18h4v4h-4zM4 -18h4v4h-4zM8 -18h4v4h-4zM12 -18h4v4h-4zM16 -18h4v4h-4zM20 -18h4v4h-4zM-24 -14h4v4h-4zM20 -14h4v4h-4zM-24 -10h4v4h-4zM20 -10h4v4h-4zM-24 -6h4v4h-4zM20 -6h4v4h-4zM-24 -2h4v4h-4zM20 -2h4v4h-4zM-24 2h4v4h-4zM20 2h4v4h-4zM-24 6h4v4h-4zM20 6h4v4h-4zM-24 10h4v4h-4zM20 10h4v4h-4zM-24 14h4v4h-4zM-20 14h4v4h-4zM-16 14h4v4h-4zM-12 14h4v4h-4zM-8 14h4v4h-4zM-4 14h4v4h-4zM0 14h4v4h-4zM4 14h4v4h-4zM8 14h4v4h-4zM12 14h4v4h-4zM16 14h4v4h-4zM20 14h4v4h-4z"/>
-<path fill="#b7a5d6" d="M-16 -10h4v4h-4zM-12 -6h4v4h-4zM-8 -2h4v4h-4zM-12 2h4v4h-4zM-16 6h4v4h-4zM0 6h4v4h-4zM4 6h4v4h-4zM8 6h4v4h-4zM12 6h4v4h-4z"/>
+<path fill="#dfb5a8" d="M-16 -10h4v4h-4zM-12 -6h4v4h-4zM-8 -2h4v4h-4zM-12 2h4v4h-4zM-16 6h4v4h-4zM0 6h4v4h-4zM4 6h4v4h-4zM8 6h4v4h-4zM12 6h4v4h-4z"/>
 </g><text y="53" font-size="19">Bash</text></g>
 <g transform="translate(880 126)" text-anchor="middle">
+<path fill="#1e1927" stroke="#493246" stroke-width="2" d="M-35 -32h6v-6h58v6h6v58h-6v6h-58v-6h-6Z"/>
+<path stroke="#cd839e" fill="none" stroke-width="2" d="M-35 -21v-11h6v-6h10M35 15v11h-6v6H19"/>
 <g style="animation:bob 2.12s steps(5) -3.56s infinite alternate">
 <path fill="#f4aec6" d="M-12 -20h4v4h-4zM-8 -20h4v4h-4zM-4 -20h4v4h-4zM0 -20h4v4h-4zM4 -20h4v4h-4zM8 -20h4v4h-4zM-20 -16h4v4h-4zM-16 -16h4v4h-4zM-12 -16h4v4h-4zM-8 -16h4v4h-4zM-4 -16h4v4h-4zM0 -16h4v4h-4zM4 -16h4v4h-4zM8 -16h4v4h-4zM12 -16h4v4h-4zM16 -16h4v4h-4zM-20 -12h4v4h-4zM-16 -12h4v4h-4zM-12 -12h4v4h-4zM-8 -12h4v4h-4zM-4 -12h4v4h-4zM0 -12h4v4h-4zM4 -12h4v4h-4zM8 -12h4v4h-4zM12 -12h4v4h-4zM16 -12h4v4h-4zM-12 -4h4v4h-4zM-8 -4h4v4h-4zM-4 -4h4v4h-4zM0 -4h4v4h-4zM4 -4h4v4h-4zM8 -4h4v4h-4zM-12 8h4v4h-4zM-8 8h4v4h-4zM-4 8h4v4h-4zM0 8h4v4h-4zM4 8h4v4h-4zM8 8h4v4h-4z"/>
-<path fill="#b7a5d6" d="M-20 -8h4v4h-4zM16 -8h4v4h-4zM-20 -4h4v4h-4zM-16 -4h4v4h-4zM12 -4h4v4h-4zM16 -4h4v4h-4zM-20 0h4v4h-4zM-16 0h4v4h-4zM-12 0h4v4h-4zM-8 0h4v4h-4zM-4 0h4v4h-4zM0 0h4v4h-4zM4 0h4v4h-4zM8 0h4v4h-4zM12 0h4v4h-4zM16 0h4v4h-4zM-20 4h4v4h-4zM16 4h4v4h-4zM-20 8h4v4h-4zM-16 8h4v4h-4zM12 8h4v4h-4zM16 8h4v4h-4zM-20 12h4v4h-4zM-16 12h4v4h-4zM-12 12h4v4h-4zM-8 12h4v4h-4zM-4 12h4v4h-4zM0 12h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4zM16 12h4v4h-4zM-16 16h4v4h-4zM-12 16h4v4h-4zM-8 16h4v4h-4zM-4 16h4v4h-4zM0 16h4v4h-4zM4 16h4v4h-4zM8 16h4v4h-4zM12 16h4v4h-4z"/>
+<path fill="#dfb5a8" d="M-20 -8h4v4h-4zM16 -8h4v4h-4zM-20 -4h4v4h-4zM-16 -4h4v4h-4zM12 -4h4v4h-4zM16 -4h4v4h-4zM-20 0h4v4h-4zM-16 0h4v4h-4zM-12 0h4v4h-4zM-8 0h4v4h-4zM-4 0h4v4h-4zM0 0h4v4h-4zM4 0h4v4h-4zM8 0h4v4h-4zM12 0h4v4h-4zM16 0h4v4h-4zM-20 4h4v4h-4zM16 4h4v4h-4zM-20 8h4v4h-4zM-16 8h4v4h-4zM12 8h4v4h-4zM16 8h4v4h-4zM-20 12h4v4h-4zM-16 12h4v4h-4zM-12 12h4v4h-4zM-8 12h4v4h-4zM-4 12h4v4h-4zM0 12h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4zM16 12h4v4h-4zM-16 16h4v4h-4zM-12 16h4v4h-4zM-8 16h4v4h-4zM-4 16h4v4h-4zM0 16h4v4h-4zM4 16h4v4h-4zM8 16h4v4h-4zM12 16h4v4h-4z"/>
 </g><text y="53" font-size="19">PostgreSQL</text></g>
-<text x="35" y="233" fill="#efacc4">❯ toolkit</text>
+<text x="35" y="233" fill="#efacc4">~/toolkit</text>
 <text x="35" y="262" font-size="16">PyTorch · TensorFlow · scikit-learn</text>
 <text x="35" y="288" font-size="16">OpenCV · Hugging Face · NumPy · Pandas</text>
 <text x="35" y="314" font-size="16">Matplotlib · Jupyter · LaTeX</text>
 <text x="35" y="340" font-size="16">Docker · Git · Linux</text>
-<text x="530" y="233" fill="#efacc4">❯ learning</text>
+<text x="530" y="233" fill="#efacc4">~/learning</text>
 <text x="530" y="262" font-size="16">Linux · Networking · Sysadmin</text>
 <text x="530" y="288" font-size="16">Docker Compose · GitHub Actions</text>
 <text x="530" y="314" font-size="16">Next: Kubernetes · Terraform · MLOps</text>
 <text x="530" y="340" font-size="16">Calculus · Linear algebra · Statistics</text>
-</g></svg>
+</g></g></svg>

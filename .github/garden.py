@@ -24,13 +24,13 @@ with urlopen(f"https://github.com/users/{owner}/contributions", timeout=30) as r
 days = calendar.days
 if len(days) < 365 or (max(days) - min(days)).days + 1 != len(days):
     raise ValueError("Incomplete GitHub contribution calendar")
-colors = ["#2b2536", "#633e59", "#a35e80", "#db87a8", "#ffcbdb"]
+colors = ["#24202f", "#674059", "#a35e80", "#db87a8", "#ffcbdb"]
 active = sum(level > 0 for level in days.values())
 svg = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" font-family="Consolas,monospace" fill="#c1afc7" font-size="15">
 <title>Contribution calendar · {min(days)} to {max(days)}</title>
-<rect x="1" y="1" width="998" height="278" rx="8" fill="#14121e" stroke="#453448"/>
-<text x="36" y="43" font-size="19" fill="#efacc4">❯ git log --graph</text>
-<text x="959" y="43" text-anchor="end" fill="#bbb2df" font-size="17">{active} active days</text>
+<rect width="1000" height="280" fill="#10111b"/>
+<text x="36" y="43" font-size="19" fill="#efacc4">~/contributions</text>
+<text x="959" y="43" text-anchor="end" fill="#e9bcab" font-size="17">{active} active days</text>
 <style>
 @keyframes patrol {{
   0% {{transform:translateX(270px)}}
