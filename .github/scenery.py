@@ -1,7 +1,8 @@
 """Pixel scenery shared by the lantern walk and the activity calendar."""
 from base64 import b64encode
 from io import BytesIO
-from math import sin, cos, sqrt
+from math import sin, cos, sqrt, pi
+from atmosphere import airborne, surface, loop
 from random import Random
 from PIL import Image, ImageDraw, ImageColor
 
@@ -33,16 +34,7 @@ def station(weeks,sky):
     im=Image.new("RGB",(500,126))
     d=ImageDraw.Draw(im)
     sky.sky(im,86,(306,35,13))
-    if sky.day:
-        ridges=["#8a8094","#696480","#43425d"]
-    elif sky.wet:
-        ridges=["#413d59","#332f4c","#28253c"]
-    else:
-        ridges=["#693856","#492e4d","#35243f"]
-    for k,color in enumerate(ridges):
-        for x in range(500):
-            y=int(57+8*k+5*cos(x/27+k)+4*sin(x/10+k)+r.uniform(-1,1))
-            d.line((x,y,x,86),color)
+    sky.mountains(im,86,67)
     for _ in range(560):
         x,y=r.randrange(500),r.randrange(87,124)
         c=blend(sky.top,sky.low,(124-y)/42*r.random())
@@ -150,6 +142,9 @@ def lantern(i,color,icon,day):
                 c=blend(c,"#fff2a7",(light-.6)*(.36 if day else .65))
             d.point((x+u,y),c)
     # Embroidered silk and gold fittings.
+    for u in (-1,1):
+        for off in (0,1,2):
+            d.line((x+u*(17+off),38,x+u*(17+off),50),blend(color,"#fff6bf",.32))
     for y in (25,62):
         for u in (-12,-6,0,6,12):
             d.line((x+u-2,y,x+u,y+2,x+u+2,y),"#ffdda2")
@@ -179,10 +174,7 @@ def inventory(sky):
     im=Image.new("RGB",(500,140),"#10111b")
     d=ImageDraw.Draw(im)
     sky.sky(im,103,(203,36,11))
-    for k,tint in enumerate(["#5c455b","#372c46","#241f36"]):
-        for x in range(500):
-            y=int(79+7*k+4*sin(x/22+k)+3*sin(x/10)+r.randrange(3))
-            d.line((x,y,x,103),tint)
+    sky.mountains(im,103,83)
     for x in range(0,500,7):
         y=r.randrange(89,99)
         d.rectangle((x,y,x+5,103),"#1b1829")
@@ -221,36 +213,54 @@ def inventory(sky):
                 if not sky.day:
                     glow(im,u,y+4,9,"#ff993e",.88)
                 d.rectangle((u-1,y+3,u+1,y+5),"#ffda8e")
-    for x in (0,499):
-        for _ in range(27):
-            u=x+r.choice([1,-1])*r.randrange(38)
-            for y in range(28,r.randint(36,91),4):
-                u-=r.randrange(-1,3)
-                d.line((u,y,u-1,y+5),"#5c4032")
-                d.polygon([(u,y),(u-4,y+3),(u-5,y+7)],r.choice(["#ae6539","#d79643","#744234"]))
+    # A few fine, graceful vines beneath the outer brackets.
+    for side in (-1,1):
+        for j in range(10):
+            start=2+j*3 if side<0 else 498-j*3
+            x=start
+            for y in range(29,101-j*6+r.randrange(-6,9),3):
+                u=start+round(2*sin(.15*y+j)-.08*(y-29))
+                d.line((x,y,u,y+3),"#744434")
+                dx=3 if y%2 else -3
+                d.polygon([(x,y),(x+dx,y+1),(x+dx-1,y+5)],r.choice(["#bb7034","#ebb965","#805039"]))
+                x=u
     for y in range(122,140):
         for x in range(500):
             d.point((x,y),blend(im.getpixel((x,y)),"#10111b",(y-122)/17))
     svg=[f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="486" viewBox="0 0 1000 486" font-family="Consolas,monospace" font-size="17" fill="#e9e0e6">
 <title>Lantern inventory · {sky.title}</title>
 <style>
-@keyframes glints{{from{{opacity:.19;transform:translateX(-5px)}}to{{opacity:.88;transform:translateX(6px)}}}}
-@keyframes flicker{{to{{opacity:.52}}}}
-@keyframes swing{{0%,100%{{transform:rotate(1deg)}}42%{{transform:rotate({5+sky.wind}deg)}}75%{{transform:rotate(2deg)}}}}
 @media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
-@media(prefers-reduced-motion:no-preference){{.glint{{animation:glints 2.5s steps(15) infinite alternate}}.filament{{animation:flicker 2s steps(12) infinite alternate}}.lamp{{animation:swing {5.5-sky.wind*.5}s steps(24) infinite}}}}
+@media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
 </style>
 <rect width="1000" height="486" fill="#10111b"/>''',picture(im),sky.rain(0,268,60),
          '<text x="42" y="32" font-size="19" fill="#f4adc2">~/inventory</text>']
+    svg.append(airborne(sky,(26,69,944,109),317))
+    svg.append(surface(sky,[(72,239),(246,227),(378,247),(548,233),(682,243),(921,230)]))
+    # A pair of lotus lanterns floating in the foreground.
+    for i,(x,y) in enumerate([(219,238),(758,246),(552,224)]):
+        sway=loop("translate",10+i*2,lambda t:f"{22*sin(2*pi*t+i):.2f} {2*cos(6*pi*t+i):.2f}")
+        svg.append(f"""<g transform="translate({x} {y})"><g class="moving">{sway}
+<circle cy="-6" r="16" fill="url(#bloom)"/>
+<path fill="#e46b75" d="M-13 -5l8 2 -2 -5 7 4 7 -4 -2 5 8 -2 -6 7h-14Z"/>
+<path fill="#ffbaa1" d="M-6 -4l6 3 6 -3 -4 6h-4Z"/>
+<path fill="#fff2a9" d="M0 -12q6 9 0 9q-5 0 0 -9"/>
+<path stroke="#f89975" d="M-7 5h14m-10 3h8m-7 3h3"/></g></g>""")
     for i,(name,color,icon) in enumerate(ITEMS):
         x=132+184*i
         art=lantern(i,color,icon,sky.day)
-        svg.append(f'''<g transform="translate({x} 60)">
-<g class="glint" style="animation-delay:-{i*.5}s" stroke="{color}" stroke-width="2" fill="none">
+        swing=loop("rotate",7-sky.wind,lambda t:f"{2+(2.5+.6*sky.wind)*sin(2*pi*t-i*.57)+.7*cos(4*pi*t+i):.2f}",24)
+        glowshift=loop("translate",5,lambda t:f"{6*cos(2*pi*t+i):.1f} 0")
+        light=loop("opacity",5,lambda t:f"{.54+.36*sin(4*pi*t+i):.2f}",8)
+        pulse=loop("opacity",4,lambda t:f"{.5+.4*cos(2*pi*t+i):.2f}",8)
+        svg.append(f"""<g transform="translate({x} 60)">
+<g class="moving" stroke="{color}" stroke-width="2" fill="none">{glowshift}{light}
 <path d="M-31 162h19m12 0h18m-42 7h26m5 1h16m-35 6h19m-10 8h12m-30 5h16"/></g>
-<g class="lamp" style="animation-delay:-{.46*i}s"><g transform="translate(-68 0)">{art}</g>
-<path class="filament" style="animation-delay:-{i*.5}s" fill="#fff3bb" d="M-25 62h2v7h-2zm-2 2h6v2h-6zM22 105h3v3h-3Z"/></g>
-<text text-anchor="middle" y="240" font-size="19" fill="{color}" font-weight="bold">{name}</text></g>''')
+<defs><g id="silk{i}" transform="translate(-68 0)">{art}</g></defs>
+<use class="still" xlink:href="#silk{i}"/>
+<g class="moving">{swing}<use xlink:href="#silk{i}"/>
+<path fill="#fff3bb" d="M-25 62h2v7h-2zm-2 2h6v2h-6zM22 105h3v3h-3Z">{pulse}</path></g>
+<text text-anchor="middle" y="240" font-size="19" fill="{color}" font-weight="bold">{name}</text></g>""")
     svg.append('<path d="M500 333V455M42 322H955" stroke="#373040" stroke-dasharray="3 6"/>')
     for x,title,lines in [(42,"toolkit",["PyTorch · TensorFlow · scikit-learn","OpenCV · Hugging Face · NumPy · Pandas","Matplotlib · Jupyter · LaTeX","Docker · Git · Linux"]),
                           (533,"learning",["Linux · Networking · Sysadmin","Docker Compose · GitHub Actions","Next: Kubernetes · Terraform · MLOps","Calculus · Linear algebra · Statistics"])]:

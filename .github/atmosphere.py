@@ -1,7 +1,7 @@
 """Shared lighting, skies and precipitation for all three Hanoi panels."""
-from math import sin
+from math import sin, cos, exp, pi
 from random import Random
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 
 def conditions(code):
@@ -36,49 +36,113 @@ class Hanoi:
         self.title=f'Hanoi · {self.weather} · {self.temp}°C'
 
     def sky(self,im,horizon,sun):
-        r=Random(12)
-        d=ImageDraw.Draw(im)
+        """Tint the clouds before painting ridges. All panels share this sky."""
+        r=Random(128+im.width)
         w,h=im.size
+        cx,cy,radius=sun
+        # Four bands of light, with a cool zenith over a narrow apricot horizon.
+        if self.day:
+            stops=[self.top,(73,151,202),(159,205,222),(255,216,163)]
+            if not self.clear:
+                stops=[self.top,(104,139,163),(163,181,192),(250,211,181)]
+        else:
+            stops=[(11,16,45),(48,54,111),(150,81,146),(255,159,114)]
+            if not self.clear:
+                stops=[(15,21,49),(49,55,98),(142,83,136),(253,149,115)]
+        if self.wet:
+            stops=[self.top,mix(self.top,self.low,.36),mix(self.top,self.low,.8),self.low]
+        d=ImageDraw.Draw(im)
         for y in range(h):
-            t=y/horizon if y<horizon else .82-(y-horizon)/(h-horizon)
-            d.line((0,y,w,y),mix(self.top,self.low,max(0,t)**1.48))
-        if not self.day and self.clear:
-            for _ in range(175):
-                x,y=r.randrange(w),r.randrange(int(horizon*.68))
-                d.point((x,y),r.choice(["#f5d9ba","#857c94","#686283"]))
-                if r.random()<.05:
-                    d.line((x,y-1,x,y+1),"#ebced5")
-                    d.line((x-1,y,x+1,y),"#ebced5")
-        if self.clear:
-            cx,cy,radius=sun
-            for y in range(max(0,cy-4*radius),min(h,cy+4*radius)):
-                for x in range(max(0,cx-4*radius),min(w,cx+4*radius)):
-                    dist=((x-cx)**2+(y-cy)**2)**.5/radius
-                    if dist<4:
-                        base=im.getpixel((x,y))
-                        tint=mix(base[:3],(255,195,133),.83*(1-dist/4)**2)
-                        d.point((x,y),tint)
-                    if dist<=1 and (self.day or (x-cx-.47*radius)**2+(y-cy+.35*radius)**2>.85*radius**2):
-                        d.point((x,y),"#fff0c5")
-        # Long ragged cloud banks, backlit along the lower edge.
-        count={"Clear":3,"Mostly clear":6,"Partly cloudy":11}.get(self.weather,21)
-        for _ in range(count):
-            x,y=r.randrange(w),r.randint(int(horizon*.10),int(horizon*.72))
-            width=r.randrange(24,104)
-            height=max(2,int(horizon*r.uniform(.022,.085)))
-            tint=mix(self.top,self.low,min(1,y/horizon+.08))
-            for j in range(5):
-                mid=x+r.randint(-width,width)
-                rad=r.randint(12,width)
-                high=r.randrange(1,height+1)
-                for k in range(high):
-                    edge=round(rad*((high-k)/high)**.4)
-                    # Narrow underlighting against the softer cloud body.
-                    col=mix(tint,self.low,.22 if k==0 else .11*(1-k/high)**2)
-                    d.line((mid-edge,y-k,mid+edge,y-k),col)
-                if high>4:
-                    d.line((mid-rad-6,y+2,mid-rad//2,y+2),mix(tint,self.low,.2))
-                    d.line((mid+3,y+4,mid+rad+13,y+4),mix(tint,self.low,.14))
+            t=y/horizon
+            u=min(2.999,3.55*t if t<=1 else max(0,2.75-3*(y-horizon)/(h-horizon)))
+            i=int(u)
+            d.line((0,y,w,y),mix(stops[i],stops[i+1],u-i))
+
+        # Irregular, wind-stretched cloud edges from several scales of noise.
+        fields=[]
+        for f in (1,2,4,8,16):
+            rows,cols=4*f,5*f
+            base=Image.frombytes("L",(cols,rows),r.randbytes(cols*rows))
+            fields.append(base.resize((w,horizon),Image.Resampling.BICUBIC).load())
+        wet=self.wet
+        threshold={"Clear":.71,"Mostly clear":.64,"Partly cloudy":.57}.get(self.weather,.48)
+        for y in range(horizon):
+            v=y/horizon
+            for x in range(w):
+                base=im.getpixel((x,y))[:3]
+                distance=((x-cx)**2+(y-cy)**2)**.5/radius
+                light=exp(-distance*distance*.22)
+                color=mix(base,(255,200,148),light*(.3 if wet else .77 if self.clear else .46))
+                if not self.day and not wet:
+                    band=(y+.31*x-horizon*.65)/horizon
+                    dust=exp(-band*band*33)*(.08+.24*fields[1][x,y]/255)
+                    color=mix(color,(144,116,207),dust)
+                if self.clear and distance<1 and (self.day or (x-cx-.45*radius)**2+(y-cy+.36*radius)**2>radius**2*.9):
+                    color=(255,246,210)
+                noise=sum(f[x,y]*weight for f,weight in zip(fields,(.36,.29,.19,.105,.055)))/255
+                density=noise-threshold+.07*sin(16*v+x*.009)
+                if density>0:
+                    edge=(255,182,157) if not self.day else (255,239,213)
+                    shadow=mix(stops[0],stops[2],v*.79)
+                    if wet:
+                        edge=mix(self.low,(210,200,215),.34)
+                    shade=mix(edge,shadow,min(1,.37+density*4.7))
+                    color=mix(color,shade,min(.8,density*25)*(.33+.67*v))
+                d.point((x,y),color)
+        if not self.day and not wet and self.weather!="Fog":
+            # The faintest points remain visible in breaks in the cloud deck.
+            for _ in range(int(w*horizon*(.004 if self.clear else .0016))):
+                x,y=r.randrange(w),r.randrange(int(horizon*.6))
+                if fields[0][x,y]>170:
+                    continue
+                fade=r.random()**3
+                d.point((x,y),mix(im.getpixel((x,y)),(255,243,203),.24+.74*fade))
+                if fade>.95:
+                    d.line((x,y-2,x,y+2),"#ceacc1")
+                    d.line((x-1,y,x+1,y),"#ffecc4")
+                    d.point((x,y),"#ffffff")
+
+    def mountains(self,im,horizon,seed):
+        """Layer broken ridgelines, side-lit slopes and mist in the valleys."""
+        r=Random(seed)
+        d=ImageDraw.Draw(im)
+        width=im.width
+        for depth in range(4):
+            # Midpoint displacement preserves large summits at pixel scale.
+            edge=[0.]*(width+1)
+            def split(a,b,rough):
+                if b-a<=1:
+                    return
+                m=(a+b)//2
+                edge[m]=(edge[a]+edge[b])/2+r.uniform(-rough,rough)
+                split(a,m,rough*.71)
+                split(m,b,rough*.71)
+            split(0,width,.096)
+            ridge=[]
+            for x in range(width):
+                height=.67+depth*.072+.046*sin(x*.034+depth*2)+.021*cos(x*.059-depth)
+                ridge.append(int(horizon*min(.97,max(.43,height+edge[x]))))
+            front=(31,27,51) if not self.day else (52,65,86)
+            far=(169,107,144) if not self.day else (143,157,184)
+            if self.wet:
+                far=mix(front,self.low,.69)
+            shade=mix(far,front,.22+depth*.24)
+            lit=mix(shade,(255,181,138),.32-depth*.065)
+            # Cast the reflected sky into the valley, leaving directional
+            # rock faces and a narrow silhouette of pines on the near crests.
+            for x,y in enumerate(ridge):
+                for v in range(y,horizon):
+                    t=(v-y)/horizon
+                    sample=min(width-1,x+int((v-y)*.64+sin(v*.23)))
+                    slope=ridge[max(0,sample-3)]-ridge[min(width-1,sample+3)]
+                    key=min(1,max(0,slope*22/horizon))
+                    shadow=mix(shade,lit,key*max(0,1-t*5))
+                    d.point((x,v),mix(shadow,far,min(.5,t*2.3)))
+                if depth>=2 and r.random()<.5:
+                    tip=r.randint(1,max(4,horizon//26))
+                    for k in range(3):
+                        z=y-tip+int(k*tip*.24)
+                        d.polygon([(x-1-k,z+tip//2),(x,z),(x+1+k,z+tip//2)],shade)
 
     def haze(self,im,horizon):
         if self.weather!="Fog":
@@ -106,3 +170,65 @@ class Hanoi:
 <g clip-path="url(#rain-zone)"><g class="moving">
 <animateTransform attributeName="transform" type="translate" calcMode="discrete" dur="{period/24}s" values="{values}" repeatCount="indefinite"/>
 <path d="{"".join(drops)}" stroke="#d3e6fa" opacity=".48"/></g></g>"""
+
+
+def loop(kind, seconds, sample, hz=12):
+    """Only subdivide the 24 Hz scene clock. Slow visitors need fewer frames."""
+    count=seconds*hz
+    values=";".join(sample(j/count) for j in range(count))
+    tag="animate" if kind=="opacity" else "animateTransform"
+    attr='attributeName="opacity"' if kind=="opacity" else f'attributeName="transform" type="{kind}"'
+    return f'<{tag} {attr} calcMode="discrete" dur="{seconds}s" repeatCount="indefinite" values="{values}"/>'
+
+def airborne(sky, area, seed):
+    """Lights recede into the sky in dry weather. Daytime gets drifting petals."""
+    left,top,width,height=area
+    r=Random(seed)
+    out=['''<defs><radialGradient id="bloom"><stop stop-color="#ffb547" stop-opacity=".7"/>
+<stop offset="1" stop-color="#ff8131" stop-opacity="0"/></radialGradient></defs>''']
+    if sky.wet:
+        return "".join(out)
+    if not sky.day:
+        for i in range(3):
+            stars=[]
+            for j in range(8):
+                x=r.randrange(left,left+width)
+                y=r.randrange(top,top+height)
+                stars.append(f"M{x-2} {y}h5m-2.5 -2.5v5")
+            shine=loop("opacity",4,lambda t:f"{.85*max(0,cos(t*6.283+i*2))**4:.2f}",8)
+            out.append(f'<g class="moving">{shine}<path d="{"".join(stars)}" stroke="#ffe5b8"/></g>')
+    for i in range(5):
+        x=r.randrange(left+60,left+width)
+        start=i/5
+        seconds=16+i*2
+        def position(t):
+            f=(t+start)%1
+            u=x-52*f+8*sin(6.283*f+i)
+            y=top+height*(f if sky.day else 1-f)
+            return f"{u:.1f} {y:.1f}"
+        route=loop("translate",seconds,position,8)
+        fade=loop("opacity",seconds,lambda t:f"{min(1,sin(pi*((t+start)%1))**2*2):.2f}",4)
+        if sky.day:
+            shape='<path d="M-5 2Q0 -5 5 -2Q0 4 -5 2" fill="#ffcd78"/>'
+        else:
+            shape="""<circle r="14" fill="url(#bloom)"/>
+<path d="M-4 -5h8l-1 8h-6Z" fill="#ff9250"/><path d="M-2 3v-6h4v6Z" fill="#fff6bf"/>"""
+        out.append(f'<g class="moving">{route}{fade}<g transform="scale({.48+.11*i:.2f})">{shape}</g></g>')
+    return "".join(out)
+
+
+def surface(sky, places):
+    """Ripple rings for rain, warm sparkling wavelets for calm water."""
+    out=[]
+    for i,(x,y) in enumerate(places):
+        delay=(i*.37)%1
+        dur=2 if sky.wet else 5
+        strength=loop("opacity",dur,lambda t:f"{.7*sin(pi*((t+delay)%1))**3:.2f}",8)
+        if sky.wet:
+            action=loop("scale",dur,lambda t:f"{.08+1.1*((t+delay)%1):.2f}",12)
+            wave='<ellipse rx="13" ry="2.5" stroke="#b5d5ef" fill="none"/>'
+        else:
+            action=loop("translate",dur,lambda t:f"{6*sin(2*pi*(t+delay)):.1f} 0",8)
+            wave='<path stroke="#ffdda5" d="M-9 0h13m-8 3h5m4 0h6"/>'
+        out.append(f'<g class="moving" transform="translate({x} {y})"><g>{strength}{action}{wave}</g></g>')
+    return "".join(out)

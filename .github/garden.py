@@ -5,6 +5,8 @@ from urllib.request import urlopen
 import os
 
 from scenery import station
+from atmosphere import airborne, surface, loop
+from math import sin, pi
 
 
 class Calendar(HTMLParser):
@@ -32,6 +34,19 @@ def fetch_calendar():
 def render(days,sky):
     colors = ["#2d2b3e", "#855572", "#cc7f91", "#f4a77d", "#ffe2a0"]
     active = sum(level > 0 for level in days.values())
+    # The engine, its reflection and signals use the same timeline.
+    def progress(t):
+        return (t+11/23)%1
+
+    train=loop("translate",23,lambda t:f"{-420+1440*progress(t):.1f} 0",24)
+    smoke=[]
+    for i in range(4):
+        def drift(t):
+            return (t+i/4)%1
+        spread=loop("scale",3,lambda t:f"{.35+2.1*drift(t):.2f}")
+        rise=loop("translate",3,lambda t:f"{-drift(t)*(105+sky.wind*6):.1f} {-31*drift(t)**.72:.1f}",24)
+        opacity=loop("opacity",3,lambda t:f"{.77*(1-drift(t)):.2f}")
+        smoke.append(f'<g class="moving">{rise}{opacity}<g>{spread}<path d="M-7 -1h-3v-5h4v-4h8v2h4v6H2v3h-9Z"/></g></g>')
     svg = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="450" viewBox="0 0 1000 450" font-family="Consolas,monospace" fill="#bcb4c9" font-size="15">
     <title>{sky.title} · GitHub contributions · {min(days)} to {max(days)}</title>
     <defs>
@@ -60,21 +75,13 @@ def render(days,sky):
     <path fill="url(#beam)" d="M84 12l82 -12v28L84 17Z"/>
     <rect x="81" y="11" width="6" height="6" fill="#fff6b8"/>
     <g transform="translate(73 -7)" fill="#ffe4c8">
-    <path id="puff" class="steam" d="M-7 -1h-3v-5h4v-4h8v2h4v6H2v3h-9Z"/>
-    <path class="steam" style="animation-delay:-.7s" d="M-8 -2h-3v-4h3v-3h9v2h4v5H2v2h-10Z"/>
-    <path class="steam" style="animation-delay:-1.4s" d="M-7 -1h-3v-5h4v-4h8v2h4v6H2v3h-9Z"/>
-    <path class="steam" style="animation-delay:-2.1s" d="M-8 -2h-3v-4h3v-3h9v2h4v5H2v2h-10Z"/>
+    {"".join(smoke)}
     </g></g>
     <clipPath id="arches">{"".join(f'<rect x="{12+84*i}" y="198" width="60" height="26" rx="13"/>' for i in range(12))}</clipPath>
     </defs>
     <style>
     @media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
-    @media(prefers-reduced-motion:no-preference){{
-    @keyframes rise{{0%{{opacity:.78;transform:translate(0,0) scale(.42)}}50%{{opacity:.4;transform:translate(-45px,-19px) scale(1.5)}}100%{{opacity:0;transform:translate(-{105+sky.wind*6}px,-31px) scale(2.5)}}}}
-    .steam{{animation:rise 2.8s steps(34) infinite}}
-    @keyframes cross{{from{{transform:translateX(-420px)}}to{{transform:translateX(1020px)}}}}
-    .train{{animation:cross 23s steps(552) -11s infinite}}
-    }}
+    @media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
     </style>
     <rect width="1000" height="450" fill="#10111b"/>
     <!-- station -->
@@ -94,15 +101,32 @@ def render(days,sky):
         svg.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="2" fill="{colors[level]}"/>')
 
     svg[0] = svg[0].replace("<!-- station -->", station(weeks,sky))
-    svg.append("""<g class="moving" clip-path="url(#arches)" opacity=".56">
-    <g class="train" fill="#ffb46f">
+    svg.append(airborne(sky,(34,43,932,62),416))
+    svg.append(surface(sky,[(42+84*j,217+j%3*4) for j in range(1,11,2)]))
+    if not sky.wet:
+        flight=loop("translate",30,lambda t:f"{int(1100-t*1200)} {int(72+sin(4*pi*t)*18)}",24)
+        wings=loop("scale",1,lambda t:f"1 {sin(2*pi*t):.2f}")
+        svg.append(f"""<g class="moving">{flight}
+<path stroke="#241c32" stroke-width="2" fill="none" d="M-10 -5q7 0 10 5q2 -5 10 -5M14 6q6 0 8 4q2 -4 7 -4M34 15q5 0 7 4q3 -4 7 -4">{wings}</path></g>""")
+    for x in (182,814):
+        # Switch the signal as the engine crosses it, then clear the block.
+        crossing=(x+420-400)/1440
+        red=loop("opacity",23,lambda t:"1" if ((progress(t)-crossing)%1)<.34 else "0",8)
+        svg.append(f"""<g transform="translate({x} 152)">
+<path fill="#171526" d="M-2 0h4v25h-4ZM-6 -16h12V1H-6Z"/>
+<circle cy="-5" r="2.7" fill="#9affcc"/>
+<g class="moving">{red}<circle cy="-5" r="3" fill="#453340"/><circle cy="-12" r="2.7" fill="#ff7859"/></g></g>""")
+    svg.append(f"""<g class="moving" clip-path="url(#arches)" opacity=".56">
+    <g fill="#ffb46f">{train}
     <path d="M0 205h88v2H0zm105 0h88v2h-88zm105 0h88v2h-88zm105 0h38v2h-38z"/>
     <path opacity=".75" d="M12 211h48v2H12zm103 0h62v2h-62zm107 0h56v2h-56zm110 0h29v2h-29zM51 217h28v2H51zm96 0h21v2h-21zm106 0h32v2h-32z"/>
     </g></g><g transform="translate(0 148)">
-    <g class="train" transform="translate(350)">
+    <defs><g id="train">
     <use xlink:href="#car"/><use xlink:href="#car" x="105"/><use xlink:href="#car" x="210"/>
     <use xlink:href="#engine" x="315"/>
-    </g></g>""")
+    </g></defs>
+    <use class="still" xlink:href="#train" x="350"/>
+    <g class="moving">{train}<use xlink:href="#train"/></g></g>""")
     svg.append(sky.rain(0,244,43))
     svg.append(f'<text x="49" y="427">{min(days):%d %b %Y} → {max(days):%d %b %Y}</text>')
     svg.append('<text x="500" y="427" text-anchor="middle">1 lit floor = 1 active day</text>')

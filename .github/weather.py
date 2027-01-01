@@ -2,10 +2,10 @@
 import base64
 import io
 import json
-from math import sin, cos, pi
+from math import sin, cos, pi, exp
 from PIL import Image, ImageDraw
 from scenery import glow
-from atmosphere import mix
+from atmosphere import mix, loop, airborne
 from random import Random
 from urllib.request import urlopen
 
@@ -19,7 +19,7 @@ def layer(im):
     buf = io.BytesIO()
     tile = im.crop((x,y,right,bottom))
     if tile.getextrema()[3] == (255,255):
-        tile = tile.convert("RGB").quantize(colors=256)
+        tile = tile.convert("RGB")
     else:
         tile = tile.quantize(colors=128)
     tile.save(buf, format="PNG", optimize=True)
@@ -34,12 +34,7 @@ def landscape(sky):
     im=Image.new("RGBA",(600,410))
     d=ImageDraw.Draw(im)
     sky.sky(im,282,(164,99,25))
-    # Successive mountain ridges and a low line of shore lights.
-    for k in range(4):
-        tint=mix(low,top,.38+.14*k)
-        for x in range(600):
-            y=int(210+k*19+14*sin(x/51+2*k)+9*cos(x/29+k)+3*sin(x/8)+r.uniform(-1,2))
-            d.line((x,y,x,281),tint)
+    sky.mountains(im,282,48)
     for _ in range(430):
         x,y=r.randrange(600),r.randrange(283,366)
         c=mix(top,low,r.uniform(.35,.9)*(365-y)/82)
@@ -113,16 +108,39 @@ def turtle_tower(im, day):
 def willow(im):
     r=Random(104)
     d=ImageDraw.Draw(im)
-    # A dark bank with tufts of grass and reflected amber light.
+    # Stepped shoreline with pools of warm light on slate paving stones.
+    ground=Random(48)
     for x in range(600):
-        y=int(332+((x-413)/59)**2+3*sin(x/39)+r.random()*2)
-        d.line((x,y,x,410),"#10121c")
-        for j in range(3):
-            v=y+r.randrange(19)
-            d.line((x,v,x-r.randrange(6),v-r.randrange(2,10)),r.choice(["#22202d","#342537","#54363c"]))
-    for _ in range(380):
-        x,y=r.randrange(200,600),r.randrange(341,371)
-        d.line((x,y,x+r.randrange(1,5),y),r.choice(["#302030","#4f3433","#805239"]))
+        y=int(331+((x-410)/56)**2+3*sin(x/35)+2*sin(x/13))
+        d.line((x,y,x,410),"#10111b")
+        for row in range(4):
+            v=y+row*5
+            color=["#504353","#403445","#2a2739","#231e30"][row]
+            d.line((x,v,x,v+4),color)
+        for i in range(2):
+            a=y+ground.randrange(6)
+            d.line((x,a,x-ground.randrange(5),a-ground.randrange(1,7)),
+                   ground.choice(["#6c6044","#45412f","#a27149","#34363c"]))
+    for j in range(5):
+        y=344+j*6
+        a=200+j%2*16
+        while a<600:
+            w=ground.randrange(17,41)
+            if a>240 or j>=2:
+                c=mix((43,34,48),(172,101,61),.68*exp(-((a-275)/76)**2))
+                c=mix(c,(16,17,27),.15*j)
+                d.polygon([(a,y),(a+w-3,y),(a+w,y+4),(a-3,y+4)],c)
+                d.line((a+3,y,a+w-5,y),mix(c,(201,140,96),ground.random()*.27))
+            a+=w+2
+    for _ in range(86):
+        x=ground.randrange(166,282)
+        y=ground.randrange(343,381)
+        if y>339+(276-x)*.26:
+            w=ground.randint(3,13)
+            d.polygon([(x-w,y),(x,y-5),(x+w,y-3),(x+w+3,y+2),(x-w,y+2)],"#211d30")
+            d.line((x-w,y,x,y-5),"#564054")
+    # Keep the foliage seed independent of ground detail.
+    r.seed(80)
     # Curved limbs with a narrow rim facing the lake.
     def branch(points, width):
         a,b,c,e=points
@@ -150,96 +168,89 @@ def willow(im):
     d.polygon([(384,252),(390,262),(387,279),(396,303),(386,287)],"#5e2d35")
     d.line([(406,273),(405,284),(415,312),(414,299)],"#41202c",2)
     d.line([(390,246),(389,266),(386,274),(391,291)],"#914431",2)
-    # Draw the foliage at double resolution so even a fine willow blade has
-    # a curved, shaded edge. Only the finished layers are animated.
-    scale=3
-    size=(im.width*scale,im.height*scale)
+    r.seed(133)
+    # A canopy is built from shaded clusters, then separate hanging shoots.
+    # Draw at 2x to retain the slim highlights as the tree sways.
+    size=(im.width*2,im.height*2)
     sheets=[Image.new("RGBA",size) for _ in range(4)]
     brushes=[ImageDraw.Draw(s) for s in sheets]
-    tones=["#391f35","#58263a","#84313b","#ac4433","#d36630","#e68a32",
-           "#f8a93b","#ffca55","#ffdf83","#fff0b4"]
-    def ink(index):
-        return tones[max(0,min(len(tones)-1,index))]
+    palette=["#361f37","#582337","#792f3a","#994339","#bd5c39",
+             "#d87b38","#eca33e","#ffc652","#ffda78","#ffeab0"]
+    def ink(v):
+        return palette[max(0,min(9,round(v)))]
 
-    def leaf(brush,x,y,dx,dy,width,shade,side):
-        # Two curved halves meet at the midrib. Their tips narrow to one point.
-        left,vein,right=[],[],[]
-        for k in range(8):
-            t=k/7
-            arc=sin(pi*t)
-            u=x+dx*t+side*arc*1.65
-            v=y+dy*t
-            w=width*arc*(1.22-.5*t)
-            left.append(((u-w)*scale,v*scale))
-            right.append(((u+w)*scale,v*scale))
-            vein.append(((u+.12*w)*scale,v*scale))
-        brush.polygon(left+right[::-1],ink(shade))
-        brush.polygon(left+vein[::-1],ink(shade+1))
-        if width>1.8 and shade>3:
-            brush.line(vein[:6],ink(shade+2),1)
+    def blade(draw,x,y,dx,dy,w,color):
+        # One long, tapered lance with a curved spine.
+        d=1 if dx>0 else -1
+        x,y,dx,dy,w=x*2,y*2,dx*2,dy*2,w*2
+        mid=x+dx*.62+d*1.2
+        draw.polygon([(x,y),(mid-w,y+dy*.37),(x+dx,y+dy),
+                      (mid+w,y+dy*.54)],ink(color))
 
-    def frond(brush,x,y,length,dx,shade,width):
-        count=max(7,round(length/r.uniform(4.6,6)))
-        phase=r.random()*6.28
-        last=(x*scale,y*scale)
+    def shoot(draw,x,y,span,sweep,shade,thick):
+        phase=r.uniform(0,6.28)
+        count=max(4,round(span/r.uniform(4.6,6.8)))
+        last=(x*2,y*2)
         for j in range(count):
             t=j/count
-            u=x+dx*(1-(1-t)**2.8)-11*t*t+4*t*sin(phase+5*t)
-            v=y+length*(t-.095*sin(t*pi))
-            brush.line((last,(u*scale,v*scale)),ink(shade-2),2)
-            last=(u*scale,v*scale)
-            side=1 if j%2 else -1
-            length_factor=width*(1-.35*t)
-            blade=length_factor*r.uniform(11,19)
-            lean=(dx*.22*(1-t)**2-3+side*r.uniform(4,8))*length_factor
-            gradient=round(1.05*sin(phase+t*5)-1.5*t+r.uniform(-.58,.58))
-            leaf(brush,u,v,lean,blade,r.uniform(1.6,2.5)*length_factor,shade+gradient,side)
+            u=x+sweep*(1-(1-t)**2.6)-12*t*t+sin(phase+t*6)*t*5
+            v=y+span*t
+            draw.line((last,(2*u,2*v)),ink(shade-2),2)
+            last=2*u,2*v
+            side=(-1 if j%2 else 1)
+            scale=thick*(1-.45*t)
+            dx=(side*r.uniform(3,8)-3+(.15*sweep)*(1-t))*scale
+            length=r.uniform(9,17)*scale
+            blade(draw,u,v,dx,length,scale*r.uniform(1.4,2.4),
+                  shade+.6*sin(phase+5*t)-1.4*t+r.uniform(-.45,.45))
 
-    # Lobes overlap like curtains. The lower sprays are sparse so the lake
-    # shows through, with a low bough framing each side of the bench.
-    lobes=[(326,104,74,48,104),(474,94,84,48,110),(404,76,91,43,87),
-           (539,133,58,45,131),(294,136,48,39,119),(363,109,55,44,89),
-           (465,122,51,41,76),(393,65,51,36,66)]
-    for n,(cx,cy,w,h,span) in enumerate(lobes):
-        for k in range(w):
-            z=r.uniform(-1,1)
-            x=cx+z*w
-            y=cy-h*(1-z*z)**.5+5*sin(x*.13)+r.uniform(-6,h*.75)
-            dx=21*z+r.uniform(-22,7)
-            value=round(4.35-1.2*z+.84*sin(x*.16)+r.uniform(-1,1))
-            depth=0 if k<w*.48 else 1+n%2
-            if depth==0:
-                value-=2
-            frond(brushes[depth],x,y,span*r.uniform(.58,1.2),dx,value,r.uniform(.89,1.26))
-    # Loose strands catch the rim light at the edges of the canopy.
-    # Short, darker sprays fill the interior without hiding the loose tips.
-    seed=r.getstate()
-    for cx,cy,w,h,span in lobes:
-        for _ in range(w//5):
-            x=cx+r.uniform(-.86,.86)*w
-            y=cy+r.uniform(-.35,.47)*h
-            frond(brushes[0],x,y,span*r.uniform(.61,1.06),r.uniform(-19,8),
-                  r.choice([2,3,4]),1.13)
-    r.setstate(seed)
-    for x,y,h,lean in [(267,146,107,-23),(293,140,159,-18),(311,135,128,-9),
-                       (337,151,112,-8),(366,135,85,-14),(465,144,80,12),
-                       (491,146,128,12),(526,150,149,8),(554,154,97,8),(572,142,153,16)]:
-        for j in range(4):
-            frond(brushes[1+j%3],x+r.uniform(-6,6),y,h-13*j,lean+r.uniform(-7,7),
-                  r.choice([4,5,6,7]),r.uniform(.74,1.08))
-    for i in range(58):
-        x=r.uniform(282,553)
-        y=66+abs(x-410)*.55+r.uniform(-22,38)
-        frond(brushes[3],x,y,r.uniform(35,78),r.uniform(-22,8),r.choice([4,5,6,7]),.84)
-    # Narrow highlights pick out individual leaves along the windward edge.
-    for x,y,h in [(253,137,86),(283,104,98),(321,77,113),(342,116,103),
-                  (387,66,72),(421,91,102),(470,49,88),(506,87,127),
-                  (552,118,108),(573,150,106)]:
-        for j in range(3):
-            frond(brushes[2],x+7*j,y+r.randrange(-9,13),h-j*14,
-                  r.randint(-22,3),r.choice([5,6,7]),.88)
+    # Build distinct low boughs instead of flooring the whole crown at one y.
+    boughs=[(492,103,78,57,105),(350,96,72,54,110),(431,80,81,50,92),
+            (546,142,51,38,113),(291,138,55,44,107),(390,76,65,46,93),
+            (441,136,50,35,57),(335,139,57,37,86),(492,140,45,31,78)]
+    for n,(cx,cy,w,h,drop) in enumerate(boughs):
+        # Dark fringe seen between the more strongly lit sprays.
+        for j in range(w//2):
+            f=r.uniform(-1,1)
+            shoot(brushes[0],cx+f*w,cy+r.uniform(-9,12),
+                  drop*r.uniform(.45,1.03),f*14-8,r.uniform(2,4),1.2)
+        # Speckled islands of leaves lit along the upper left edge.
+        for j in range(58):
+            f=r.uniform(-1,1)
+            x=cx+f*w
+            y=cy-h*(1-f*f)**.5+r.uniform(1,h*1.25)
+            radius=r.uniform(9,23)
+            brush=brushes[0 if j<26 else 1+n%2]
+            shade=4.7-1.1*f-1.75*(y-cy)/h+sin(x*.10)*.8+r.uniform(-1,.6)
+            for k in range(62):
+                a=r.random()*2*pi
+                dist=r.random()**.5
+                s=cos(a)*dist
+                t=sin(a)*dist
+                u=x+s*radius
+                v=y+t*radius*.74
+                val=shade-t*1.45-.8*s+r.uniform(-.7,.65)
+                blade(brush,u,v,r.uniform(-7,3),r.uniform(4,9),r.uniform(2,5),val)
+        for j in range(w//3):
+            f=r.uniform(-1,1)
+            x=cx+f*w
+            y=cy+r.uniform(-h*.37,9)
+            shoot(brushes[1+n%2],x,y,drop*r.uniform(.34,1),-12+10*f,
+                  4.9-f+sin(x*.12)+r.uniform(-1,.8),r.uniform(.8,1.1))
+    # Separated trailing tips with clear sky between adjacent strands.
+    for x,y,span,dx in [(259,144,94,-13),(284,155,135,-16),(315,156,111,-6),
+                       (338,143,143,-9),(365,130,87,-4),(404,109,86,8),
+                       (467,135,73,5),(495,129,139,12),(540,147,112,7),(563,142,148,16)]:
+        for j in range(5):
+            shoot(brushes[1+j%3],x+r.uniform(-7,7),y,span-15*j,
+                  dx+r.uniform(-6,6),r.uniform(4.6,7.3),r.uniform(.75,1.05))
+    for _ in range(52):
+        x=r.uniform(260,574)
+        y=74+abs(x-412)*.39+r.uniform(-14,27)
+        shoot(brushes[3],x,y,r.uniform(38,86),r.uniform(-19,9),r.uniform(5,7.8),.82)
     sheets=[s.resize(im.size,Image.Resampling.BOX) for s in sheets]
     im.alpha_composite(sheets.pop(0))
+    tones=palette
     # Amber leaves on the footpath.
     for _ in range(84):
         x=r.randint(216,595)
@@ -277,32 +288,24 @@ def lakeside(im,sky):
     d.polygon([(x-15,235),(x,223),(x+15,235)],"#271c27")
     d.line((x,221,x,226),"#241829",3)
 
-    # Groups of pink and gold flowers at the edge of the path.
-    for x0 in (231,266,377,475,543,579):
-        for _ in range(8):
-            x=x0+r.randint(-18,18)
-            y=r.randint(336,362)
-            d.line((x+3,y+12,x,y),"#58603f",2)
-            d.polygon([(x+1,y+9),(x-6,y+4),(x-4,y+9)],"#71734a")
-            c=r.choice(["#d2686d","#ed9978","#bc535d","#ea9052"])
-            d.rectangle((x-2,y-1,x+2,y+1),c)
-            d.rectangle((x-1,y-2,x+1,y+2),c)
-            d.point((x,y),"#ffe298")
-    for _ in range(46):
-        x=r.randint(205,578)
-        y=r.randint(345,371)
-        color=r.choice(["#915038","#d4854e","#f4b370","#b45f66"])
-        d.line((x,y,x-3,y-7),"#514136")
-        d.rectangle((x-4,y-9,x-2,y-7),color)
-
-
-def loop(kind, seconds, sample, hz=12):
-    """Only subdivide the 24 Hz scene clock. Slow visitors need fewer frames."""
-    count=seconds*hz
-    values=";".join(sample(j/count) for j in range(count))
-    tag="animate" if kind=="opacity" else "animateTransform"
-    attr='attributeName="opacity"' if kind=="opacity" else f'attributeName="transform" type="{kind}"'
-    return f'<{tag} {attr} calcMode="discrete" dur="{seconds}s" repeatCount="indefinite" values="{values}"/>'
+    # Rose-coloured lakeside flower beds leave a path open to the bench.
+    for x0,y0,w in [(204,365,32),(262,366,26),(422,365,35),(502,359,54),(580,352,38)]:
+        for _ in range(w*3):
+            x=x0+r.randint(-w,w)
+            y=y0-int(9*(1-((x-x0)/w)**2))+r.randrange(-6,8)
+            if y>370:
+                continue
+            c=r.choice(["#263437","#253037","#39413b","#38433b","#544536"])
+            d.ellipse((x-4,y-2,x+4,y+4),c)
+            d.polygon([(x,y+2),(x-4,y-4),(x+1,y)],"#626035")
+        for _ in range(w):
+            x=x0+r.randint(-w,w)
+            y=y0-int(10*(1-((x-x0)/w)**2))+r.randrange(-8,4)
+            c=r.choice(["#d3687e","#ed9978","#aa435e","#ad5863","#f1ab71"])
+            d.line((x,y,x+1,y+4),"#646536")
+            d.line((x-2,y,x+2,y),c,2)
+            d.line((x,y-2,x,y+1),c,2)
+            d.point((x,y),"#ffe197")
 
 
 def visitors(sky):
@@ -363,7 +366,7 @@ def render(sky):
     speed=frames/24  # Keep all moving layers on the same 24 Hz clock.
     out=[f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="410" viewBox="0 0 1000 410" font-family="Consolas,monospace" fill="#ede5ea">
 <title>Nguyen Phuc Binh · Hanoi · {weather} · {temp}°C</title>
-<defs><linearGradient id="fade"><stop stop-color="#10111b"/><stop offset=".35" stop-color="#10111b" stop-opacity=".94"/><stop offset="1" stop-color="#10111b" stop-opacity="0"/></linearGradient></defs>
+<defs><linearGradient id="fade"><stop stop-color="#10111b"/><stop offset=".35" stop-color="#10111b"/><stop offset=".53" stop-color="#10111b" stop-opacity=".82"/><stop offset=".83" stop-color="#10111b" stop-opacity=".12"/><stop offset="1" stop-color="#10111b" stop-opacity="0"/></linearGradient></defs>
 <style>
 @media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
 @media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
@@ -377,6 +380,7 @@ def render(sky):
     if not sky.day:
         glow(im,293,340,45,"#f59946",.29)
     out.append(layer(im))
+    out.append(airborne(sky,(462,12,500,173),178))
     def motion(kind, values, duration):
         return (f'<animateTransform attributeName="transform" type="{kind}" '
                 f'calcMode="discrete" dur="{duration:.4f}s" repeatCount="indefinite" '
@@ -437,7 +441,7 @@ def render(sky):
         out.append('<circle cx="675" cy="245" r="48" fill="url(#lamp)" opacity=".58"/>')
     out.append(visitors(sky))
     out.append(sky.rain(445,410))
-    out.append(f"""<rect x="400" width="175" height="410" fill="url(#fade)"/>
+    out.append(f"""<rect x="316" width="269" height="410" fill="url(#fade)"/>
 <text x="42" y="51" fill="#e6a3b9" font-size="17">~/luciousng</text>
 <text x="40" y="112" font-size="44" font-weight="bold">Nguyen Phuc Binh</text>
 <text x="42" y="150" fill="#efadc2" font-size="22">AI Student &amp; Researcher</text>
