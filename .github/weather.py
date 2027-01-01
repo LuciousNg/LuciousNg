@@ -1,5 +1,9 @@
 """Render a windblown golden willow using current Hanoi conditions."""
+import base64
+import io
 import json
+from math import sin, cos, pi
+from PIL import Image, ImageDraw
 from pathlib import Path
 from random import Random
 from urllib.request import urlopen
@@ -21,179 +25,220 @@ def conditions(code):
     return ["Clear", "Mostly clear", "Partly cloudy", "Overcast"][code]
 
 
-def render(current):
-    weather = conditions(current["weather_code"])
-    day = current["is_day"] == 1
-    wet = weather in ("Rain", "Storm", "Snow")
+
+def mix(a, b, t):
+    return tuple(round(x+(y-x)*max(0,min(1,t))) for x,y in zip(a,b))
+
+
+def layer(im):
+    """Pack static details once. The browser only animates whole layers."""
+    x,y,right,bottom = im.getbbox()
+    buf = io.BytesIO()
+    im.crop((x,y,right,bottom)).quantize(colors=128).save(buf, format="PNG", optimize=True)
+    data = base64.b64encode(buf.getvalue()).decode("ascii")
+    return (f'<image x="{x+400}" y="{y}" width="{right-x}" height="{bottom-y}" '
+            f'xlink:href="data:image/png;base64,{data}"/>')
+
+
+def landscape(day, weather):
+    r = Random(12)
     clear = weather in ("Clear", "Mostly clear", "Partly cloudy")
-    wind = min(4, int(current["wind_speed_10m"] / 6))
-    temp = round(current["temperature_2m"])
-    sky, horizon = (("#294862", "#ffc790") if clear else ("#3f5266", "#aab5c0")) if day else (
-        ("#101325", "#40304a") if clear else ("#101320", "#343548"))
-    rng = Random(51)
-    out = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="410" viewBox="0 0 1000 410" font-family="Consolas,monospace">
-<title>Nguyen Phuc Binh · Hanoi · {weather} · {temp}°C</title>
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="{sky}"/><stop offset=".78" stop-color="{horizon}"/><stop offset="1" stop-color="#10111b"/></linearGradient>
-<linearGradient id="shade"><stop stop-color="#10111b"/><stop offset=".44" stop-color="#10111b"/><stop offset=".63" stop-color="#10111b" stop-opacity="0"/></linearGradient>
-<radialGradient id="light"><stop stop-color="#ffcb79" stop-opacity=".55"/><stop offset="1" stop-color="#ffb469" stop-opacity="0"/></radialGradient>
-<path id="leaf" d="M0 0h4v5H2v5H0v4h-3V6h3Z"/>
-<g id="cloud"><path d="M0 0h25v-8h24v-8h36v-7h55v9h21v7h28v7h53v6H0Z"/></g>
-</defs>
-<style>
-@keyframes wind {{
-  0%,100% {{transform:rotate(4deg)}} 32% {{transform:rotate({13+wind*3}deg)}}
-  53% {{transform:rotate(8deg)}} 72% {{transform:rotate({10+wind*2}deg)}}
-}}
-@keyframes tip {{0%,100%{{transform:rotate(-6deg)}}45%{{transform:rotate({12+wind*2}deg)}}75%{{transform:rotate(1deg)}}}}
-@keyframes drift {{to{{transform:translate(-60px,3px)}}}}
-@keyframes glow {{to{{opacity:.2;transform:translate(-14px,-8px)}}}}
-@keyframes fall {{
-  0%{{opacity:0}} 10%,80%{{opacity:1}}
-  34%{{transform:translate(-80px,55px) rotate(130deg)}}
-  60%{{transform:translate(-102px,114px) rotate(260deg)}}
-  100%{{transform:translate(-182px,185px) rotate(405deg);opacity:0}}
-}}
-@keyframes shower {{to{{transform:translate(-74px,460px)}}}}
-@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}.rain{{display:none}}}}
-</style>
-<rect width="1000" height="410" fill="url(#sky)"/>"""]
-    add = out.append
-
-    def rect(x, y, w, h, c):
-        add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>')
-
-    def label(x, y, value, size=18, color="#e9dfe6", attrs=""):
-        add(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {attrs}>{value}</text>')
-
+    top, low = ((40,81,113),(255,206,141)) if day else ((12,17,35),(142,96,119))
+    if not clear:
+        top,low = ((64,85,110),(196,196,186)) if day else ((14,19,37),(105,89,119))
+    im = Image.new("RGBA",(600,410))
+    d = ImageDraw.Draw(im)
+    for y in range(410):
+        t = y/282 if y<282 else .8-(y-282)/135
+        d.line((0,y,600,y),mix(top,low,t**1.55 if t>0 else 0))
+    if not day:
+        for _ in range(90 if clear else 24):
+            x,y = r.randrange(600),r.randrange(160)
+            d.point((x,y),r.choice(["#e2c8bb","#9e9ab8"]))
     if clear:
-        if not day:
-            for _ in range(48):
-                label(rng.randrange(470,1000), rng.randrange(10,255), rng.choice("...+*"), 11, "#dfc5be")
-        add('<circle cx="592" cy="89" r="87" fill="url(#light)"/>')
-        for i in range(-9,10):
-            for j in range(-9,10):
-                if i*i+j*j <= 81 and (day or (i-4)**2+(j+3)**2 > 70):
-                    rect(592+i*4,89+j*4,4,4,"#ffe6b4")
-    if weather != "Clear":
-        for i in range(3 if clear else 14):
-            x, y = rng.randrange(490,1000), rng.randrange(28,235)
-            add(f'<g transform="translate({x} {y}) scale({rng.choice([.6,1,1.6])})"><use xlink:href="#cloud" fill="#d2d0dd" opacity="{.18 if day else .065}" style="animation:drift {12+i}s ease-in-out -{i*3}s infinite alternate"/></g>')
+        for y in range(25,192):
+            for x in range(91,258):
+                distance=((x-174)**2+(y-108)**2)**.5
+                if distance<83:
+                    fade=(1-distance/83)**2*.75
+                    im.putpixel((x,y),mix(im.getpixel((x,y)),(255,196,126,255),fade))
+                if distance<=22 and (day or (x-183)**2+(y-100)**2>21**2):
+                    im.putpixel((x,y),(255,241,187,255))
+    for _ in range(14 if clear else 48):
+        x,y=r.randrange(560),r.randrange(30,205)
+        tint=mix(mix(top,low,(y/282)**1.55),low,.12)
+        for j in range(5):
+            dx=r.randrange(-25,25)
+            d.line((x+dx,y+j,x+dx+r.randrange(25,93),y+j),tint)
+    # Successive mountain ridges and a low line of shore lights.
+    for k in range(4):
+        tint=mix(low,top,.38+.14*k)
+        for x in range(600):
+            y=int(210+k*19+14*sin(x/51+2*k)+9*cos(x/29+k)+3*sin(x/8)+r.uniform(-1,2))
+            d.line((x,y,x,281),tint)
+    for _ in range(430):
+        x,y=r.randrange(600),r.randrange(283,366)
+        c=mix(top,low,r.uniform(.35,.9)*(365-y)/82)
+        d.line((x,y,x+r.randrange(3,31),y),c)
+    for _ in range(43):
+        x=r.randrange(600)
+        y=r.randrange(273,281)
+        d.rectangle((x,y,x+2,y+1),"#ffdb99" if not day else "#ddd3b3")
+        for j in range(4):
+            v=r.randrange(285,310)
+            d.line((x-1,v,x+3,v),"#ab7967")
+    if weather=="Fog":
+        for y in range(150,350):
+            for x in range(600):
+                m=.58*sin(pi*(y-150)/200)**2
+                im.putpixel((x,y),mix(im.getpixel((x,y)),(207,207,210,255),m))
+    return im
 
-    # Distant windows and their reflections across the lake.
-    rect(420,285,580,125,"#292735" if not day else "#647583")
-    for x in range(440,1000,16):
-        y = rng.randrange(239,277,4)
-        rect(x,y,16,285-y,"#232232" if not day else "#515969")
-        for j in range(y+5,282,7):
-            if rng.random()<.38:
-                rect(x+4,j,5,2,"#eda878" if not day else "#838794")
-    for i in range(110):
-        x,y = rng.randrange(470,1000),rng.randrange(287,365)
-        c = rng.choice(["#51404a","#756055","#3e3849"] if not day else ["#83919a","#afb0ac"])
-        rect(x,y,rng.randrange(4,33),2,c)
-    add('<path fill="#191822" d="M470 410v-26h60v-8h75v-8h48v-8h54v-7h65v-6h117v6h72v5h39v52Z"/>')
-    for _ in range(164):
-        x=rng.randrange(640,1000)
-        y=rng.randrange(362+max(0,(740-x)//6),410)
-        rect(x,y,rng.choice([3,5,8]),2,rng.choice(["#916243","#594033","#cd8950","#493540"]))
 
-    # Branches taper from root to tip. Leave open space below the crown.
-    for points,width in [
-        ([(851,351),(831,308),(816,251),(824,190),(791,131),(757,90)],38),
-        ([(820,254),(780,209),(732,181),(701,128)],18),
-        ([(822,231),(872,177),(906,112)],20),
-        ([(814,200),(842,156),(846,87)],12),
-        ([(835,300),(866,232),(930,184),(970,128)],12)]:
-        for k,((x,y),(u,v)) in enumerate(zip(points,points[1:])):
-            for step in range(12):
-                a,b = int(x+(u-x)*step/12),int(y+(v-y)*step/12)
-                w=max(5,int(width*(1-(k+step/12)/len(points))))
-                rect(a-w//2,b,w,9,"#30212a")
-                rect(a-w//2,b,4,9,"#86563c")
-    add('<path fill="#30212a" d="M830 321l-13 29-40 12h126l-34-12-22-27Z"/>')
+def willow(im):
+    r=Random(104)
+    d=ImageDraw.Draw(im)
+    # A dark bank with tufts of grass and reflected amber light.
+    for x in range(600):
+        y=int(332+((x-413)/59)**2+3*sin(x/39)+r.random()*2)
+        d.line((x,y,x,410),"#10121c")
+        for j in range(3):
+            v=y+r.randrange(19)
+            d.line((x,v,x-r.randrange(6),v-r.randrange(2,10)),r.choice(["#232130","#423039","#735041"]))
+    for _ in range(380):
+        x,y=r.randrange(200,600),r.randrange(341,371)
+        d.line((x,y,x+r.randrange(1,5),y),r.choice(["#302030","#4f3433","#805239"]))
+    # Curved limbs with a narrow rim facing the lake.
+    def branch(points, width):
+        a,b,c,e=points
+        for i in range(121):
+            t=i/120
+            x,y=[round(u*(1-t)**3+3*v*t*(1-t)**2+3*w*t*t*(1-t)+z*t**3) for u,v,w,z in zip(a,b,c,e)]
+            rad=max(1,int(width*(1-t)**1.35))
+            d.ellipse((x-rad,y-rad,x+rad,y+rad),"#211820")
+            d.line((x-rad,y,x-rad+rad//4,y),"#774137")
+    branch([(421,330),(353,239),(474,175),(343,89)],21)
+    branch([(400,263),(381,209),(320,229),(286,116)],12)
+    branch([(405,240),(435,180),(503,198),(533,98)],14)
+    branch([(397,219),(417,167),(320,162),(318,109)],8)
+    branch([(414,282),(447,219),(518,243),(555,162)],8)
+    branch([(409,196),(458,135),(433,124),(463,69)],9)
+    d.polygon([(360,344),(394,330),(396,305),(421,310),(440,333),(484,346)],"#211820")
+    for _ in range(52):
+        x,y=r.randrange(238,600),r.randrange(340,367)
+        d.line((x,y,x+2,y-1),"#cd8d43")
 
-    # Reuse curved sprays. Each tip follows the upper branch with a phase lag.
-    rng.seed(712)
-    add('<defs>')
-    for variant in range(6):
-        add(f'<g id="spray{variant}"><path d="M0 0l-4 24v28l-5 22" stroke="currentColor" stroke-width="1.6" fill="none"/>')
-        for j in range(14):
-            x = rng.randrange(-8,2)
-            angle = rng.randrange(-29,48)
-            add(f'<use xlink:href="#leaf" transform="translate({x} {j*5}) rotate({angle})" opacity="{rng.choice([.65,.85,1])}"/>')
-        add('</g>')
-    add('</defs>')
-    palette = ["#62402b","#8c582e","#b87934","#e5a947","#ffd479"]
-    clusters = [(722,138,91,54),(904,128,116,78),(811,100,138,78),
-                (963,151,58,41),(773,147,90,41),(853,136,87,51)]
-    for layer,(cx,cy,w,h) in enumerate(clusters):
-        # A dark core keeps the crown continuous between gusts.
-        for y in range(-h,h,5):
-            half = int(w*(1-(y/h)**2)**.5*rng.uniform(.87,1))
-            rect(cx-half,cy+y,2*half,6,palette[0 if y>0 else 1])
-        texture = Random(cx)
-        for _ in range(w//2):
-            u = texture.uniform(-1,1)
-            x=int(cx+w*u)
-            y=int(cy-h*(1-u*u)**.5+texture.randrange(-4,h//2))
-            color=texture.choice(palette[1:4])
-            add(f'<use xlink:href="#spray{texture.randrange(6)}" transform="translate({x} {y}) rotate(24) scale(1 .54)" fill="{color}" color="{color}"/>')
-        for i in range(w//3):
-            u=rng.uniform(-1,1)
-            x=int(cx+w*u)
-            y=int(cy-h*(1-u*u)**.5+rng.randrange(-7,h))
-            length=rng.uniform(.43,.95)
-            if layer in (0,3) or (layer==1 and x>897):
-                length+=rng.uniform(.04,.36)
-            shade=rng.choices(range(5),[2,4,5,3,1])[0]
-            if x<730:
-                shade=min(4,shade+1)
-            color=palette[shade]
-            duration=round(7.8-wind*.7+rng.uniform(-.6,.6),2)
-            phase=round(-3+x*.002+rng.uniform(-.5,.5),2)
-            add(f'''<g transform="translate({x} {y}) scale({rng.choice([.85,1,1.3])} {length:.2f})" fill="{color}" color="{color}">
-<g style="animation:wind {duration}s ease-in-out {phase}s infinite">
-<use xlink:href="#spray{i%6}"/>
-<g transform="translate(-8 70)"><g style="animation:tip {duration}s ease-in-out {phase+.4:.2f}s infinite"><use xlink:href="#spray{(i+1)%6}"/></g></g>
-</g></g>''')
-    if weather == "Fog":
-        for i in range(5):
-            add(f'<g style="animation:drift {9+i}s ease-in-out -{i*4}s infinite alternate"><ellipse cx="{640+i*90}" cy="{216+i*26}" rx="380" ry="56" fill="#ccd3dc" opacity=".16"/></g>')
-    if wet:
-        add('<g class="rain" opacity=".49">')
-        for i in range(145 if weather=="Storm" else 96):
-            x=rng.randrange(500,1080)
-            speed=rng.uniform(.64,1.1) if weather!="Snow" else rng.uniform(4,7)
-            add(f'<g transform="translate({x} -25)"><g style="animation:shower {speed:.2f}s linear -{rng.random()*speed:.2f}s infinite">')
-            if weather=="Snow":
-                rect(0,0,4,4,"white")
-            else:
-                add('<path d="M0 0l-3 18" stroke="#b8d2e9" stroke-width="1.4"/>')
-            add('</g></g>')
-        add('</g>')
-    elif not day:
-        for i in range(10):
-            x,y=rng.randrange(578,994),rng.randrange(265,382)
-            add(f'<g style="animation:glow {3+i%3}s ease-in-out -{i*1.7}s infinite alternate"><circle cx="{x}" cy="{y}" r="10" fill="url(#light)"/>')
-            rect(x-1,y-1,3,3,"#ffdf9c")
-            add('</g>')
-    for i in range(19):
-        x,y=rng.randrange(663,1030),rng.randrange(125,218)
-        add(f'<g transform="translate({x} {y})"><g style="animation:fall {7+i%4-wind*.8:.1f}s linear -{i*1.37:.2f}s infinite"><use xlink:href="#leaf" fill="{rng.choice(palette[2:])}" transform="scale(.76)"/></g></g>')
-    add('<rect width="1000" height="410" fill="url(#shade)"/>')
-    label(42,50,"~/luciousng",18,"#efa8be")
-    label(42,109,"Nguyen Phuc Binh",44,"#fff0ed",'font-weight="bold"')
-    label(42,146,"AI Student &amp; Researcher",22,"#efa8be")
-    label(42,193,"UET · Vietnam National University")
-    label(42,222,"Data Science and Knowledge Technology",17,"#b9afc1")
-    label(42,246,"Laboratory",17,"#b9afc1")
-    label(42,287,"Computer Vision · Edge AI · MLOps",18)
-    label(42,314,"Model Optimization",18)
-    label(42,358,"★ Valedictorian · A01 Entrance Exam",17,"#e9bcab")
-    rect(652,372,348,38,"#10111b")
-    label(977,397,f"Hanoi · {weather} · {temp}°C",17,"#ffda98",'text-anchor="end"')
-    add('</svg>')
+    # Thin, tapered leaves follow a shared curve. Separate sheets flex at
+    # different rates, keeping the trunk and upper canopy anchored.
+    sheets=[Image.new("RGBA", im.size) for _ in range(3)]
+    brushes=[ImageDraw.Draw(s) for s in sheets]
+    clusters=[(301,134,72,43,124),(490,127,87,53,123),(411,96,101,63,93),
+              (351,108,88,45,109),(535,155,51,36,99),(447,131,59,34,55),
+              (273,164,51,29,130),(372,71,65,32,73)]
+    tones=[(69,38,38),(103,56,36),(148,81,38),(189,117,42),(220,154,60),(245,190,87),(255,217,132)]
+    for n,(cx,cy,w,h,length) in enumerate(clusters):
+        for _ in range(260):
+            angle=r.random()*pi*2
+            dist=.83*r.random()**.5
+            x=cx+int(w*dist*cos(angle))
+            y=cy+int(h*dist*sin(angle))
+            size=r.randint(4,10)
+            d.ellipse((x-size,y-size,x+size,y+size),tones[1 if y<cy else 0])
+    for n,(cx,cy,w,h,length) in enumerate(clusters):
+        for j in range(int(w*1.45)):
+            u=r.uniform(-1,1)
+            x=cx+u*w
+            y=cy-h*(1-u*u)**.5+r.uniform(-10,h*.92)+6*sin(x/12)
+            span=length*r.uniform(.45,1.28)*(.83+.19*sin(x/14))
+            bend=r.uniform(16,39)
+            shade=2.3-1.4*u+r.uniform(-.95,.95)+.88*sin(x/7)
+            brush=brushes[(n+j//16)%3] if j%3 else d
+            prev=None
+            for step in range(25):
+                t=step/24
+                a=round(x-bend*t**.74+3*sin(t*5+u*4)*t)
+                b=round(y+span*t)
+                tone=max(0,min(6,round(shade+1.15-2.7*t+r.uniform(-.35,.35))))
+                if prev:
+                    brush.line((*prev,a,b),tones[max(0,tone-1)])
+                prev=(a,b)
+                dx=r.randint(1,6) if step%2 else r.randint(-3,1)
+                dy=r.randint(6,13)
+                brush.polygon([(a,b),(a-dx//2-2,b+dy//2),(a-dx-1,b+dy),(a-dx//2+1,b+dy//2)],tones[tone])
+    # Longer individual boughs hang free below the dense part of the crown.
+    for x,y,span in [(280,174,131),(301,186,94),(341,147,129),(467,163,101),(511,170,119),(552,165,122)]:
+        for q in range(3):
+            brush=brushes[q%3]
+            a=x+r.randint(-10,10)
+            end=span-14*q+r.randint(-10,10)
+            for j in range(0,end,4):
+                t=j/end
+                u=a-int(21*t+6*sin(3*t))
+                v=y+j
+                offset=3 if j%8 else -2
+                tint=tones[r.choice([2,3,3,4])]
+                brush.line((u,v,u-1,v+5),tones[2])
+                brush.polygon([(u,v),(u-offset-1,v+4),(u-offset-2,v+10),(u-offset+1,v+5)],tint)
+    return sheets
+
+
+def render(current):
+    weather=conditions(current["weather_code"])
+    day=bool(current["is_day"])
+    wind=min(4,int(current["wind_speed_10m"]/6))
+    speed=10-wind
+    temp=round(current["temperature_2m"])
+    out=[f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="410" viewBox="0 0 1000 410" font-family="Consolas,monospace" fill="#ede5ea">
+<title>Nguyen Phuc Binh · Hanoi · {weather} · {temp}°C</title>
+<defs><linearGradient id="fade"><stop stop-color="#10111b"/><stop offset=".35" stop-color="#10111b" stop-opacity=".94"/><stop offset="1" stop-color="#10111b" stop-opacity="0"/></linearGradient></defs>
+<style>
+@media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
+@media(prefers-reduced-motion:no-preference){{.still{{display:none}}}}
+</style><rect width="1000" height="410" fill="#10111b"/>"""]
+    im=landscape(day,weather)
+    sheets=willow(im)
+    out.append(layer(im))
+    # Discrete animation avoids repainting on every display refresh.
+    def motion(kind, values):
+        return (f'<animateTransform attributeName="transform" type="{kind}" '
+                f'calcMode="discrete" dur="{speed}s" repeatCount="indefinite" '
+                f'values="{";".join(values)}"/>')
+
+    for i,sheet in enumerate(sheets):
+        out.append(f'<defs><g id="crown{i}">{layer(sheet)}</g></defs>')
+        out.append(f'<use class="still" xlink:href="#crown{i}"/>')
+        values=[]
+        for j in range(50):
+            phase=j*pi/25-i*.55
+            tilt=(1.2+wind*.38)*(1+sin(phase)+.25*cos(phase*2))
+            values.append(f'{-tilt:.2f}')
+        out.append(f'<g class="moving" transform="translate(0 70)"><g>{motion("skewX",values)}'
+                   f'<use y="-70" xlink:href="#crown{i}"/></g></g>')
+    r=Random(6)
+    for k in range(2):
+        petals=''.join(f'M{r.randrange(655,1000)} {r.randrange(124,223)}l-6 3 2 2z' for _ in range(8))
+        values=[]
+        for j in range(50):
+            t=((j+k*25)%50)/50
+            values.append(f'{-round(96*t+12*sin(2*pi*t))} {round(133*t)}')
+        out.append(f'<g class="moving">{motion("translate",values)}<path fill="#ffc76e" d="{petals}"/></g>')
+    if weather in ("Rain","Storm","Snow"):
+        drops=''.join(f'M{r.randrange(490,1040)} {r.randrange(-60,410)}l-2 {3 if weather=="Snow" else 10}' for _ in range(130 if weather=="Rain" else 190))
+        values=[f'{-j} {5*j}' for j in range(12)] * 8
+        out.append(f'<g class="moving">{motion("translate",values)}<path d="{drops}" stroke="#c2dbed" opacity=".44"/></g>')
+    out.append(f"""<rect x="400" width="238" height="410" fill="url(#fade)"/>
+<text x="42" y="51" fill="#e6a3b9" font-size="17">~/luciousng</text>
+<text x="40" y="112" font-size="44" font-weight="bold">Nguyen Phuc Binh</text>
+<text x="42" y="150" fill="#efadc2" font-size="22">AI Student &amp; Researcher</text>
+<text x="42" y="197" font-size="18">UET · Vietnam National University</text>
+<g fill="#c0b6c6" font-size="17">
+<text x="42" y="226">Data Science and Knowledge Technology</text>
+<text x="42" y="250">Laboratory</text></g>
+<text x="42" y="293" font-size="18">Computer Vision · Edge AI · MLOps</text>
+<text x="42" y="319" font-size="18">Model Optimization</text>
+<text x="42" y="368" fill="#f2c69e" font-size="17">★ Valedictorian · A01 Entrance Exam</text>
+<text x="973" y="391" text-anchor="end" font-size="16" fill="#ffda98">Hanoi · {weather} · {temp}°C</text>
+</svg>""")
     return "\n".join(out)+"\n"
 
 

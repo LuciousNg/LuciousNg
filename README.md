@@ -1,8 +1,8 @@
 <img src="./assets/willow.svg" width="100%" alt="Nguyen Phuc Binh · Golden willow animated by Hanoi weather · AI Student &amp; Researcher at UET, Vietnam National University · Data Science and Knowledge Technology Laboratory · Valedictorian, Group A01 Entrance Exam · Computer Vision, Model Optimization and Edge AI" />
 
-<img src="./assets/workspace.svg" width="100%" alt="Floating island inventory · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
+<img src="./assets/workspace.svg" width="100%" alt="Pixel potion shelf · Python, C++, Java, Bash and PostgreSQL · PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face · NumPy, Pandas, Matplotlib · Docker, Git, Linux, LaTeX, Jupyter. Currently focused on Linux administration, networking, Docker Compose and GitHub Actions. Next up are Kubernetes and Terraform, with a focus on MLOps. Ongoing studies in calculus, linear algebra and statistics." />
 
-<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · Brighter days mean more contributions. Each flower grows with the number of active days in its week. A pixel cat runs through the meadow." />
+<img src="./assets/garden.svg" width="100%" alt="GitHub contribution calendar · A night train crosses the weekly skyline. Each lit floor represents one active day in that week. Brighter squares indicate more contributions." />
 
 <p align="center">
   <a href="https://luciousng.github.io/"><img src="./assets/website.svg" alt="Personal website"/></a>
