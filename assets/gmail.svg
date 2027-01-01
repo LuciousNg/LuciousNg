@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="40" viewBox="0 0 106 40">
+<title>Gmail</title>
+<path d="M5 2H101v4h4v10a4 4 0 0 0 0 8v10h-4v4H5v-4H1V24a4 4 0 0 0 0-8V6h4Z" fill="#191821" stroke="#e6a7eb"/>
+<path d="M40 4v32" stroke="#e6a7eb" stroke-dasharray="2 3" opacity=".55"/>
+<path fill="none" stroke="#e6a7eb" stroke-width="2.3" d="M12 14h18v13H12zM12 14l9 7 9-7"/>
+<text x="73.0" y="25" text-anchor="middle" fill="#e6a7eb" font-family="Consolas,monospace" font-size="14" font-weight="bold">Gmail</text>
+</svg>

@@ -1,4 +1,4 @@
-name: Refresh Hanoi weather and night train
+name: Refresh Hanoi weather and lake scenes
 
 on:
   schedule:
@@ -22,24 +22,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
-      - name: Render Hanoi weather
-        id: weather
-        continue-on-error: true
-        run: python3 .github/weather.py
-      - name: Render contributions twice daily
-        id: calendar
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 0,12 * * *'
-        continue-on-error: true
-        run: python3 .github/garden.py
+      - name: Refresh all panels with the same Hanoi weather
+        env:
+          CALENDAR: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '17 0,12 * * *' }}
+        run: |
+          if [ "$CALENDAR" = true ]; then
+            python .github/refresh.py --calendar
+          else
+            python .github/refresh.py
+          fi
       - name: Publish changed artwork
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/willow.svg assets/garden.svg
+          git add assets/willow.svg assets/garden.svg assets/workspace.svg .github/activity.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh profile artwork"
           git pull --rebase
           git push
-      - name: Report failed data sources
-        if: steps.weather.outcome == 'failure' || steps.calendar.outcome == 'failure'
-        run: exit 1

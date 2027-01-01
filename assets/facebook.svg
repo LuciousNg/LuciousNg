@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="133" height="40" viewBox="0 0 133 40">
+<title>Facebook</title>
+<path d="M5 2H128v4h4v10a4 4 0 0 0 0 8v10h-4v4H5v-4H1V24a4 4 0 0 0 0-8V6h4Z" fill="#191821" stroke="#97c9ff"/>
+<path d="M40 4v32" stroke="#97c9ff" stroke-dasharray="2 3" opacity=".55"/>
+<path fill="#97c9ff" d="M20 30V21h-4v-4h4v-2q0-6 6-6h3v4h-3q-2 0-2 2v2h5l-1 4h-4v9Z"/>
+<text x="86.5" y="25" text-anchor="middle" fill="#97c9ff" font-family="Consolas,monospace" font-size="14" font-weight="bold">Facebook</text>
+</svg>

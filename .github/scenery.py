@@ -1,9 +1,8 @@
-"""Pixel scenery shared by the potion shelf and the activity calendar."""
+"""Pixel scenery shared by the lantern walk and the activity calendar."""
 from base64 import b64encode
 from io import BytesIO
 from math import sin, cos, sqrt
 from random import Random
-from pathlib import Path
 from PIL import Image, ImageDraw, ImageColor
 
 
@@ -29,35 +28,35 @@ def picture(im):
     return f'<image width="{im.width*2}" height="{im.height*2}" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{src}"/>'
 
 
-def station(weeks):
+def station(weeks,sky):
     r=Random(58)
     im=Image.new("RGB",(500,126))
     d=ImageDraw.Draw(im)
-    for y in range(126):
-        t=y/86 if y<86 else (125-y)/39
-        d.line((0,y,500,y),blend("#10111b","#c26775",t**2))
-    for _ in range(200):
-        x,y=r.randrange(500),r.randrange(58)
-        if y<25 and (x<110 or x>392):
-            continue
-        d.point((x,y),r.choice(["#625168","#ffce98","#86667d"]))
-    glow(im,306,35,46,"#ffb377",.94)
-    d.ellipse((293,22,319,48),"#ffe8b1")
-    for _ in range(36):
-        x,y=r.randrange(500),r.randrange(28,63)
-        for q in range(3):
-            a=x+r.randrange(-11,12)
-            d.line((a,y+q,a+r.randrange(6,45),y+q),blend("#573048","#ec9a86",y/96))
-    for k,color in enumerate(["#693856","#492e4d","#35243f"]):
+    sky.sky(im,86,(306,35,13))
+    if sky.day:
+        ridges=["#8a8094","#696480","#43425d"]
+    elif sky.wet:
+        ridges=["#413d59","#332f4c","#28253c"]
+    else:
+        ridges=["#693856","#492e4d","#35243f"]
+    for k,color in enumerate(ridges):
         for x in range(500):
             y=int(57+8*k+5*cos(x/27+k)+4*sin(x/10+k)+r.uniform(-1,1))
             d.line((x,y,x,86),color)
     for _ in range(560):
         x,y=r.randrange(500),r.randrange(87,124)
-        c=blend("#181526","#9d5865",(124-y)/42*r.random())
-        if abs(x-306)<r.randrange(6,30):
+        c=blend(sky.top,sky.low,(124-y)/42*r.random())
+        if sky.clear and abs(x-306)<r.randrange(6,30):
             c=r.choice(["#f4a376","#bd645f","#e2907c"])
         d.line((x,y,x+r.randrange(1,10),y),c)
+    # Rooftops beyond the viaduct, kept dimmer than the data windows.
+    roof_rng=Random(92)
+    for x in range(0,500,6):
+        y=roof_rng.randint(60,78)
+        d.rectangle((x,y,x+5,83),"#39273f")
+        d.line((x,y,x+4,y),"#704158")
+        if x%18==0:
+            d.line((x+2,y,x+2,y-6),"#382338")
     # Towers share their x coordinates with the corresponding weeks.
     for week,count in weeks.items():
         x=round(24.5+week*8.5)
@@ -74,6 +73,7 @@ def station(weeks):
                 d.rectangle((x+u,y,x+u+1,y+1),r.choice(["#f99672","#ffde9f","#eb907b"]))
             j=r.randrange(87,106)
             d.line((x+1,j,x+5,j),"#cb746e")
+    sky.haze(im,86)
     # Stone viaduct. Reflections remain visible through its arches.
     for x in range(500):
         u=x%42-21
@@ -85,10 +85,20 @@ def station(weeks):
     for x in range(0,500,42):
         d.rectangle((x-4,113,x+4,115),"#161321")
         d.line((x,74,x,89),"#181628")
-        glow(im,x,75,8,"#ffab70",.8)
+        glow(im,x,75,8,"#ffab70",.22 if sky.day else .8)
         d.rectangle((x-1,74,x+1,76),"#ffe5a4")
     for y,color in [(88,"#986270"),(90,"#493044"),(94,"#322437")]:
         d.line((0,y,500,y),color)
+    for x in range(0,500,42):
+        for j in range(6):
+            d.line((x-2,97+j*3,x+2,97+j*3),"#41263a")
+        for u in range(6,35,4):
+            y=115-round(sqrt(324-(u-21)**2))
+            d.line((x+u,y-2,x+u,y-4),"#63344a")
+        d.rectangle((x-4,94,x+4,95),"#744155")
+    for x in range(0,500,7):
+        d.line((x,85,x,88),"#231e30")
+    d.line((0,85,499,85),"#302339")
     for side in [0,499]:
         for i in range(11):
             x=abs(side-r.randrange(43))
@@ -111,92 +121,140 @@ ITEMS=[
 ]
 
 
-def inventory():
-    r=Random(31)
-    im=Image.new("RGB",(500,125),"#10111b")
+def lantern(i,color,icon,day):
+    """Paint bamboo ribs, a silk shade, the emblem and a knotted tassel."""
+    im=Image.new("RGBA",(68,103))
     d=ImageDraw.Draw(im)
-    for x in range(12,495,38):
-        d.rectangle((x,29,x+35,104),"#191723")
-        for _ in range(12):
-            a,b=x+r.randrange(36),r.randrange(29,90)
-            d.line((a,b,a,b+r.randrange(3,26)),r.choice(["#221c2a","#161522"]))
-    for y,h,c in [(99,6,"#633f39"),(105,2,"#945b48"),(107,5,"#3a2530"),(113,1,"#61353b")]:
-        d.rectangle((9,y,490,y+h),c)
-    for _ in range(85):
-        x,y=r.randrange(12,455),r.randrange(100,112)
-        d.line((x,y,x+r.randrange(3,23),y),"#51303a")
-    # Five different silhouettes, lit from inside.
-    for i,(name,color,icon) in enumerate(ITEMS):
-        x=66+92*i
-        glow(im,x,82,46,color,.54)
-        d.ellipse((x-29,98,x+29,103),"#281923")
-        for v in range(49):
-            if i==0:
-                w=int(sqrt(max(0,24**2-(v-24)**2)))
-            elif i==1:
-                w=min(23,12+v//2,12+(48-v)//2)
-            elif i==2:
-                w=min(26,8+int(v*.62),18+2*(48-v))
-            elif i==3:
-                w=min(23,8+v*2,16+(48-v)*2)
-            else:
-                w=min(22,7+v,12+(48-v))
-            w=max(9,w)
-            y=53+v
-            base=blend("#171320",color,.25 if v<12 else .74-.39*(v-12)/36)
-            d.line((x-w,y,x+w,y),blend(color,"#fff8ea",.38))
-            d.line((x-w+1,y,x+w-1,y),"#312536")
-            d.line((x-w+2,y,x+w-2,y),base)
-            d.line((x-w+3,y,x-w+5,y),blend(base,color,.55))
-            if 5<v<20 or 23<v<30:
-                d.line((x-w+3,y,x-w+4,y),"#fff1ce")
-            if v in (12,13,45):
-                d.line((x-w+4,y,x+w-4,y),color)
-        d.line((x-10,101,x+10,101),blend(color,"#fff0ed",.55))
-        for y,w,c in [(39,7,"#b77846"),(41,7,"#885039"),(44,7,"#5e352b"),(47,11,"#e7c397"),(49,11,"#664952"),(51,9,"#9d6442")]:
-            d.rectangle((x-w,y,x+w,y+2),c)
-        d.rectangle((x-5,39,x-3,43),"#d69859")
-        d.rectangle((x-8,47,x-5,49),"#fff3d6")
-        rows=icon.split()
-        for j,row in enumerate(rows):
-            for a,ch in enumerate(row):
-                if ch!='.':
-                    u=x-len(row)+2*a
-                    v=81-len(rows)+2*j
-                    d.rectangle((u,v,u+1,v+1),"#fff5db" if ch=="1" else "#ffdeb0")
-        for _ in range(12):
-            u=x+r.choice([-1,1])*r.randrange(24,38)
-            y=r.randrange(40,95)
-            d.point((u,y),color)
-    for x in [16,22,29,470,478,485]:
-        y=29
-        for j in range(r.randrange(8,17)):
-            dx=r.choice([-1,1])
-            d.line((x,y,x+dx,y+5),"#435344")
-            x+=dx
-            d.polygon([(x,y),(x+dx*5,y+2),(x+dx*4,y+6),(x,y+3)],r.choice(["#56715b","#93a365","#40594d"]))
-            y+=5
-    svg=['''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="434" viewBox="0 0 1000 434" font-family="Consolas,monospace" font-size="17" fill="#e9e0e6">
-<title>Inventory · Languages and databases</title>
+    x=34
+    dark="#412338"
+    gold="#ecc07a"
+    for v in range(53):
+        t=v/52
+        profile=[(11+15*sin(t*3.14159)**.64),
+                 min(25,11+v*1.2,11+(52-v)*1.2),
+                 11+17*sin(t*3.14159)**.9,
+                 min(24,14+v*2,14+(52-v)*2),
+                 12+14*sin(t*3.14159)**.54]
+        w=round(profile[i])
+        y=18+v
+        for u in range(-w,w+1):
+            light=(1-(abs(u)/w)**1.8)*sin(t*3.14159)**.7
+            c=blend(dark,color,.34+.62*light)
+            if abs(u)>=w-1:
+                c=blend(color,"#ffe3ae",.28)
+            elif v%5==0:
+                c=blend(c,dark,.17)
+            elif abs(abs(u)-w*.73)<.65:
+                c=blend(c,"#fff3b7",.48)
+            elif light>.6:
+                c=blend(c,"#fff2a7",(light-.6)*(.36 if day else .65))
+            d.point((x+u,y),c)
+    # Embroidered silk and gold fittings.
+    for y in (25,62):
+        for u in (-12,-6,0,6,12):
+            d.line((x+u-2,y,x+u,y+2,x+u+2,y),"#ffdda2")
+    for y in (14,70):
+        d.rectangle((x-12,y,x+12,y+4),dark)
+        d.line((x-11,y+1,x+11,y+1),gold)
+        d.line((x-8,y+4,x+8,y+4),"#b46b4b")
+    d.line((x,0,x,13),"#b68454",2)
+    d.rectangle((x-3,9,x+3,12),gold)
+    d.line((x,75,x,81),gold)
+    d.polygon([(x,77),(x-4,81),(x,85),(x+4,81)],gold)
+    for j in range(-3,4):
+        d.line((x+j//2,85,x+j-2,97-abs(j)),color if j%2 else "#b36650")
+    # Dark ink on illuminated silk remains readable against every tint.
+    rows=icon.split()
+    for j,row in enumerate(rows):
+        for a,ch in enumerate(row):
+            if ch!='.':
+                u=x-len(row)+2*a
+                v=44-len(rows)+2*j
+                d.rectangle((u,v,u+1,v+1),"#281b34" if ch=="1" else "#49253c")
+    return picture(im)
+
+
+def inventory(sky):
+    r=Random(31)
+    im=Image.new("RGB",(500,140),"#10111b")
+    d=ImageDraw.Draw(im)
+    sky.sky(im,103,(203,36,11))
+    for k,tint in enumerate(["#5c455b","#372c46","#241f36"]):
+        for x in range(500):
+            y=int(79+7*k+4*sin(x/22+k)+3*sin(x/10)+r.randrange(3))
+            d.line((x,y,x,103),tint)
+    for x in range(0,500,7):
+        y=r.randrange(89,99)
+        d.rectangle((x,y,x+5,103),"#1b1829")
+        d.polygon([(x-2,y),(x+2,y-4),(x+7,y)],"#1b1829")
+        for j in range(y+2,102,4):
+            if r.random()<.65:
+                d.rectangle((x+1,j,x+3,j+1),"#ffc586")
+    for _ in range(410):
+        a,y=r.randrange(500),r.randrange(104,139)
+        d.line((a,y,a+r.randint(2,13),y),blend(sky.top,sky.low,r.uniform(.22,.7)))
+    sky.haze(im,103)
+    for i,(_,color,_) in enumerate(ITEMS):
+        x=66+i*92
+        glow(im,x,73,59,color,.35 if sky.day else .68)
+        for _ in range(55):
+            u,y=r.randint(x-19,x+19),r.randrange(104,135)
+            d.line((u,y,u+r.randint(1,10),y),blend("#19182b",color,r.uniform(.28,.86)))
+    # A tiled eave frames the lake. Small brass studs mark the beams.
+    d.rectangle((0,0,499,23),"#10111b")
+    for x in range(0,500,9):
+        d.rectangle((x,22,x+7,27),"#422738")
+        d.line((x,27,x+7,27),"#885043")
+        d.line((x+1,25,x+5,25),"#2d2134")
+    d.rectangle((0,28,499,30),"#1e1626")
+    for x in range(4,500,23):
+        d.rectangle((x,28,x+1,29),"#c69259")
+    # Small festival lights hang in the gaps between the large lanterns.
+    for pair in range(4):
+        left=66+pair*92
+        for a in range(93):
+            y=31+round(14*sin(a*3.14159/92))
+            d.point((left+a,y),"#654446")
+            if a in (24,35,46,57,68):
+                u=left+a
+                d.line((u,y,u,y+3),"#734835")
+                if not sky.day:
+                    glow(im,u,y+4,9,"#ff993e",.88)
+                d.rectangle((u-1,y+3,u+1,y+5),"#ffda8e")
+    for x in (0,499):
+        for _ in range(27):
+            u=x+r.choice([1,-1])*r.randrange(38)
+            for y in range(28,r.randint(36,91),4):
+                u-=r.randrange(-1,3)
+                d.line((u,y,u-1,y+5),"#5c4032")
+                d.polygon([(u,y),(u-4,y+3),(u-5,y+7)],r.choice(["#ae6539","#d79643","#744234"]))
+    for y in range(122,140):
+        for x in range(500):
+            d.point((x,y),blend(im.getpixel((x,y)),"#10111b",(y-122)/17))
+    svg=[f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="486" viewBox="0 0 1000 486" font-family="Consolas,monospace" font-size="17" fill="#e9e0e6">
+<title>Lantern inventory · {sky.title}</title>
 <style>
-@keyframes sparkle{0%,100%{opacity:.15}50%{opacity:1;transform:translateY(-7px)}}
-@media(prefers-reduced-motion:no-preference){.spark{animation:sparkle 4s steps(8) infinite}}
+@keyframes glints{{from{{opacity:.19;transform:translateX(-5px)}}to{{opacity:.88;transform:translateX(6px)}}}}
+@keyframes flicker{{to{{opacity:.52}}}}
+@keyframes swing{{0%,100%{{transform:rotate(1deg)}}42%{{transform:rotate({5+sky.wind}deg)}}75%{{transform:rotate(2deg)}}}}
+@media(prefers-reduced-motion:reduce){{.moving{{display:none}}}}
+@media(prefers-reduced-motion:no-preference){{.glint{{animation:glints 2.5s steps(15) infinite alternate}}.filament{{animation:flicker 2s steps(12) infinite alternate}}.lamp{{animation:swing {5.5-sky.wind*.5}s steps(24) infinite}}}}
 </style>
-<rect width="1000" height="434" fill="#10111b"/>''',picture(im),
-         '<text x="42" y="38" font-size="19" fill="#f4adc2">~/inventory</text>']
-    for i,(name,color,_) in enumerate(ITEMS):
+<rect width="1000" height="486" fill="#10111b"/>''',picture(im),sky.rain(0,268,60),
+         '<text x="42" y="32" font-size="19" fill="#f4adc2">~/inventory</text>']
+    for i,(name,color,icon) in enumerate(ITEMS):
         x=132+184*i
-        svg.append(f'''<g transform="translate({x} 0)" fill="{color}">
-<path class="spark" style="animation-delay:-{i*.8}s" d="M-52 112h3v12h-3zm-5 5h13v3h-13zM34 83h3v9h-3zm-3 3h9v3h-9z"/>
-<text text-anchor="middle" y="256" font-size="19" font-weight="bold">{name}</text></g>''')
-    svg.append('<path d="M500 288V407" stroke="#373040"/>')
+        art=lantern(i,color,icon,sky.day)
+        svg.append(f'''<g transform="translate({x} 60)">
+<g class="glint" style="animation-delay:-{i*.5}s" stroke="{color}" stroke-width="2" fill="none">
+<path d="M-31 162h19m12 0h18m-42 7h26m5 1h16m-35 6h19m-10 8h12m-30 5h16"/></g>
+<g class="lamp" style="animation-delay:-{.46*i}s"><g transform="translate(-68 0)">{art}</g>
+<path class="filament" style="animation-delay:-{i*.5}s" fill="#fff3bb" d="M-25 62h2v7h-2zm-2 2h6v2h-6zM22 105h3v3h-3Z"/></g>
+<text text-anchor="middle" y="240" font-size="19" fill="{color}" font-weight="bold">{name}</text></g>''')
+    svg.append('<path d="M500 333V455M42 322H955" stroke="#373040" stroke-dasharray="3 6"/>')
     for x,title,lines in [(42,"toolkit",["PyTorch · TensorFlow · scikit-learn","OpenCV · Hugging Face · NumPy · Pandas","Matplotlib · Jupyter · LaTeX","Docker · Git · Linux"]),
                           (533,"learning",["Linux · Networking · Sysadmin","Docker Compose · GitHub Actions","Next: Kubernetes · Terraform · MLOps","Calculus · Linear algebra · Statistics"])]:
-        svg.append(f'<text x="{x}" y="303" fill="#efacc4">~/{title}</text>')
+        svg.append(f'<text x="{x}" y="348" fill="#efacc4">~/{title}</text>')
         for j,line in enumerate(lines):
-            svg.append(f'<text x="{x}" y="{331+j*25}" font-size="16">{line}</text>')
+            svg.append(f'<text x="{x}" y="{376+j*25}" font-size="16">{line}</text>')
     return '\n'.join(svg+['</svg>'])+'\n'
-
-
-if __name__=="__main__":
-    (Path(__file__).resolve().parents[1]/'assets/workspace.svg').write_text(inventory(),encoding='utf8',newline='\n')
