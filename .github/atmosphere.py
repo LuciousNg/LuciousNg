@@ -29,11 +29,12 @@ class Hanoi:
         self.wind=min(4,int(self.wind_kmh/6))
         self.clear=self.weather in ("Clear","Mostly clear","Partly cloudy")
         self.wet=self.weather in ("Rain","Storm","Snow")
-        self.top,self.low=((36,88,133),(255,212,151)) if self.day else ((11,16,40),(155,90,118))
+        self.top,self.low=((36,88,133),(255,212,151)) if self.day else ((11,16,40),(48,49,76))
         if not self.clear:
-            self.top,self.low=((64,85,110),(196,196,186)) if self.day else ((12,20,42),(199,115,120))
+            self.top,self.low=((64,85,110),(196,196,186)) if self.day else ((12,20,42),(52,48,68))
         if self.wet:
-            self.top,self.low=((48,66,90),(155,167,177)) if self.day else ((10,15,30),(91,86,117))
+            self.top,self.low=((48,66,90),(155,167,177)) if self.day else ((10,15,30),(43,48,65))
+        self.local_time = current.get('time', '')[11:16]
         self.title=f'Hanoi · {self.weather} · {self.temp}°C'
 
     def sky(self,im,horizon,sun):
@@ -47,9 +48,9 @@ class Hanoi:
             if not self.clear:
                 stops=[self.top,(104,139,163),(163,181,192),(250,211,181)]
         else:
-            stops=[(11,16,45),(48,54,111),(150,81,146),(255,159,114)]
+            stops=[self.top,(18,25,54),(35,38,68),self.low]
             if not self.clear:
-                stops=[(15,21,49),(49,55,98),(142,83,136),(253,149,115)]
+                stops=[self.top,(24,29,49),(37,39,56),self.low]
         if self.wet:
             stops=[self.top,mix(self.top,self.low,.36),mix(self.top,self.low,.8),self.low]
         d=ImageDraw.Draw(im)
@@ -73,11 +74,14 @@ class Hanoi:
                 base=im.getpixel((x,y))[:3]
                 distance=((x-cx)**2+(y-cy)**2)**.5/radius
                 light=exp(-distance*distance*.22)
-                color=mix(base,(255,200,148),light*(.3 if wet else .77 if self.clear else .46))
+                if self.day:
+                    color=mix(base,(255,200,148),light*(.3 if wet else .77 if self.clear else .46))
+                else:
+                    color=mix(base,(156,173,212),light*(.28 if self.clear else .035))
                 if not self.day and not wet:
                     band=(y+.31*x-horizon*.65)/horizon
                     dust=exp(-band*band*33)*(.08+.24*fields[1][x,y]/255)
-                    color=mix(color,(144,116,207),dust)
+                    color=mix(color,(104,106,151),dust*.55)
                 if self.clear and distance<1 and (self.day or (x-cx-.45*radius)**2+(y-cy+.36*radius)**2>radius**2*.9):
                     color=(255,246,210)
                 cloud_x = min(w-1,max(0,(x//2)*2))
@@ -85,10 +89,10 @@ class Hanoi:
                 noise=sum(f[cloud_x,cloud_y]*weight for f,weight in zip(fields,(.36,.29,.19,.105,.055)))/255
                 density=noise-threshold+.07*sin(16*v+x*.009)
                 if density>0:
-                    edge=(255,182,157) if not self.day else (255,239,213)
+                    edge=(88,91,116) if not self.day else (255,239,213)
                     shadow=mix(stops[0],stops[2],v*.79)
                     if wet:
-                        edge=mix(self.low,(210,200,215),.34)
+                        edge=mix(self.low,(210,200,215),.34 if self.day else .12)
                     shade=mix(edge,shadow,min(1,.32+round(density*30)/6))
                     color=mix(color,shade,min(.88,round(density*40)/2)*(.33+.67*v))
                 d.point((x,y),color)
@@ -126,7 +130,7 @@ class Hanoi:
                 height=.67+depth*.072+.046*sin(x*.034+depth*2)+.021*cos(x*.059-depth)
                 ridge.append(int(horizon*min(.97,max(.43,height+edge[x]))))
             front=(31,27,51) if not self.day else (52,65,86)
-            far=(169,107,144) if not self.day else (143,157,184)
+            far=(60,55,81) if not self.day else (143,157,184)
             if self.wet:
                 far=mix(front,self.low,.69)
             shade=mix(far,front,.22+depth*.24)

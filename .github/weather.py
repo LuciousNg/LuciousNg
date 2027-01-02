@@ -12,7 +12,7 @@ from random import Random
 from urllib.request import urlopen
 
 URL = ("https://api.open-meteo.com/v1/forecast?latitude=21.0285&longitude=105.8542"
-       "&current=weather_code,is_day,wind_speed_10m,temperature_2m&timezone=Asia%2FBangkok")
+       "&current=weather_code,is_day,wind_speed_10m,temperature_2m&timezone=Asia%2FHo_Chi_Minh")
 
 
 def layer(im):
@@ -356,7 +356,7 @@ def render(sky):
 <text x="42" y="293" font-size="18">Computer Vision · Edge AI · MLOps</text>
 <text x="42" y="319" font-size="18">Model Optimization</text>
 <text x="42" y="368" fill="#f2c69e" font-size="17">★ Valedictorian · A01 Entrance Exam</text>
-<text x="973" y="391" text-anchor="end" font-size="16" fill="#ffda98">Hanoi · {weather} · {temp}°C</text>
+<text x="973" y="391" text-anchor="end" font-size="16" fill="#ffda98">{sky.title}{' · '+sky.local_time if sky.local_time else ''}</text>
 </svg>""")
     return "\n".join(out)+"\n"
 
