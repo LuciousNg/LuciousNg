@@ -5,6 +5,7 @@ import json
 from math import sin, cos, pi, exp
 from PIL import Image, ImageDraw
 from scenery import glow
+from atmosphere import swallows
 from willow import canopy
 from atmosphere import mix, loop, airborne
 from random import Random
@@ -204,34 +205,6 @@ def lakeside(im,sky):
             d.line((x-2,y,x+2,y),c,2)
             d.line((x,y-2,x,y+1),c,2)
             d.point((x,y),"#ffe197")
-
-
-def swallows(sky):
-    """Independent wing beats, glides and banking behind the crown."""
-    if sky.wet or sky.weather == "Fog":
-        return ""
-    def route(t):
-        u = min(1,t*2)
-        return f"{449+296*u:.1f} {136-85*u-19*sin(pi*u)+6*sin(3*pi*u):.1f}"
-
-    travel = loop("translate",20,route,24)
-    fade = loop("opacity",20,lambda t:f"{max(0,min(1,t*16,(.5-t)*16)):.2f}",12)
-    parts = [f'<g class="moving" fill="#211932">{travel}{fade}']
-    for i,(x,y,size) in enumerate([(0,0,1),(-22,13,.75),(-42,19,.58),(-26,-9,.62),(-56,1,.48)]):
-        drift = loop("translate",5+i%3,lambda t:f"{x+3*sin(2*pi*t+i):.1f} {y+4*sin(4*pi*t+i):.1f}")
-        # Only the wing joints move. Keep the head, back and forked tail level.
-        poses = []
-        for j in range(36):
-            u = (j+7*i)%36
-            a = sin(u*pi/6) if u<24 else .2
-            tip = round(8*a-2)
-            elbow = round(3*a-2)
-            poses.append(f"M-2 0L-5 {elbow}L-10 {tip}L-5 {elbow-2}L0 -1L5 {elbow-2}L10 {tip}L5 {elbow}L2 0Z")
-        parts.append(f"""<g>{drift}<g transform="scale({size}) rotate(-10)">
-<path d="M-5 -1L-2 0L1 -2H3L5 0H3L1 2H-2L-6 3L-3 1Z"/>
-<path d="{poses[0]}"><animate attributeName="d" calcMode="discrete" dur="{(36+i)/24}s"
- values="{";".join(poses)}" repeatCount="indefinite"/></path></g></g>""")
-    return "".join(parts)+"</g>"
 
 
 def foothills(im,sky):

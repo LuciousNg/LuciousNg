@@ -78,6 +78,11 @@ def crown(d,seed,w,light):
                     d.line((a,b,a+size-1,b),INK[c])
                     if 1<=k<h//2 and dx<=0:
                         d.point((a,b),INK[c+1])
+        # Slender shoots curl over the rim of the crown.
+        if x<-.35 and v<16:
+            d.line((u,v,u-4,v+1,u-8,v+5,u-10,v+9),INK[max(2,tone-2)])
+            blade(d,u-5,v+2,-1,min(8,tone),True)
+            blade(d,u-9,v+7,1,min(8,tone-1),False)
         if v<13 and tone>=5:
             edge = INK[min(9,tone+1)]
             d.line((u,v,u-4,v+1,u-6,v+3),edge)

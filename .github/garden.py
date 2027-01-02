@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.request import urlopen
 import os
 
+from atmosphere import swallows
 from scenery import station
 from lake import excursion
 from atmosphere import airborne, surface, loop
@@ -54,7 +55,7 @@ def render(days,sky):
     <linearGradient id="beam"><stop stop-color="#ffdf8b" stop-opacity=".65"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></linearGradient>
     <g id="wheel">
     <circle r="6" fill="#151321" stroke="#ba7163" stroke-width="2"/>
-    <circle r="2" fill="#f9b776"/></g>
+    <path stroke="#915963" d="M-4 0H4M0 -4V4M-3 -3L3 3M3 -3L-3 3"/><circle r="2" fill="#f9b776"/></g>
     <g id="car">
     <rect x="2" y="1" width="98" height="23" rx="3" fill="#9a4753"/>
     <path d="M0 0h4v-3h92v3h6v3H0Z" fill="#382638"/>
@@ -72,6 +73,7 @@ def render(days,sky):
     <path fill="#1c192b" d="M0 0v-4h39v4zm68 9V-2h-3v-5h17v5h-3V9Zm-20 0V2h10v7Z"/>
     <path fill="#f6a363" d="M0 -5h39v2H0zm66-2h15v2H66zm3 6h10v2H69Z"/>
     <use xlink:href="#wheel" x="14" y="23"/><use xlink:href="#wheel" x="37" y="23"/><use xlink:href="#wheel" x="60" y="23"/>
+    <path fill="#d68b62" d="M44 11h2v6h-2zm11 0h2v6h-2zm12 0h2v6h-2zM8 11l3-4 3 1 1 5H8Z"/>
     <path d="M14 23h46" stroke="#e2a06d" stroke-width="2"/>
     <path fill="url(#beam)" d="M84 12l82 -12v28L84 17Z"/>
     <rect x="81" y="11" width="6" height="6" fill="#fff6b8"/>
@@ -104,11 +106,7 @@ def render(days,sky):
     svg[0] = svg[0].replace("<!-- station -->", station(weeks,sky))
     svg.append(airborne(sky,(34,43,932,62),416))
     svg.append(surface(sky,[(42+84*j,217+j%3*4) for j in range(1,11,2)]))
-    if not sky.wet:
-        flight=loop("translate",30,lambda t:f"{int(1100-t*1200)} {int(72+sin(4*pi*t)*18)}",24)
-        wings=loop("scale",1,lambda t:f"1 {sin(2*pi*t):.2f}")
-        svg.append(f"""<g class="moving">{flight}
-<path stroke="#241c32" stroke-width="2" fill="none" d="M-10 -5q7 0 10 5q2 -5 10 -5M14 6q6 0 8 4q2 -4 7 -4M34 15q5 0 7 4q3 -4 7 -4">{wings}</path></g>""")
+    svg.append(swallows(sky, railway=True))
     for x in (182,814):
         # Switch the signal as the engine crosses it, then clear the block.
         crossing=(x+420-400)/1440

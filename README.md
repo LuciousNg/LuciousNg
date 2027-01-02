@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://luciousng.github.io/"><img src="./assets/website.svg" alt="Personal website"/></a>
-  <a href="mailto:binhnguyenlcs@gmail.com"><img src="./assets/gmail.svg" alt="Email Binh"/></a>
+  <a href="mailto:binhnguyenlcs@gmail.com"><img src="./assets/gmail.svg" alt="Email"/></a>
   <a href="https://github.com/LuciousNg"><img src="./assets/github.svg" alt="GitHub"/></a>
   <a href="https://www.linkedin.com/in/luciousnguyen/"><img src="./assets/linkedin.svg" alt="LinkedIn"/></a>
   <a href="https://www.facebook.com/ngw.phbinhh/"><img src="./assets/facebook.svg" alt="Facebook"/></a>

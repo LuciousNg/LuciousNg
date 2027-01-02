@@ -91,6 +91,26 @@ def station(weeks,sky):
             for j in range(h):
                 w=int(j*.16*r.uniform(.45,1.2))
                 d.line((x-w,base-h+j,x+w,base-h+j),"#11121e")
+    # A small tiled platform shelter sits just behind the rails.
+    for x in (104,119,136):
+        d.rectangle((x,73,x+1,84),"#352437")
+        d.line((x,78,x+4,74),"#90605e")
+    d.polygon([(98,73),(106,68),(135,68),(144,73)],"#473246")
+    d.line((99,72,106,67,135,67,143,72),"#cb8972")
+    for x in range(106,136,4):
+        d.line((x,69,x-3,72),"#74505a")
+    d.line((98,74,144,74),"#e7ad7f")
+    d.rectangle((107,79,115,80),"#bd8268")
+    for x in (111,129):
+        d.line((x,74,x,76),"#614559")
+        d.rectangle((x-1,76,x+1,77),"#ffe0a3")
+    # Stepped stones and reeds break up the near bank.
+    for _ in range(115):
+        x=r.randrange(500)
+        y=int(122-7*cos(x/37))+r.randrange(-2,3)
+        d.line((x,y,x+r.randrange(1,5),y),"#534052")
+        if x%5==0:
+            d.line((x,y,x-2,y-r.randrange(3,8)),"#655052")
     for x in range(500):
         d.line((x,int(123-7*cos(x/37)+r.uniform(-2,1)),x,125),"#10111b")
     return picture(im)

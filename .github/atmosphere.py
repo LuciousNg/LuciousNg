@@ -62,7 +62,7 @@ class Hanoi:
         # Irregular, wind-stretched cloud edges from several scales of noise.
         fields=[]
         for f in (1,2,4,8,16):
-            rows,cols=4*f,5*f
+            rows,cols=7*f,3*f
             base=Image.frombytes("L",(cols,rows),r.randbytes(cols*rows))
             fields.append(base.resize((w,horizon),Image.Resampling.BICUBIC).load())
         wet=self.wet
@@ -80,15 +80,17 @@ class Hanoi:
                     color=mix(color,(144,116,207),dust)
                 if self.clear and distance<1 and (self.day or (x-cx-.45*radius)**2+(y-cy+.36*radius)**2>radius**2*.9):
                     color=(255,246,210)
-                noise=sum(f[x,y]*weight for f,weight in zip(fields,(.36,.29,.19,.105,.055)))/255
+                cloud_x = min(w-1,max(0,(x//2)*2))
+                cloud_y = (y//2)*2 if horizon>120 else y
+                noise=sum(f[cloud_x,cloud_y]*weight for f,weight in zip(fields,(.36,.29,.19,.105,.055)))/255
                 density=noise-threshold+.07*sin(16*v+x*.009)
                 if density>0:
                     edge=(255,182,157) if not self.day else (255,239,213)
                     shadow=mix(stops[0],stops[2],v*.79)
                     if wet:
                         edge=mix(self.low,(210,200,215),.34)
-                    shade=mix(edge,shadow,min(1,.37+density*4.7))
-                    color=mix(color,shade,min(.8,density*25)*(.33+.67*v))
+                    shade=mix(edge,shadow,min(1,.32+round(density*30)/6))
+                    color=mix(color,shade,min(.88,round(density*40)/2)*(.33+.67*v))
                 d.point((x,y),color)
         if not self.day and not wet and self.weather!="Fog":
             # The faintest points remain visible in breaks in the cloud deck.
@@ -233,3 +235,34 @@ def surface(sky, places):
             wave='<path stroke="#ffdda5" d="M-9 0h13m-8 3h5m4 0h6"/>'
         out.append(f'<g class="moving" transform="translate({x} {y})"><g>{strength}{action}{wave}</g></g>')
     return "".join(out)
+
+
+def swallows(sky, railway=False):
+    """Independent wing beats, glides and banking behind the crown."""
+    if sky.wet or sky.weather == "Fog":
+        return ""
+    def route(t):
+        if railway:
+            return f'{-80+1170*t:.1f} {79-16*sin(pi*t)+8*sin(4*pi*t):.1f}'
+        u = min(1,t*2)
+        return f"{449+296*u:.1f} {133-61*u-17*sin(pi*u)+7*sin(2*pi*u):.1f}"
+
+    period = 30 if railway else 20
+    travel = loop("translate",period,route,24)
+    fade = loop("opacity",period,lambda t:f"{max(0,min(1,t*16,((1 if railway else .5)-t)*16)):.2f}",12)
+    parts = [f'<g class="moving" fill="#211932">{travel}{fade}']
+    for i,(x,y,size) in enumerate([(0,0,.91),(-28,9,.74),(-52,13,.67),(-19,-12,.56),(-65,4,.47)]):
+        drift = loop("translate",5+i%3,lambda t:f"{x+3*sin(2*pi*t+i):.1f} {y+4*sin(4*pi*t+i):.1f}")
+        # Only the wing joints move. Keep the head, back and forked tail level.
+        poses = []
+        for j in range(36):
+            u = (j+7*i)%36
+            a = sin(u*pi/6) if u<24 else .2
+            tip = round(8*a-2)
+            elbow = round(3*a-2)
+            poses.append(f"M-2 1L-6 {elbow}L-11 {tip}L-6 {elbow-3}L1 -2L4 {elbow-2}L7 {tip+2}L5 {elbow+1}L2 1Z")
+        parts.append(f"""<g>{drift}<g transform="scale({size}) rotate(-10)">
+<path d="M-9 -2L-4 -1L0 -2H3L4 -3H6L8 -1L6 0H4L1 2H-3L-10 4L-5 0Z"/>
+<path d="{poses[0]}"><animate attributeName="d" calcMode="discrete" dur="{(36+i)/24}s"
+ values="{";".join(poses)}" repeatCount="indefinite"/></path></g></g>""")
+    return "".join(parts)+"</g>"
