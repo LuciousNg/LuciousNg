@@ -47,6 +47,17 @@ def shore(sky,home):
     for _ in range(196):
         x,y=r.randrange(498),r.randrange(23,44)
         d.line((x,y,x+r.randrange(2,11),y),mix(base,sky.low,r.uniform(.13,.43)))
+    # A lantern on the landing marks the departure and return shores.
+    pier = 374 if home else 80
+    for post in (pier, pier+13, pier+26):
+        d.rectangle((post,18,post+1,27),"#573945")
+    d.rectangle((pier-3,20,pier+30,21),"#a46c60")
+    d.line((pier,16,pier+26,16),"#835653")
+    d.line((pier+26,20,pier+26,8,pier+19,8),"#ad7766")
+    d.rectangle((pier+18,10,pier+21,14),"#c17056")
+    d.line((pier+19,10,pier+19,14),"#ffda93")
+    for row,width in ((24,4),(27,2),(31,5)):
+        d.line((pier+18,row,pier+18+width,row),"#b17c65")
     for x,y in [(41,34),(81,31),(139,29),(384,32),(441,31),(467,34)]:
         d.ellipse((x-11,y-1,x+11,y+1),"#548675")
         for u in (-5,0,5):
